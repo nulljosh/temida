@@ -26,3 +26,5 @@ Everything syncs across web, iPhone, and Mac through your own account, and Face 
 It's a narrow tool built from one real case, not a legal-advice product and not trying to be a law firm in an app. If you're already deep in your own case, or helping someone who is, I'd like to hear what's missing.
 
 Free. Happy to answer anything.
+
+Post: https://www.producthunt.com/posts/new/WSCLY3KRZAF3V5GOUQGP24TGHVD4L6L7JU (scheduled Dec 3 2026, 12:01 a.m. PT)
