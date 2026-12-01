@@ -18,7 +18,7 @@ struct SignInView: View {
             Spacer()
             VStack(spacing: 12) {
                 header
-                if store.authStep == .email { emailStep } else { passwordStep }
+                if store.authStep == .email || address.isEmpty { emailStep } else { passwordStep } // ponytail: the step lives in Store, the email in @State; a reopened window loses the email
                 messages
             }
             .padding(.horizontal, 24)
