@@ -71,7 +71,6 @@ Left open from the fix:
 
 ## Open
 - [ ] Needs app + website screenshots for README and splash screen, needs a simulator/browser session.
-- [x] Ship the Mac sign-in fix (blank email after window reopen): macOS 1.1.2 is live, checked 2026-12-13. Fixed in c99f413.
 
 ## App Store screenshots (queued 2026-08-11)
 `ios/screenshots/1-signin.png` and `2-register.png` exist, no capture harness. Build one with the
