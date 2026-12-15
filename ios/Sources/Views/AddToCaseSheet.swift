@@ -4,7 +4,7 @@ import SwiftUI
 struct AddToCaseSheet: View {
     let kind: CaseAddition
     var editing: CaseItem? = nil
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
     @Environment(\.dismiss) private var dismiss
     @State private var a = ""  // fact label, deadline title, lawyer name, ground title, witness name
     @State private var b = ""  // fact value, deadline note, lawyer firm, ground reason, witness statement
@@ -42,7 +42,7 @@ struct AddToCaseSheet: View {
                         Text("Pick the date myself").tag(LimitationRule?.none)
                         ForEach(LimitationRule.allCases) { Text(label($0)).tag(Optional($0)) }
                     }
-                    .onChange(of: rule) { if let rule, a.isEmpty { a = String(localized: defaultTitle(rule)) } }
+                    .onNew(rule) { if let rule = $0, a.isEmpty { a = String(localized: defaultTitle(rule)) } }
                     if let rule {
                         DatePicker(startLabel(rule), selection: $start, displayedComponents: .date)
                         if rule == .basic { Text("The day you first knew, or reasonably should have known, that you were harmed, who caused it, and that going to court is the right step (s. 8).").font(.footnote).foregroundStyle(.secondary) }
@@ -51,7 +51,7 @@ struct AddToCaseSheet: View {
                         Text("Worked out from BC law. Check it with a lawyer.").font(.footnote).foregroundStyle(.secondary)
                     } else {
                         DatePicker("Due", selection: $due, displayedComponents: .date)
-                            .onChange(of: due) { dueChanged = true }
+                            .onNew(due) { _ in dueChanged = true }
                     }
                     TextField("Note", text: $b, axis: .vertical)
                 case .ground:
@@ -59,19 +59,19 @@ struct AddToCaseSheet: View {
                     TextField("Law or section", text: $c)
                     TextField("Why it applies", text: $b, axis: .vertical)
                 case .witness:
-                    TextField("Name", text: $a).textContentType(.name)
+                    TextField("Name", text: $a).autofill(.name)
                     TextField("Role, like Bystander", text: $c)
                     DatePicker("Date", selection: $due, displayedComponents: .date)
-                        .onChange(of: due) { dueChanged = true }
+                        .onNew(due) { _ in dueChanged = true }
                     TextField("What they saw", text: $b, axis: .vertical)
                 case .lawyer:
-                    TextField("Name", text: $a).textContentType(.name)
-                    TextField("Firm or practice", text: $b).textContentType(.organizationName)
-                    TextField("Phone", text: $phone).textContentType(.telephoneNumber)
+                    TextField("Name", text: $a).autofill(.name)
+                    TextField("Firm or practice", text: $b).autofill(.organizationName)
+                    TextField("Phone", text: $phone).autofill(.telephoneNumber)
                     #if os(iOS)
                         .keyboardType(.phonePad)
                     #endif
-                    TextField("Email", text: $email).textContentType(.emailAddress)
+                    TextField("Email", text: $email).autofill(.emailAddress)
                     #if os(iOS)
                         .keyboardType(.emailAddress).textInputAutocapitalization(.never)
                     #endif
@@ -102,7 +102,8 @@ struct AddToCaseSheet: View {
             }
         }
         .presentationDetents([.medium, .large])
-        .sensoryFeedback(.success, trigger: saved)
+        .macSheet()
+        .successFeedback(trigger: saved)
         .onAppear {
             store.accountActionError = nil // an old profile error is not this form's
             guard let e = editing else { return }
@@ -228,7 +229,7 @@ struct CaseItem: Identifiable {
 /// Edit and Remove on any fact, deadline, lawyer, ground or witness: long press on iPhone, right click on Mac.
 struct CaseItemMenu: ViewModifier {
     let item: CaseItem
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
     @State private var editing: CaseItem?
     @State private var confirmRemove = false
     @State private var planError: String?

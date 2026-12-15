@@ -1,5 +1,6 @@
 import SwiftUI
 
+@MainActor // older SDKs isolate only `body`
 struct NoticeCardView: View {
     // The statute, incident date and notice period come from the private fragments row
     // (prose noticeLaw, noticeDate as yyyy-MM-dd, noticeDays). Without a date the card hides.

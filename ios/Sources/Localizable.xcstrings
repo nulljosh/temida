@@ -8063,6 +8063,76 @@
           }
         }
       }
+    },
+    "No Results for “%@”": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun résultat pour « %@ »"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay resultados para “%@”"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有“%@”的结果"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有「%@」的結果"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” ਲਈ ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ"
+          }
+        }
+      }
+    },
+    "Check the spelling or try a new search.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez l'orthographe ou essayez une nouvelle recherche."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba la ortografía o prueba una nueva búsqueda."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请检查拼写或尝试新的搜索。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請檢查拼字或嘗試新的搜尋。"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸਪੈਲਿੰਗ ਜਾਂਚੋ ਜਾਂ ਨਵੀਂ ਖੋਜ ਅਜ਼ਮਾਓ।"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

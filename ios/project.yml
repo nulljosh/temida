@@ -47,8 +47,7 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         UILaunchScreen:
-          UIColorName: LaunchBG
-          UIImageName: LaunchLogo
+          UIColorName: LaunchBG # no logo: the animated splash is for the first launch only
         CFBundleLocalizations: [en, fr, es, zh-Hans, zh-Hant, pa]
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"

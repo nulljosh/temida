@@ -135,7 +135,7 @@ enum CaseID: String, CaseIterable, Identifiable {
     }
     /// Party-name title. Private — comes from the user's fragments row, never
     /// source. Falls back to the case number so the UI stays neutral if unloaded.
-    /// Window titles, tabs and pickers show the case number. Party names live on the cover only.
+    /// Pickers show the case number. Window and navigation titles name the section. Party names live on the cover only.
     var title: String { rawValue }
     @MainActor var subtitle: String { frag(self).sub }
 }

@@ -3,7 +3,7 @@ import SwiftUI
 /// Five tabs, the system tab bar, labels under every icon. The brief reads top to bottom:
 /// what happened (Case), what to do (Next), what it is worth (Money), the paper (Files), and you (Profile).
 struct ContentView: View {
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
     // A `-tab N` launch argument opens tab N, for screenshots without a tap.
     @State private var selectedTab = UserDefaults.standard.integer(forKey: "tab")
 

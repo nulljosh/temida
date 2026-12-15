@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct CaseTabView: View {
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
     @State private var expandedGround: String? = "force"
 
     private var rcmp: Bool { store.activeCase == .rcmp }
@@ -74,16 +74,16 @@ struct CaseTabView: View {
                 }
 
                 if !query.isEmpty && facts.isEmpty && witnesses.isEmpty && grounds.isEmpty && !(rcmp && journalHit) {
-                    ContentUnavailableView.search(text: query)
+                    EmptyState.search(text: query)
                 } else if query.isEmpty && facts.isEmpty && witnesses.isEmpty && grounds.isEmpty && store.activeCase.timeline.isEmpty {
-                    ContentUnavailableView("Nothing in this brief yet", systemImage: "doc.text",
+                    EmptyState("Nothing in this brief yet", systemImage: "doc.text",
                         description: Text("Use + to add a fact, a deadline, a witness or a ground."))
                 }
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 32)
         }
-        .navigationTitle(caseFragments.isEmpty && !briefTitle.isEmpty ? briefTitle : store.activeCase.title)
+        .navigationTitle("Case") // the cover below carries the name; party names never go in a title
         .searchable(text: $query, prompt: "Search this case")
         .toolbar {
             ToolbarItem(placement: .primaryAction) { AddToCaseMenu() }

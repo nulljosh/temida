@@ -9,15 +9,15 @@ Native iPhone app for Temida. Same account and data as the web app (temida.jaybu
 - `Sources/Models/FamilyCaseData.swift` — empty `@MainActor` globals for CASE-0002 (CASE-0002 family tort case) — populated at runtime
 - `Sources/Models/MuniCaseData.swift` — empty `@MainActor` globals for CASE-0003 (CASE-0003) — populated at runtime
 - `Sources/Models/CaseDataMapper.swift` — private Decodable DTOs matching the compact `brief_data` JSON shapes + mapping functions into the native model types; includes opaque-id-keyed visual override tables (accent color, open-by-default) for grounds
-- `Sources/Models/Store.swift` — @MainActor @Observable Store shared with macOS; sign-in and sync through `API.swift` (jaybulb-api); `loadCaseData()` fetches `brief_data` (key='cases') on sign-in and populates all case/family/muni globals; Face ID unlock (`biometricLocked`, `authenticateWithBiometrics()`)
+- `Sources/Models/Store.swift` — @MainActor ObservableObject shared with macOS (views read it with `@EnvironmentObject`; `@Observable` needs macOS 14); sign-in and sync through `API.swift` (jaybulb-api); `loadCaseData()` fetches `brief_data` (key='cases') on sign-in and populates all case/family/muni globals; Face ID unlock (`biometricLocked`, `authenticateWithBiometrics()`)
 
 Case/lawyer/script content lives in the jaybulb-api `brief_data` table (`key='cases'`), not in
 this repo — mirrors the `web/CLAUDE.md` pattern. Nothing in `CaseData.swift`, `FamilyCaseData.swift`,
 or `MuniCaseData.swift` is hardcoded case content; only types and empty containers populated by
 `Store.loadCaseData()` at runtime.
-- `Sources/Models/API.swift` — jaybulb-api client: Keychain session, refresh, email/password, Apple, Google PKCE, `select`/`upsert`/`insert`/`delete` on `/rest/<table>`
+- `Sources/Models/API.swift` — jaybulb-api client: session (Keychain on iPhone, memory only on Mac), refresh, email/password, Apple, Google PKCE, `select`/`upsert`/`insert`/`delete` on `/rest/<table>`
 - `Sources/Models/Planner.swift` — sends a next step to Reminders or Calendar (EventKit); also `Color.brandSlate`
-- `Sources/Views/OnboardingView.swift` — the launch splash and the three-step new-account welcome
+- `Sources/Views/OnboardingView.swift` — the launch splash (first launch on a device only), `LaunchingView` (every later wait) and the three-step new-account welcome
 - `Sources/Views/NextStepsView.swift` — Tasks tab: open steps first, done below, Remind Me / Add to Calendar
 - `Sources/Views/ProfileView.swift` — Profile tab: name, photo (upload or generate), case picker, reset password, sign out, delete account, about
 - `Sources/Views/SignInView.swift` — shared sign-in: email, then password; Apple and Google as matching 48pt capsules
@@ -37,6 +37,7 @@ or `MuniCaseData.swift` is hardcoded case content; only types and empty containe
 - `Sources/Models/Store+Authoring.swift`: v9 adds, edits and removes facts, deadlines, lawyers, grounds and witnesses in the open case. Reads the raw `cases` row, finds the row by content (fact key and value, deadline title and when, lawyer and ground id, witness name, role and statement), changes it, writes the whole value back, so keys the typed models skip survive
 - `Sources/Views/AddToCaseSheet.swift`: the + menu on the Case tab, its form (add or edit), and `.caseItemMenu` (Edit and Remove on a long press or right click). Shared with macOS by symlink
 - `Sources/Views/JournalView.swift`: case journal entries: add, edit, delete
+- `Sources/Views/Compat.swift`: what macOS 13 lacks: `EmptyState` for ContentUnavailableView, `onNew` for onChange, `autofill`, `successFeedback`, `onMainActor`. Use these in files the Mac shares
 - `Sources/Views/View+Glass.swift`: one glass modifier for floating controls: Liquid Glass on iOS 26+, material before
 - `Sources/WhatsNewSheet.swift`: What's New sheet for `whatsNewVersion`; skipped when a `UITEST_` argument is set
 - `Sources/CaseLaw/`: CanLII case-law search and detail, through the `canlii-app` proxy (iPhone only)

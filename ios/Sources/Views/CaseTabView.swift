@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct CaseTabView: View {
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
     @State private var expandedGround: String? = nil
 
     private var allFacts:  [CaseFact] {
@@ -20,7 +20,7 @@ struct CaseTabView: View {
     private var witnesses: [Witness] { allWitnesses.filter { hit($0.name, $0.role, $0.statement) } }
     private var grounds: [Ground] { allGrounds.filter { hit($0.title, $0.section, $0.description) } }
     private var journalHit: Bool { query.isEmpty || store.journalEntries.contains { hit($0.text) } }
-    private var navTitle: String { caseFragments.isEmpty && !briefTitle.isEmpty ? briefTitle : store.activeCase.title } // the owner keeps the case number
+    private var pdfTitle: String { caseFragments.isEmpty && !briefTitle.isEmpty ? briefTitle : store.activeCase.title } // the owner keeps the case number
 
     var body: some View {
         NavigationStack {
@@ -78,21 +78,21 @@ struct CaseTabView: View {
                     }
 
                     if !query.isEmpty && facts.isEmpty && witnesses.isEmpty && grounds.isEmpty && !(store.activeCase == .rcmp && journalHit) {
-                    ContentUnavailableView.search(text: query)
+                    EmptyState.search(text: query)
                 } else if query.isEmpty && facts.isEmpty && witnesses.isEmpty && grounds.isEmpty && store.activeCase.timeline.isEmpty {
-                        ContentUnavailableView("Nothing in this brief yet", systemImage: "doc.text",
+                        EmptyState("Nothing in this brief yet", systemImage: "doc.text",
                             description: Text("Use + to add a fact, a deadline, a witness or a ground."))
                     }
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 32)
             }
-            .navigationTitle(navTitle)
+            .navigationTitle("Case") // the cover below carries the name; party names never go in a title
             .searchable(text: $query, prompt: "Search this case")
             .toolbar {
             ToolbarItem(placement: .primaryAction) { AddToCaseMenu() }
             ToolbarItem(placement: .primaryAction) {
-                ShareLink(item: BriefPDF(title: navTitle, facts: allFacts, timeline: store.activeCase.timeline, witnesses: allWitnesses, grounds: allGrounds),
+                ShareLink(item: BriefPDF(title: pdfTitle, facts: allFacts, timeline: store.activeCase.timeline, witnesses: allWitnesses, grounds: allGrounds),
                           preview: SharePreview("Brief")) { Label("Share as PDF", systemImage: "square.and.arrow.up") }
             }
             }

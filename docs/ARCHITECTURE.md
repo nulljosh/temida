@@ -14,9 +14,11 @@ Multiplatform module (`kmp/`) covers Android and desktop. It is not shipped.
 `web/script.js`, which loads the case (`key='cases'`) and renders it. A returning session sees a
 splash instead of the landing while this happens.
 
-**iPhone and Mac.** `BriefApp.swift` holds one `Store`. On launch the splash stays up while
+**iPhone and Mac.** `BriefApp.swift` holds one `Store`. On launch a plain background stays up (the
+animated splash on the first launch on a device, a spinner after 0.8 s on later ones) while
 `Store.checkSession()` restores the session and loads the profile and the case in parallel. Then
-it routes to sign-in, the Face ID lock (iPhone), onboarding (new accounts) or the tabs.
+it routes to sign-in, the Face ID lock (iPhone), onboarding (new accounts) or the tabs. The Mac never
+saves its session: closing the window quits the app, and every launch starts at sign-in.
 
 **Android and desktop.** `kmp/` has a shared Compose UI. It still signs in against the old
 Supabase project and has not moved to jaybulb-api yet.
@@ -37,14 +39,14 @@ The account's `user_metadata` holds `full_name`, `avatar_url` or `avatar_seed`, 
 
 ## Native files
 
-`macos/Sources` symlinks 10 models and 8 views from `ios/Sources`, so a fix lands on both. Run
+`macos/Sources` symlinks 14 models and 10 views from `ios/Sources`, so a fix lands on both. Run
 `find macos/Sources -type l` for the list. The Mac keeps its own `ContentView` (sidebar). Its
 `CaseTabView`, `MoneyTabView`, `ActionsTabView`, `DocumentsView` and `ChecklistView` are plain
 copies, like the other Mac files. `find macos/Sources -type f` lists them.
 
 | File | Owns |
 |---|---|
-| `Models/API.swift` | jaybulb-api client: session in the Keychain, refresh, sign-in, rows, profile, photo upload |
+| `Models/API.swift` | jaybulb-api client: session (Keychain on iPhone, memory only on Mac), refresh, sign-in, rows, profile, photo upload |
 | `Models/Store.swift` | App state: session, launch and onboarding gates, profile, case loading, writes |
 | `Models/CaseData.swift` and the other `*CaseData.swift` | Types and empty globals, filled at runtime |
 | `Models/CaseDataMapper.swift` | Decodes the `cases` row. Every list decodes lossily, so one bad row never empties a screen |
@@ -55,6 +57,7 @@ copies, like the other Mac files. `find macos/Sources -type f` lists them.
 | `Views/NextStepsView.swift` | Tasks tab |
 | `Views/ActionsTabView.swift` | Lawyers and call scripts. iPhone opens it from Tasks. On Mac it is the Lawyers sidebar item |
 | `Views/ProfileView.swift` | Profile tab: name, photo, account, case, about |
+| `Views/Compat.swift` | Fallbacks for what macOS 13 lacks |
 | `Views/CoverHeaderView.swift` | The case cover sheet |
 | `CaseLaw/` | CanLII search (iPhone), through the `canlii-app` proxy |
 

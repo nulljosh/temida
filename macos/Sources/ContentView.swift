@@ -1,11 +1,10 @@
 import SwiftUI
 
 struct ContentView: View {
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
     @State private var selection: String? = UserDefaults.standard.string(forKey: "tab") ?? "case" // `-tab money` opens a panel for QA shots
 
     var body: some View {
-        @Bindable var store = store
         NavigationSplitView(columnVisibility: .constant(.all)) {
             List(selection: $selection) {
                 Section {
@@ -19,7 +18,7 @@ struct ContentView: View {
                     Label("Profile", systemImage: "person.crop.circle").tag("profile")
                 }
             }
-            .navigationTitle(store.activeCase.title)
+            .navigationTitle("Temida")
             .navigationSplitViewColumnWidth(min: 180, ideal: 200)
             .toolbar {
                 if CaseID.shown.count > 1 {

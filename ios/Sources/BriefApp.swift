@@ -2,14 +2,14 @@ import SwiftUI
 
 @main
 struct BriefApp: App {
-    @State private var store = Store()
+    @StateObject private var store = Store()
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
             Group {
                 if store.launching {
-                    SplashView()
+                    if store.showSplash { SplashView() } else { LaunchingView() }
                 } else if store.needsSignIn {
                     SignInView()
                 } else if store.biometricLocked {
@@ -20,7 +20,7 @@ struct BriefApp: App {
                     ContentView()
                 }
             }
-            .environment(store)
+            .environmentObject(store)
             .task { await store.checkSession() }
             .onChange(of: scenePhase) { _, new in
                 if new == .background { store.biometricLocked = true }

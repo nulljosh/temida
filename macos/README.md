@@ -10,4 +10,4 @@ The case tabs (Case, Money, Lawyers, Files) are Mac copies.
 cd macos && xcodegen generate && open Temida.xcodeproj
 ```
 
-Bundle `com.nulljosh.brief` · Team `QMM486NPYC` · macOS 14+. No App Store record yet.
+Bundle `com.nulljosh.brief` · Team `QMM486NPYC` · macOS 13.3+. No App Store record yet.

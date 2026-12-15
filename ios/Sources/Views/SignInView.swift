@@ -3,7 +3,7 @@ import SwiftUI
 
 /// One screen, two steps: email, then password. Apple and Google below. Shared by iOS and macOS.
 struct SignInView: View {
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
     @Environment(\.webAuthenticationSession) private var webAuth
     @State private var email = ""
     @State private var password = ""
@@ -217,7 +217,7 @@ final class AppleSignIn: NSObject, ASAuthorizationControllerDelegate, ASAuthoriz
     }
 
     nonisolated func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
-        MainActor.assumeIsolated {
+        onMainActor {
             #if os(iOS)
             UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first ?? ASPresentationAnchor()
             #else

@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The brief's to-do list: open steps first ("now" before "soon"), each one can go to Reminders or Calendar.
 struct NextStepsView: View {
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
     @State private var planning: PlanRequest?
 
     private var checklist: [ChecklistItem] {
@@ -23,10 +23,10 @@ struct NextStepsView: View {
         NavigationStack {
             List {
                 if checklist.isEmpty {
-                    ContentUnavailableView("No steps yet", systemImage: "checklist",
+                    EmptyState("No steps yet", systemImage: "checklist",
                                            description: Text("Steps for this case show up here."))
                 } else if open.isEmpty {
-                    ContentUnavailableView("All caught up", systemImage: "checkmark.circle",
+                    EmptyState("All caught up", systemImage: "checkmark.circle",
                                            description: Text("Every step for this case is done."))
                 } else {
                     Section {
@@ -92,6 +92,11 @@ struct NextStepsView: View {
                         .contentShape(Rectangle())
                 }
                 .menuIndicator(.hidden)
+                #if os(macOS) // else it is a grey button as wide as the row
+                .menuStyle(.button)
+                .buttonStyle(.plain)
+                .fixedSize()
+                #endif
                 .accessibilityLabel("Plan this step")
             }
         }
@@ -144,6 +149,7 @@ private struct PlanSheet: View {
             }
         }
         .presentationDetents([.medium])
+        .macSheet()
     }
 
     private func save() async {

@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ValueBeltView: View {
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
 
     private struct Col {
         let label: String; let value: String; let sub: String; let highlight: Bool
