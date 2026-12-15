@@ -30,6 +30,7 @@ struct CaseTabView: View {
                     if query.isEmpty { // a search shows only what matches
                         CoverHeaderView()
                         LimitationBannerView()
+                        WhatsNextView()
                         ValueBeltView()
                         if store.activeCase == .muni { NoticeCardView() }
                     }

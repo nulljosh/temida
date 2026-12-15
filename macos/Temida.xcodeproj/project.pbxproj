@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		0B1B4252F49D7FCCB54AA2D3 /* MuniCaseData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73FE1EB0FA23B531057F5761 /* MuniCaseData.swift */; };
 		0B3EAE879DC186012F7A2DFE /* AddToCaseSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C2E3FE5AA8BC3F51295CFBE /* AddToCaseSheet.swift */; };
+		152B0A8B6630A0551F59BEC8 /* WhatsNextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6E7F38E9AD45ABBE427B4E6 /* WhatsNextView.swift */; };
 		17633BCEDF5D1D4540F52F4B /* NextStepsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2225A5DA530BC81879DA9C3 /* NextStepsView.swift */; };
 		18A13429F97CC99AA0ABE0A2 /* NoticeCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 291C5FC67EE346CA1EACCD76 /* NoticeCardView.swift */; };
 		1C3DB7BEC0D2406901A13F8B /* Engraving.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03207231E653110D3A18E0C3 /* Engraving.swift */; };
@@ -88,6 +89,7 @@
 		9699576164ED97E7EB3C5DD6 /* BriefPDF.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BriefPDF.swift; sourceTree = "<group>"; };
 		A19775CEA35F5425527E7415 /* MoneyTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoneyTabView.swift; sourceTree = "<group>"; };
 		A2225A5DA530BC81879DA9C3 /* NextStepsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextStepsView.swift; sourceTree = "<group>"; };
+		A6E7F38E9AD45ABBE427B4E6 /* WhatsNextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsNextView.swift; sourceTree = "<group>"; };
 		A92E2B6E3E576227CD36BF48 /* CallScriptView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallScriptView.swift; sourceTree = "<group>"; };
 		ADCE44FB939FE607970E2B25 /* Temida.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Temida.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B15CE04F359A0629C83D315A /* Temida.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = Temida.icon; sourceTree = "<group>"; };
@@ -204,6 +206,7 @@
 				54DBFA31F41E4EB1BD65BA36 /* SectionCard.swift */,
 				28A3B1A7CE0AEE69EFFE588D /* SignInView.swift */,
 				703CDC8DDCC5DDC58A6B9CC0 /* ValueBeltView.swift */,
+				A6E7F38E9AD45ABBE427B4E6 /* WhatsNextView.swift */,
 				D0F908211E086A5C456A3EC0 /* WitnessCardView.swift */,
 			);
 			path = Views;
@@ -323,6 +326,7 @@
 				D8B97893554D248E9E0CB516 /* Store+Authoring.swift in Sources */,
 				3B47F3F744644F75EC526864 /* Store.swift in Sources */,
 				DAA12FCBDE7167719E47D61C /* ValueBeltView.swift in Sources */,
+				152B0A8B6630A0551F59BEC8 /* WhatsNextView.swift in Sources */,
 				58E85D487A2442763DF9D9EA /* WitnessCardView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

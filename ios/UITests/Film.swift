@@ -55,6 +55,7 @@ final class Film: XCTestCase {
     }
 
     @MainActor func test4Rest() { // stills only, to check the look
+        let home = open(0); drift(home, from: 0.75, to: 0.35); pause(1); shot("next")
         _ = open(3); shot("files"); _ = open(4); shot("profile")
         let app = XCUIApplication(); app.launchArguments = ["-qa", "UITEST_film"]; app.launch(); pause(4); shot("signin")
     }

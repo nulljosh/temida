@@ -6,18 +6,8 @@ struct NextStepsView: View {
     @State private var planning: PlanRequest?
     @State private var calling: CallToMake?
 
-    private var checklist: [ChecklistItem] {
-        switch store.activeCase {
-        case .rcmp:   return caseChecklist
-        case .family: return familyCaseChecklist
-        case .muni:   return muniCaseChecklist
-        case .bylaw:  return bylawCaseChecklist
-        }
-    }
-    private var open: [ChecklistItem] {
-        checklist.filter { !store.completedItems.contains($0.id) }
-            .sorted { ($0.priority == .now ? 0 : 1) < ($1.priority == .now ? 0 : 1) }
-    }
+    private var checklist: [ChecklistItem] { store.checklist }
+    private var open: [ChecklistItem] { store.openSteps }
     private var done: [ChecklistItem] { checklist.filter { store.completedItems.contains($0.id) } }
 
     var body: some View {

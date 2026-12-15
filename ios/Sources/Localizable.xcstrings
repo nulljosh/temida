@@ -1058,22 +1058,22 @@
             "value": "Llamar a %@"
           }
         },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ਨੂੰ ਕਾਲ ਕਰੋ"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "拨打 %@"
+            "value": "致电 %@"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "撥打 %@"
-          }
-        },
-        "pa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ ਨੂੰ ਕਾਲ ਕਰੋ"
+            "value": "致電 %@"
           }
         }
       }
@@ -8059,6 +8059,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "v%@ ਵਿੱਚ ਨਵਾਂ ਕੀ ਹੈ"
+          }
+        }
+      }
+    },
+    "What's next": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La suite"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo siguiente"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਅੱਗੇ ਕੀ ਹੈ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一步"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一步"
           }
         }
       }

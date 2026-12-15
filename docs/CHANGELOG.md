@@ -3,6 +3,12 @@
 ## 1.2.0 - 2026-12-15
 One version number from here on. The web had reached 11 while the App Store app was on 1.1, so everything now follows the App Store. Older headings below keep the numbers they had.
 
+- What's next: the first three calls or steps sit near the top of the Case tab on iPhone and Mac.
+- Calls in the Tasks tab on iPhone and Mac: tap one for the number, the script and notes, and check it off.
+- iPhone and Mac match the website: slate, engraved hills, the same cards.
+- Files and journal entries can be deleted on iPhone with a press and hold, and both apps ask first.
+- No guessed odds. Nothing in Temida scores your chances.
+- The landing page shows the real app in three short clips.
 - The landing page moves: the hills shift in depth as you scroll, and the footer glyphs play.
 - Law library on the web: 22 sections of the Charter, Criminal Code, BC Limitation Act and BC Mental Health Act, with search, linked from deadlines.
 - New landing page, built for phones first: a working demo on a made-up case, engraved hills behind it, the same engraving as glyphs in the footer, and text links.

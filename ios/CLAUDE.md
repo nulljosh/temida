@@ -19,6 +19,10 @@ or `MuniCaseData.swift` is hardcoded case content; only types and empty containe
 - `Sources/Models/Planner.swift` — sends a next step to Reminders or Calendar (EventKit); also `Color.brandSlate`
 - `Sources/Views/OnboardingView.swift` — the launch splash (first launch on a device only), `LaunchingView` (every later wait) and the three-step new-account welcome
 - `Sources/Views/NextStepsView.swift` — Tasks tab: open steps first, done below, Remind Me / Add to Calendar
+- `Sources/Views/CallsView.swift`, `Sources/Models/CallToMake.swift`: the calls at the top of Tasks and the sheet for one call. `NextStepsView` owns the sheet: one attached to a list Section never opens
+- `Sources/Views/WhatsNextView.swift`: the next three calls or steps on the Case tab
+- `Sources/Views/Engraving.swift`: the engraved hills behind the case card and sign-in
+- `UITests/Film.swift`, `film.yml`: the landing page clips and stills, run by `.github/workflows/film.yml` on every push to the `film` branch
 - `Sources/Views/ProfileView.swift` — Profile tab: name, photo (upload or generate), case picker, reset password, sign out, delete account, about
 - `Sources/Views/SignInView.swift` — shared sign-in: email, then password; Apple and Google as matching 48pt capsules
 - `Sources/Views/BiometricLockView.swift` — Face ID / Touch ID lock screen (auto-prompts on appear, retry button)
