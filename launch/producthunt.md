@@ -13,7 +13,7 @@ Pricing: Free.
 Links
 Web: https://temida.jaybulb.com
 App Store: https://apps.apple.com/app/id6787857503
-GitHub: private repo, not public
+GitHub: https://github.com/nulljosh/temida
 
 ## First comment
 

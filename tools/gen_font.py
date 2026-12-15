@@ -5,9 +5,9 @@ book faces law firms and Anthropic use, so headlines read as considered rather t
 the system font. Same method as coda's Quip Sans: pinned release, renamed, OFL shipped beside the fonts, original
 copyright kept in the name table. Two weights, Latin only, every build the same bytes.
 
-    python3 scripts/gen_font.py            # writes web/fonts/TemidaSerif-{Regular,Semibold}.woff2 + .ttf + OFL.txt
-    python3 scripts/gen_font.py --check    # named Temida Serif, OFL present, original copyright kept
-Needs fonttools and brotli (uv run --with fonttools --with brotli python scripts/gen_font.py).
+    python3 tools/gen_font.py            # writes web/fonts/TemidaSerif-{Regular,Semibold}.woff2 + .ttf + OFL.txt
+    python3 tools/gen_font.py --check    # named Temida Serif, OFL present, original copyright kept
+Needs fonttools and brotli (uv run --with fonttools --with brotli python tools/gen_font.py).
 """
 import io
 import os

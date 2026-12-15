@@ -1,7 +1,9 @@
 # Architecture
 
+<img src="architecture.svg" width="600">
+
 Temida keeps one person's case in one brief: facts, grounds, people, dates, money and the next
-step. It ships on the web and iPhone, and builds for Mac (no App Store record yet). A Kotlin
+step. It ships on the web and iPhone, and builds for Mac. A Kotlin
 Multiplatform module (`kmp/`) covers Android and desktop. It is not shipped.
 
 ## How it runs

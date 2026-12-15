@@ -7,7 +7,7 @@ grounds and documents that a caseworker or lawyer would normally track for
 you. Temida keeps it in one place instead, for people running their own
 cases.
 
-Web, iOS and macOS. The code is private because it once held real case detail.
+Web, iOS and macOS. The code is open source and holds no case content.
 Live at [temida.jaybulb.com](https://temida.jaybulb.com).
 
 ## Case Data Model
@@ -52,7 +52,7 @@ temida/
 
 ## Security / Privacy
 
-Private repo. No case content ships in source or in the public page: the landing is an
+No case content ships in source or in the public page: the landing is an
 empty shell until a signed-in user's own rows fill it, and two checks gate every
 deploy (a scan of the live page and a scan of the source). Uploaded photos are
 re-encoded on the device first, which drops their location data.

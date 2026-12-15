@@ -21,8 +21,7 @@ No paid API found in the app. Accounts and sync run on jaybulb-api, on Cloudflar
 ## Where we are
 
 - 2026-10-19: renamed to Temida, because Themis is taken on the store. The store listing changed with 1.1.0.
-- 2026-10-19: the repo went public from one clean commit. The old history lives in a private repo.
-- 2026-08-27: version 1.0.3 was pulled from sale after screenshots showed case data. It was restored once 1.0.3 cleared review.
+- 2026-10-19: the repo went public from one clean commit.
 - Revenue: no verified number (the App Store Connect key cannot read sales yet).
 
 ## Role in the company plan

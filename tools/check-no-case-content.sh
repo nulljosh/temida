@@ -42,11 +42,11 @@ scan() {
 # lines — authorship, not case content.
 HITS=$(scan ios/ macos/ web/ kmp/ --exclude-dir=build --exclude-dir=.gradle)
 
-# Advisory: project notes and tooling. CLAUDE.md/roadmap.md legitimately discuss the
+# Advisory: project notes and tooling. CLAUDE.md and docs/ legitimately discuss the
 # cases (file numbers, incident dates) and always matched, which kept the gate red and
 # made a real regression indistinguishable from the usual noise. Still reported, so
-# drift stays visible — just not fatal. The repo is private; these files never ship.
-NOTES=$(scan tools/ ./*.md)
+# drift stays visible, just not fatal. The repo is public, so fix anything it prints.
+NOTES=$(scan tools/ docs/ launch/ .github/ ./*.md)
 
 if [[ -n "$HITS" ]]; then
   echo "FAIL — identifying case content found in shipping source (ios/ macos/ web/ kmp/):" >&2
@@ -57,7 +57,7 @@ if [[ -n "$HITS" ]]; then
 fi
 
 if [[ -n "$NOTES" ]]; then
-  echo "note: case references in project notes (not fatal, these never ship):"
+  echo "note: case references in project notes (not fatal, but this repo is public):"
   echo "$NOTES" | sed 's/^/  /' | cut -c1-120
   echo ""
 fi

@@ -9,7 +9,7 @@ hangers and two flat pans. White on a slate gradient tile. No text, no outline, 
 hanging off a shaft. It also reads as a T.
 
 - `../Temida.icon` is the source of truth (Icon Composer), used by iOS and macOS (`ASSETCATALOG_COMPILER_APPICON_NAME: Temida`).
-- `../icon.svg` is the flat copy for READMEs (80 px) and the web. `icon-1024.png` is the App Store icon, no alpha.
+- `../web/icon.svg` is the flat copy for READMEs (80 px) and the web. `icon-1024.png` is the App Store icon, no alpha.
 - `mark.svg` is the glyph alone in `currentColor`, for the nav and footer.
 - One glyph source drives every copy (tiles, marks, favicons, launch logo, `Temida.icon/Assets/glyph.png`). It must read at 29 px.
 
@@ -29,7 +29,7 @@ amber for "soon", green for money gained and steps done. Never cream, sand, yell
 On the accent, text is white in light mode and near-black (`#0b0f1a`) in dark mode.
 
 ## Type
-- **Headlines:** Temida Serif (Newsreader, OFL, renamed by `scripts/gen_font.py`; Regular and Semibold in
+- **Headlines:** Temida Serif (Newsreader, OFL, renamed by `tools/gen_font.py`; Regular and Semibold in
   `web/fonts/`). A brief is set in a serif. Track at -0.015em.
 - **Everything else:** the system font, `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif`.
 - Scale 34/41, 22/28, 17/24, 15/20, 13/18. Labels are sentence case at 13, never spaced-out capitals.
