@@ -1,4 +1,4 @@
-<img src="web/icon.svg" width="80">
+<img src="screenshots/icon.png" width="80" alt="Temida icon">
 
 # Temida
 
