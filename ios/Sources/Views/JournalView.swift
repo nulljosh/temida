@@ -3,6 +3,7 @@ import SwiftUI
 struct JournalView: View {
     @EnvironmentObject private var store: Store
     @State private var showingForm = false
+    @State private var deleting: JournalEntry?
     @State private var editingEntry: JournalEntry? = nil
     @State private var newDate = Date.now
     @State private var newText = ""
@@ -46,12 +47,8 @@ struct JournalView: View {
                 .padding(.vertical, 14)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
-                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                .contextMenu { // swipes only work inside a List
                     if !seedDates.contains(entry.date) {
-                        Button(role: .destructive) {
-                            Task { await store.deleteJournalEntry(date: entry.date) }
-                        } label: { Label("Delete", systemImage: "trash") }
-
                         Button {
                             editingEntry = entry
                             newDate = {
@@ -61,7 +58,10 @@ struct JournalView: View {
                             newText = entry.text
                             showingForm = true
                         } label: { Label("Edit", systemImage: "pencil") }
-                            .tint(.briefAccent)
+
+                        Button(role: .destructive) {
+                            deleting = entry
+                        } label: { Label("Delete", systemImage: "trash") }
                     }
                 }
                 .accessibilityElement(children: .combine)
@@ -76,7 +76,7 @@ struct JournalView: View {
                             newText = entry.text
                             showingForm = true
                         }
-                        Button("Delete") { Task { await store.deleteJournalEntry(date: entry.date) } }
+                        Button("Delete") { deleting = entry }
                     }
                 }
                 if idx < entries.count - 1 { Divider() }
@@ -84,6 +84,9 @@ struct JournalView: View {
         }
         .padding(Spacing.mdPlus)
         .temidaCard()
+        .confirmationDialog("Delete this entry?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), titleVisibility: .visible, presenting: deleting) { entry in
+            Button("Delete", role: .destructive) { Task { await store.deleteJournalEntry(date: entry.date) } }
+        } message: { _ in Text("This can't be undone.") }
         .sheet(isPresented: $showingForm, onDismiss: { editingEntry = nil; newText = "" }) {
             NavigationStack {
                 Form {

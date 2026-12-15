@@ -33,7 +33,7 @@ jobs:
           mkdir -p out; xcrun simctl io "$D" recordVideo --codec h264 --force raw.mp4 > rec.log 2>&1 & REC=$!
           until grep -q 'Recording started' rec.log; do sleep 0.2; done
           python3 -c "import time; print('RECORD x', time.time())" > steps.txt
-          T=0; TEST_RUNNER_DEMO="$(cat ../tools/demo-brief.json)" TEST_RUNNER_SHOTS="$PWD/out" xcodebuild test-without-building -scheme Film -destination "platform=iOS Simulator,id=$D" -derivedDataPath build > test.log 2>&1 || T=1
+          T=0; TEST_RUNNER_DEMO="$GITHUB_WORKSPACE/tools/demo-brief.json" TEST_RUNNER_SHOTS="$PWD/out" xcodebuild test-without-building -scheme Film -destination "platform=iOS Simulator,id=$D" -derivedDataPath build > test.log 2>&1 || T=1
           kill -INT $REC; wait $REC || true
           grep -h '^STEP' test.log | tee -a steps.txt; grep -E 'error:|Test Case.*(passed|failed)' test.log | sort -u | head -20 || true
           python3 - <<'PY'
@@ -73,7 +73,7 @@ jobs:
           print(mine.first?["kCGWindowNumber"] ?? "")
           S
           swiftc win.swift -o win; mkdir -p shots; A="$PWD/build/Build/Products/Debug/Temida.app/Contents/MacOS/Temida"
-          for t in Light Dark; do [ $t = Dark ] && defaults write -g AppleInterfaceStyle Dark; for tab in case next money documents actions profile signin; do
+          for t in Light Dark; do [ $t = Dark ] && osascript -e 'tell application "System Events" to tell appearance preferences to set dark mode to true'; for tab in case next money documents actions profile signin; do
             if [ $tab = signin ]; then set --; else set -- -demoJSON "$(cat ../tools/demo-brief.json)"; fi
             "$A" "$@" -tab $tab -AppleInterfaceStyle $t -ApplePersistenceIgnoreState YES -qa UITEST_x > /dev/null 2>&1 & P=$!
             sleep 7; W=$(./win $P); [ -n "$W" ] && screencapture -x -o -l "$W" "shots/mac-$tab-$t.png" || echo "no window: $tab $t"; kill $P; wait $P 2>/dev/null || true

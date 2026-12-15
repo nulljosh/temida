@@ -3,6 +3,7 @@ import SwiftUI
 struct JournalView: View {
     @EnvironmentObject private var store: Store
     @State private var showingForm = false
+    @State private var deleting: JournalEntry?
     @State private var editingEntry: JournalEntry? = nil
     @State private var newDate = Date.now
     @State private var newText = ""
@@ -60,9 +61,9 @@ struct JournalView: View {
                                 .accessibilityLabel("Edit")
 
                             Button {
-                                Task { await store.deleteJournalEntry(date: entry.date) }
+                                deleting = entry
                             } label: { Image(systemName: "trash").font(.temidaText(13)) }
-                                .buttonStyle(.plain).foregroundStyle(.briefDanger)
+                                .buttonStyle(.plain).foregroundStyle(.secondary)
                                 .accessibilityLabel("Delete")
                         }
                         .padding(.top, 2)
@@ -75,6 +76,9 @@ struct JournalView: View {
         }
         .padding(18)
         .temidaCard()
+        .confirmationDialog("Delete this entry?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), titleVisibility: .visible, presenting: deleting) { entry in
+            Button("Delete", role: .destructive) { Task { await store.deleteJournalEntry(date: entry.date) } }
+        } message: { _ in Text("This can't be undone.") }
         .sheet(isPresented: $showingForm, onDismiss: { editingEntry = nil; newText = "" }) {
             NavigationStack {
                 Form {

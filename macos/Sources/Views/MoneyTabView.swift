@@ -71,13 +71,13 @@ struct MoneyTabView: View {
 
                     SectionCard("Per-head damages stack") {
                         VStack(spacing: 0) {
-                            HStack { Text("Head").frame(maxWidth:.infinity,alignment:.leading); Text("Range"); Text("Note").frame(width:noteWidth,alignment:.leading) }
+                            HStack { Text("Head").frame(maxWidth:.infinity,alignment:.leading); Text("Range").frame(width:rangeWidth,alignment:.trailing); Text("Note").frame(minWidth:noteWidth,maxWidth:.infinity,alignment:.leading) }
                                 .font(.temidaText(13)).foregroundStyle(.secondary).padding(.bottom,8)
                             ForEach(activeDamageHeads) { h in
                                 HStack(alignment:.top) {
                                     Text(h.head).font(.temidaText(13)).frame(maxWidth:.infinity,alignment:.leading).lineSpacing(2)
                                     Text(h.range).font(.temidaText(13).weight(.semibold)).foregroundStyle(.briefWarn).frame(width:rangeWidth,alignment:.trailing)
-                                    Text(verbatim: h.note).font(.temidaText(13)).foregroundStyle(.secondary).frame(width:noteWidth,alignment:.leading)
+                                    Text(verbatim: h.note).font(.temidaText(13)).foregroundStyle(.secondary).frame(minWidth:noteWidth,maxWidth:.infinity,alignment:.leading)
                                 }
                                 .padding(.vertical,6)
                                 .accessibilityElement(children: .combine)

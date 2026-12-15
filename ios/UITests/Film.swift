@@ -2,12 +2,13 @@ import XCTest
 
 /// Plays the three clips on the landing page, on the made-up case. film.yml records the screen and cuts at the STEP lines.
 final class Film: XCTestCase {
+    override func setUp() { continueAfterFailure = false }
     private func mark(_ name: String) { print("STEP \(name) \(Date().timeIntervalSince1970)") }
     private func pause(_ s: Double) { Thread.sleep(forTimeInterval: s) }
 
     @MainActor private func open(_ tab: Int) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-demoJSON", ProcessInfo.processInfo.environment["DEMO"] ?? "", "-tab", "\(tab)", "-qa", "UITEST_film"]
+        app.launchArguments = ["-demoFile", ProcessInfo.processInfo.environment["DEMO"] ?? "", "-tab", "\(tab)", "-qa", "UITEST_film"]
         app.launch()
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 20))
         pause(2)

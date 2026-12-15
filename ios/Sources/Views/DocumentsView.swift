@@ -3,6 +3,7 @@ import SwiftUI
 struct DocumentsView: View {
     @EnvironmentObject private var store: Store
     @State private var showingForm = false
+    @State private var deleting: DocumentEntry?
     @State private var newDate = Date.now
     @State private var newTitle = ""
     @State private var newText = ""
@@ -55,20 +56,23 @@ struct DocumentsView: View {
                 .padding(.vertical, 14)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
-                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                .contextMenu { // swipes only work inside a List
                     Button(role: .destructive) {
-                        Task { await store.deleteDocumentEntry(date: entry.date, title: entry.title) }
+                        deleting = entry
                     } label: { Label("Delete", systemImage: "trash") }
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityAction(named: Text("Delete")) {
-                    Task { await store.deleteDocumentEntry(date: entry.date, title: entry.title) }
+                    deleting = entry
                 }
                 if idx < entries.count - 1 { Divider() }
             }
         }
         .padding(Spacing.mdPlus)
         .temidaCard()
+        .confirmationDialog("Delete this document?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), titleVisibility: .visible, presenting: deleting) { entry in
+            Button("Delete", role: .destructive) { Task { await store.deleteDocumentEntry(date: entry.date, title: entry.title) } }
+        } message: { _ in Text("This can't be undone.") }
         .sheet(isPresented: $showingForm, onDismiss: { newTitle = ""; newText = "" }) {
             NavigationStack {
                 Form {

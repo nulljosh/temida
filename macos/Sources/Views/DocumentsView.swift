@@ -3,6 +3,7 @@ import SwiftUI
 struct DocumentsView: View {
     @EnvironmentObject private var store: Store
     @State private var showingForm = false
+    @State private var deleting: DocumentEntry?
     @State private var newDate = Date.now
     @State private var newTitle = ""
     @State private var newText = ""
@@ -55,9 +56,9 @@ struct DocumentsView: View {
                     }
                     Spacer()
                     Button {
-                        Task { await store.deleteDocumentEntry(date: entry.date, title: entry.title) }
+                        deleting = entry
                     } label: { Image(systemName: "trash").font(.temidaText(13)) }
-                        .buttonStyle(.plain).foregroundStyle(.briefDanger)
+                        .buttonStyle(.plain).foregroundStyle(.secondary)
                         .padding(.top, 2)
                         .accessibilityLabel("Delete")
                 }
@@ -68,6 +69,9 @@ struct DocumentsView: View {
         }
         .padding(18)
         .temidaCard()
+        .confirmationDialog("Delete this document?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), titleVisibility: .visible, presenting: deleting) { entry in
+            Button("Delete", role: .destructive) { Task { await store.deleteDocumentEntry(date: entry.date, title: entry.title) } }
+        } message: { _ in Text("This can't be undone.") }
         .sheet(isPresented: $showingForm, onDismiss: { newTitle = ""; newText = "" }) {
             NavigationStack {
                 Form {
