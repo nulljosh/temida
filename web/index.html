@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>document.documentElement.classList.add('js')</script>
 <meta charset="UTF-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -27,11 +26,10 @@
     <meta name="twitter:image" content="https://temida.jaybulb.com/og.png?v=2">
   </head>
 <body data-accent="red" data-activecase="rcmp">
-<script>document.body.dataset.theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'white' : 'dark';</script>
 
 <!-- Covers the landing while a saved session loads. The logo animates once per device; after that it is a plain cover (.quiet). auth.js fades it. -->
 <div class="splash" id="splash" hidden aria-hidden="true"><div class="splash-mark"></div><span>Temida</span></div>
-<script>try { if (localStorage.getItem('spark.session')) { var sp = document.getElementById('splash'); if (localStorage.getItem('temida.splash')) sp.className += ' quiet'; else localStorage.setItem('temida.splash', '1'); sp.hidden = false; } } catch (e) {}</script>
+<script src="boot.js?v=1"></script>
 
 
 <div class="auth-overlay" id="authOverlay">
@@ -228,13 +226,13 @@
     <span class="pulse">Active outreach</span>
   </div>
   <div class="case-switcher">
-    <button class="cs-btn active" data-case="rcmp" onclick="setActiveCase('rcmp')">CASE-0001</button>
-    <button class="cs-btn" data-case="family" onclick="setActiveCase('family')">CASE-0002</button>
-    <button class="cs-btn" data-case="muni" onclick="setActiveCase('muni')">CASE-0003</button>
-    <button class="cs-btn" data-case="bylaw" onclick="setActiveCase('bylaw')">CASE-0004</button>
+    <button class="cs-btn active" data-case="rcmp">CASE-0001</button>
+    <button class="cs-btn" data-case="family">CASE-0002</button>
+    <button class="cs-btn" data-case="muni">CASE-0003</button>
+    <button class="cs-btn" data-case="bylaw">CASE-0004</button>
   </div>
   <div style="font-family:var(--sans);font-size:10.5px;color:var(--muted)">Today <span style="color:var(--ink)" id="todayStr">&mdash;</span></div>
-  <button class="strip-btn print-btn" onclick="window.print()" title="Print" aria-label="Print">&#9113;</button>
+  <button class="strip-btn print-btn" title="Print" aria-label="Print">&#9113;</button>
   <button class="strip-btn" id="tweaksBtn" title="Shift+T" aria-label="Tweaks">&#9881;</button>
 </div>
 
@@ -256,21 +254,5 @@
 
 <script src="spark-client.js"></script>
 <script src="auth.js?v=65"></script>
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
-}
-</script>
-<script>
-(function(){
-  if (!('IntersectionObserver' in window)) return;
-  document.querySelectorAll('.lp-section, .lp-final').forEach(function(el){ el.classList.add('reveal'); });
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-
-})();
-</script>
 </body>
 </html>

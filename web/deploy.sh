@@ -15,7 +15,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 
 # _headers must stay in this list. It carries the CSP and HSTS; Pages only applies it if
 # it is actually uploaded, and for months it was not, so the site shipped with no CSP at all.
-PUBLISH=(auth.js i18n.js i18n.json spark-client.js script.js style.css sw.js manifest.json _headers
+PUBLISH=(boot.js auth.js i18n.js i18n.json spark-client.js script.js style.css sw.js manifest.json _headers
          icon.svg favicon.svg apple-touch-icon.png privacy.html tokens.css og.png engrave.js webmcp.js author.js law.js law.json calls.js hero.css hero.js shot-case.webp shot-tasks.webp shot-money.webp clip-case.mp4 clip-tasks.mp4 clip-money.mp4)
 
 STAGE="$(mktemp -d)"
@@ -29,6 +29,9 @@ cp index.html "$STAGE/index.html"
 # Syntax gate — never ship JS that won't parse.
 node --check "$STAGE/script.js"
 node --check "$STAGE/auth.js"
+node --check "$STAGE/boot.js"
+# _headers refuses inline scripts, so one slipped back into the page would silently not run.
+if grep -nE "<script>| on[a-z]+=\"" "$STAGE/index.html"; then echo "inline script in index.html"; exit 1; fi
 node --check "$STAGE/spark-client.js"
 node --check "$STAGE/law.js"
 node --check "$STAGE/calls.js"
