@@ -44,9 +44,13 @@
 	<false/>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.productivity</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Temida adds the next steps you choose to your calendar.</string>
 	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
 	<string>Temida adds the next steps you choose to your calendar.</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Temida adds the next steps you choose to Reminders.</string>
+	<key>NSRemindersUsageDescription</key>
 	<string>Temida adds the next steps you choose to Reminders.</string>
 </dict>
 </plist>

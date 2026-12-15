@@ -7,14 +7,16 @@ private struct Badge {
 }
 
 struct CoverHeaderView: View {
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(verbatim: eyebrow.isEmpty ? store.activeCase.rawValue : "\(store.activeCase.rawValue) · \(eyebrow)")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+            if !caption.isEmpty {
+                Text(verbatim: caption)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
 
             titleText
                 .font(.temidaHeadline(28))
@@ -60,11 +62,17 @@ struct CoverHeaderView: View {
     private var titleText: Text {
         let c = frag(store.activeCase).cover
         guard let c else { return Text(verbatim: briefTitle.isEmpty ? store.activeCase.rawValue : briefTitle) }
-        return Text(c.l) + Text(verbatim: " v. ").italic().foregroundStyle(Color.secondary) + Text(c.r)
+        return Text(c.l) + Text(verbatim: " v. ").italic().foregroundColor(.secondary) + Text(c.r)
     }
 
     // Eyebrow and badges ("first|second") come from fragment prose, never from source.
     private var eyebrow: String { frag(store.activeCase).prose["eyebrow"] ?? "" }
+
+    /// The case number shows only where there is more than one case to tell apart, and never when it is already the title.
+    private var caption: String {
+        let numbered = CaseID.shown.count > 1 && (frag(store.activeCase).cover != nil || !briefTitle.isEmpty)
+        return [numbered ? store.activeCase.rawValue : "", eyebrow].filter { !$0.isEmpty }.joined(separator: " · ")
+    }
 
     private var sub: String { frag(store.activeCase).blurb }
 

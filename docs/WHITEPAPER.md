@@ -44,7 +44,7 @@ unlocked is a likelier leak than a stolen password.
 temida/
   web/        Vanilla JS PWA
   ios/        SwiftUI, iOS 17+
-  macos/      SwiftUI, macOS 14+
+  macos/      SwiftUI, macOS 13.3+
   kmp/        Kotlin Multiplatform, Android and desktop (not shipped)
   tools/      Checks and demo data
   tests/      Runnable check for the checklist id scheme

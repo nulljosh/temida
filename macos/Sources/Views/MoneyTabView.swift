@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct MoneyTabView: View {
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
     @State private var barsVisible = false
     // Column widths grow with the text size so the table wraps instead of clipping.
     @ScaledMetric(relativeTo: .footnote) private var rangeWidth: CGFloat = 90
@@ -23,7 +23,7 @@ struct MoneyTabView: View {
 
     private var moneyEmpty: Bool { scenarios.isEmpty && activeDamageHeads.isEmpty }
     private var emptyMoney: some View {
-        ContentUnavailableView("No money figures yet", systemImage: "chart.bar",
+        EmptyState("No money figures yet", systemImage: "chart.bar",
             description: Text("Damages and settlement ranges show here once the brief has them."))
     }
 

@@ -49,6 +49,7 @@
 		E09476E71089A185BD2E7FE1 /* Spacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 149C1F776067C58E9CB4C5A1 /* Spacing.swift */; };
 		ECDC0DDC500865B30D813604 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9B87A2342470BF701D407A2 /* ContentView.swift */; };
 		F72B8F03336FF530F26D3749 /* ChecklistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB1904EFAE5E3C6CDA4B2CF4 /* ChecklistView.swift */; };
+		4BC6F01848503CC2BB04F62F /* Compat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12496618EF741942C9179E38 /* Compat.swift */; };
 		F9E04602F1BFDE40AFC03FF3 /* CoverHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F60B9F2F54FD3EBC326C635 /* CoverHeaderView.swift */; };
 /* End PBXBuildFile section */
 
@@ -60,6 +61,7 @@
 		149C1F776067C58E9CB4C5A1 /* Spacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Spacing.swift; sourceTree = "<group>"; };
 		1AB2CF1E29133E73B5856CD8 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		1C2E3FE5AA8BC3F51295CFBE /* AddToCaseSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddToCaseSheet.swift; sourceTree = "<group>"; };
+		12496618EF741942C9179E38 /* Compat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Compat.swift; sourceTree = "<group>"; };
 		1F60B9F2F54FD3EBC326C635 /* CoverHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoverHeaderView.swift; sourceTree = "<group>"; };
 		205FB5BB03832F44C58460BD /* TemidaSerif-Semibold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "TemidaSerif-Semibold.ttf"; sourceTree = "<group>"; };
 		28A3B1A7CE0AEE69EFFE588D /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
@@ -180,6 +182,7 @@
 				A92E2B6E3E576227CD36BF48 /* CallScriptView.swift */,
 				087AB2C4A4A40D961A36180E /* CaseTabView.swift */,
 				DB1904EFAE5E3C6CDA4B2CF4 /* ChecklistView.swift */,
+				12496618EF741942C9179E38 /* Compat.swift */,
 				1F60B9F2F54FD3EBC326C635 /* CoverHeaderView.swift */,
 				D6D2FF5DAB2D788DFDC44619 /* DocumentsTabView.swift */,
 				0FEC5B199860AD73E675E74B /* DocumentsView.swift */,
@@ -296,6 +299,7 @@
 				40A81CB4DC1E621A48839CEB /* ChecklistIndex.swift in Sources */,
 				F72B8F03336FF530F26D3749 /* ChecklistView.swift in Sources */,
 				ECDC0DDC500865B30D813604 /* ContentView.swift in Sources */,
+				4BC6F01848503CC2BB04F62F /* Compat.swift in Sources */,
 				F9E04602F1BFDE40AFC03FF3 /* CoverHeaderView.swift in Sources */,
 				9DCA9F19A33EC5994D30BFAC /* DocumentsTabView.swift in Sources */,
 				26DE20D09FD3E62AAD9E689C /* DocumentsView.swift in Sources */,
@@ -374,7 +378,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.3;
 				MARKETING_VERSION = 1.1.2;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -439,7 +443,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.3;
 				MARKETING_VERSION = 1.1.2;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;

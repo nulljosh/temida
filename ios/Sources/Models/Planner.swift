@@ -77,8 +77,31 @@ enum Planner {
         set { UserDefaults.standard.set(newValue, forKey: followKey) }
     }
 
+    // macOS 13 has one kind of access for each, asked for with the older call.
+    private static var canEditReminders: Bool {
+        let status = EKEventStore.authorizationStatus(for: .reminder)
+        #if os(macOS)
+        guard #available(macOS 14, *) else { return status == .authorized }
+        #endif
+        return status == .fullAccess
+    }
+
+    private static func askForReminders() async throws -> Bool {
+        #if os(macOS)
+        guard #available(macOS 14, *) else { return try await store.requestAccess(to: .reminder) }
+        #endif
+        return try await store.requestFullAccessToReminders()
+    }
+
+    private static func askForCalendar() async throws -> Bool {
+        #if os(macOS)
+        guard #available(macOS 14, *) else { return try await store.requestAccess(to: .event) }
+        #endif
+        return try await store.requestWriteOnlyAccessToEvents()
+    }
+
     static func follow(_ old: String, to new: String, title: String, notes: String?, due: Date) {
-        guard let id = followed[old], EKEventStore.authorizationStatus(for: .reminder) == .fullAccess,
+        guard let id = followed[old], canEditReminders,
               let reminder = store.calendarItem(withIdentifier: id) as? EKReminder else { return }
         reminder.title = title
         reminder.notes = notes
@@ -90,7 +113,7 @@ enum Planner {
     }
 
     static func remind(_ title: String, notes: String?, due: Date, follow key: String? = nil) async throws {
-        guard try await store.requestFullAccessToReminders() else { throw Failure.denied(String(localized: "Reminders")) }
+        guard try await askForReminders() else { throw Failure.denied(String(localized: "Reminders")) }
         guard let list = store.defaultCalendarForNewReminders() else { throw Failure.noList(String(localized: "Reminders")) }
         let reminder = EKReminder(eventStore: store)
         reminder.title = title
@@ -103,7 +126,7 @@ enum Planner {
     }
 
     static func schedule(_ title: String, notes: String?, start: Date, minutes: Int = 30) async throws {
-        guard try await store.requestWriteOnlyAccessToEvents() else { throw Failure.denied(String(localized: "Calendar")) }
+        guard try await askForCalendar() else { throw Failure.denied(String(localized: "Calendar")) }
         guard let calendar = store.defaultCalendarForNewEvents else { throw Failure.noList(String(localized: "Calendar")) }
         let event = EKEvent(eventStore: store)
         event.title = title

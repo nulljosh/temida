@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ChecklistView: View {
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
 
     private var checklist: [ChecklistItem] {
         switch store.activeCase {

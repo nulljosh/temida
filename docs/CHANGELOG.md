@@ -5,6 +5,12 @@
 - New icon with real depth, redrawn from one source (`tools/gen_icon.mjs`). The Mac icon has rounded corners on every version of macOS.
 - New brand kit and design tokens. Red now only ever means a deadline.
 - Web: the opening logo plays once per device, and onboarding can never come back after it is done.
+- The Mac app runs on macOS 13.3 and later. It needed macOS 14 before.
+- The Mac app signs out when its window closes or it quits, and every launch starts at sign-in. iPhone stays signed in.
+- The animated splash shows on the first launch only. After that the app opens on a plain background, with no wait.
+- The new-account welcome shows once per account, even if saving that fails.
+- Mac forms have proper margins and size, and the task menu is a button instead of a grey bar.
+- The case name shows once at the top of the Case tab on iPhone and Mac. The title bar says Case, never a party's name.
 
 ## [v6.4.0] - 2026-10-19
 

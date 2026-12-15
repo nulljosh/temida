@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ActionsTabView: View {
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
     private var rcmp: Bool  { store.activeCase == .rcmp }
     private var muni: Bool  { store.activeCase == .muni }
 
@@ -71,7 +71,7 @@ struct ActionsTabView: View {
 
     private var timelineSection: some View {
         SectionCard("Timeline") {
-            VStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: 0) {
                 let timeline: [TimelineStep] = {
                     switch store.activeCase { case .rcmp: return caseTimeline; case .family: return familyCaseTimeline; case .muni: return muniCaseTimeline; case .bylaw: return bylawCaseTimeline }
                 }()

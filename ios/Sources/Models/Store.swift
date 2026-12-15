@@ -3,7 +3,6 @@ import CryptoKit
 #if os(iOS)
 import LocalAuthentication
 #endif
-import Observation
 import SwiftUI
 
 // One Store for iOS and macOS, on jaybulb-api (API.swift) like the web app: edit anywhere, see it everywhere.
@@ -55,33 +54,32 @@ enum AuthStep { case email, password }
 // MARK: - Store
 
 @MainActor
-@Observable
-final class Store {
-    var needsSignIn = true
+final class Store: ObservableObject {
+    @Published var needsSignIn = true
     #if os(iOS)
-    var biometricLocked = true
+    @Published var biometricLocked = true
     #else
-    var biometricLocked = false
+    @Published var biometricLocked = false
     #endif
-    var authStep: AuthStep = .email
-    var signInError: String?
-    var signInNotice: String?
-    var activeCase: CaseID = .rcmp
-    private(set) var journalEntries: [JournalEntry] = []
-    private(set) var documentEntries: [DocumentEntry] = []
-    private(set) var completedItems: Set<Int> = []
-    private(set) var lawyerStatuses: [String: String] = [:]
-    var accountActionError: String?
+    @Published var authStep: AuthStep = .email
+    @Published var signInError: String?
+    @Published var signInNotice: String?
+    @Published var activeCase: CaseID = .rcmp
+    @Published private(set) var journalEntries: [JournalEntry] = []
+    @Published private(set) var documentEntries: [DocumentEntry] = []
+    @Published private(set) var completedItems: Set<Int> = []
+    @Published private(set) var lawyerStatuses: [String: String] = [:]
+    @Published var accountActionError: String?
     /// Case content lives in plain globals SwiftUI cannot observe; bumping this after a load
     /// rebuilds the views that read them (ContentView keys on it).
-    private(set) var revision = 0
+    @Published private(set) var revision = 0
 
     let api = API.shared
     var email: String? { api.email }
     var userId: String? { api.userId }
 
     /// user_metadata: full_name, avatar_url (an uploaded photo) or avatar_seed (a generated one).
-    private(set) var profile: [String: String] = [:]
+    @Published private(set) var profile: [String: String] = [:]
     var displayName: String { profile["full_name"].flatMap { $0.isEmpty ? nil : $0 } ?? email ?? "Signed in" }
 
     let statusCycle = ["none", "voicemail", "emailed", "callback", "retained"]
@@ -94,15 +92,13 @@ final class Store {
 
     // MARK: Session
 
-    /// The splash stays up until we know where to land, so sign-in and onboarding never flash.
+    /// `launching` stays on until we know where to land, so sign-in and onboarding never flash.
     @MainActor func checkSession() async {
         let started = Date()
+        UserDefaults.standard.set(true, forKey: Self.splashKey)
+        defer { launching = false; showSplash = false }
         #if DEBUG
-        if loadDemo() {
-            try? await Task.sleep(for: .seconds(0.9))
-            launching = false
-            return
-        }
+        if loadDemo() { return }
         #endif
         if await api.refresh() {
             needsSignIn = false
@@ -114,8 +110,7 @@ final class Store {
             biometricLocked = false
         }
         let rest = 0.9 - Date().timeIntervalSince(started) // let the splash animation finish
-        if rest > 0 { try? await Task.sleep(for: .seconds(rest)) }
-        launching = false
+        if showSplash, rest > 0 { try? await Task.sleep(for: .seconds(rest)) }
     }
 
     /// Every successful sign-in path ends here.
@@ -129,11 +124,14 @@ final class Store {
 
     // MARK: Onboarding: welcome, name, first brief. Shown once, to accounts with no brief yet.
 
-    var launching = true
-    private(set) var hasBrief = false
-    private var profileLoaded = false
-    private var casesChecked = false
-    private var onboardingDone = false
+    @Published var launching = true
+    /// The animated splash is for the first launch on this device. After that `launching` shows a plain background.
+    @Published private(set) var showSplash = !UserDefaults.standard.bool(forKey: splashKey)
+    private static let splashKey = "splashSeen"
+    @Published private(set) var hasBrief = false
+    @Published private var profileLoaded = false
+    @Published private var casesChecked = false
+    @Published private var onboardingDone = false
     #if DEBUG
     /// `-forceOnboarding` shows the flow on any account and writes nothing.
     static let forceOnboarding = CommandLine.arguments.contains("-forceOnboarding")
@@ -160,8 +158,19 @@ final class Store {
                 await loadCaseData()
             } catch { accountActionError = error.localizedDescription }
         }
+        rememberOnboarded() // even if the flag fails to save, the flow never comes back on this device
         await saveProfile(["onboarded": "1"])
-        onboardingDone = true // even if the flag failed to save, never trap anyone in the flow
+        onboardingDone = true
+    }
+
+    /// Accounts that finished onboarding on this device, by user id, so another new account still gets it.
+    private static let onboardedKey = "onboardedUsers"
+    private var onboardedHere: Bool {
+        userId.map { (UserDefaults.standard.stringArray(forKey: Self.onboardedKey) ?? []).contains($0) } ?? false
+    }
+    private func rememberOnboarded() {
+        guard let userId, !onboardedHere else { return }
+        UserDefaults.standard.set((UserDefaults.standard.stringArray(forKey: Self.onboardedKey) ?? []) + [userId], forKey: Self.onboardedKey)
     }
 
     @MainActor private func attempt(_ work: () async throws -> Void) async {
@@ -311,7 +320,13 @@ final class Store {
     // MARK: Profile
 
     @MainActor private func loadProfile() async {
-        if let p = try? await api.profile() { profile = p; profileLoaded = true }
+        guard let p = try? await api.profile() else { return }
+        if onboardedHere {
+            onboardingDone = true
+            if p["onboarded"] == nil { Task { try? await api.updateProfile(["onboarded": "1"]) } } // it failed to save last time
+        }
+        profile = p
+        profileLoaded = true
     }
 
     @MainActor private func saveProfile(_ change: [String: String]) async {

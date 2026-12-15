@@ -28,7 +28,7 @@ Free, no ads, and each account sees only its own case. Works in English, French,
 ```bash
 cd web && python3 -m http.server 8080                        # web
 cd ios && xcodegen generate && open Temida.xcodeproj         # iPhone, iOS 17+
-cd macos && xcodegen generate && open Temida.xcodeproj       # Mac, macOS 14+
+cd macos && xcodegen generate && open Temida.xcodeproj       # Mac, macOS 13.3+
 ```
 
 How it fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Apache 2.0.

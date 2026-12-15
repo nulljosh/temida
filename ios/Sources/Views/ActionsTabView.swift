@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ActionsTabView: View {
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
     private var rcmp: Bool  { store.activeCase == .rcmp }
     private var muni: Bool  { store.activeCase == .muni }
 

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Shown while the session check runs. The mark matches the launch screen, then settles as the
+/// Shown on the first launch on a device while the session check runs. The mark fades in and settles as the
 /// wordmark rises in. Reduce Motion skips the movement.
 struct SplashView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -14,6 +14,7 @@ struct SplashView: View {
                 .foregroundStyle(Color.brandSlate)
                 .frame(width: 88, height: 88)
                 .scaleEffect(settled ? 1 : 1.12)
+                .opacity(settled ? 1 : 0)
                 .accessibilityHidden(true)
             Text("Temida")
                 .font(.temidaHeadline(34))
@@ -21,7 +22,7 @@ struct SplashView: View {
                 .offset(y: settled ? 0 : 10)
         }
         .accessibilityElement(children: .combine)
-        .offset(y: settled ? 0 : 24) // starts centred on the mark, like the launch screen
+        .offset(y: settled ? 0 : 24) // starts centred on the mark
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(light: .white, dark: .black))
         .onAppear {
@@ -32,9 +33,29 @@ struct SplashView: View {
     }
 }
 
+/// Every later wait: nothing but the background, then a small spinner once it feels slow.
+struct LaunchingView: View {
+    @State private var slow = false
+
+    var body: some View {
+        ZStack {
+            #if os(iOS)
+            Color(uiColor: .systemBackground).ignoresSafeArea()
+            #else
+            Color(nsColor: .windowBackgroundColor)
+            #endif
+            if slow { ProgressView().controlSize(.small) }
+        }
+        .task {
+            guard (try? await Task.sleep(for: .seconds(0.8))) != nil else { return }
+            slow = true
+        }
+    }
+}
+
 /// First sign-in on a new account: welcome, your name, your first brief. Shared by iOS and macOS.
 struct OnboardingView: View {
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
     @State private var step = 0
     @State private var name = ""
     @State private var brief = ""

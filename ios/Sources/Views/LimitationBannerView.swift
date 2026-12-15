@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct LimitationBannerView: View {
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
 
     // The clock comes from the case's private fragments row: limitIncident and limitDeadline
     // (yyyy-MM-dd), limitLabel, limitSub, limitStart, limitEnd, limitExpired. No deadline, no banner.

@@ -3,7 +3,7 @@ options:
   bundleIdPrefix: com.nulljosh
   developmentLanguage: en
   deploymentTarget:
-    macOS: "14.0"
+    macOS: "13.3"
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -45,6 +45,9 @@ targets:
         LSApplicationCategoryType: public.app-category.productivity # required for Mac App Store uploads (ITMS-90242)
         NSRemindersFullAccessUsageDescription: "Temida adds the next steps you choose to Reminders."
         NSCalendarsWriteOnlyAccessUsageDescription: "Temida adds the next steps you choose to your calendar."
+        # macOS 13 reads these two; the keys above are for macOS 14 and later.
+        NSRemindersUsageDescription: "Temida adds the next steps you choose to Reminders."
+        NSCalendarsUsageDescription: "Temida adds the next steps you choose to your calendar."
         CFBundleURLTypes:
           - CFBundleURLName: com.nulljosh.brief
             CFBundleURLSchemes:

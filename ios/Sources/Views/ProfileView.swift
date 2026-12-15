@@ -4,7 +4,7 @@ import SwiftUI
 
 /// Profile and settings: who is signed in, which case is open, account actions, and about.
 struct ProfileView: View {
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
     @State private var name = ""
     @FocusState private var editingName: Bool
     @State private var choosingPhoto = false
@@ -17,7 +17,6 @@ struct ProfileView: View {
     private var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "" }
 
     var body: some View {
-        @Bindable var store = store
         NavigationStack {
             Form {
                 Section {
@@ -72,10 +71,10 @@ struct ProfileView: View {
             .formStyle(.grouped)
             .navigationTitle("Profile")
             .onAppear { name = store.profile["full_name"] ?? "" }
-            .onChange(of: store.profile["full_name"]) { _, new in if !editingName { name = new ?? "" } }
-            .onChange(of: editingName) { _, editing in if !editing { Task { await store.saveName(name) } } }
+            .onNew(store.profile["full_name"]) { new in if !editingName { name = new ?? "" } }
+            .onNew(editingName) { editing in if !editing { Task { await store.saveName(name) } } }
             .photosPicker(isPresented: $choosingPhoto, selection: $photo, matching: .images)
-            .onChange(of: photo) { _, item in
+            .onNew(photo) { item in
                 guard let item else { return }
                 uploading = true
                 Task {

@@ -5,7 +5,8 @@ import Security
 /// The same account and data as the web app: jaybulb-api on Cloudflare (Workers + D1).
 /// Email and password, Sign in with Apple, Google (code + PKCE in the system web sheet),
 /// and PostgREST-style reads and writes on the brief_* tables, scoped to the signed-in user.
-/// The refresh token lives in the Keychain; the short-lived access token stays in memory.
+/// On iPhone the refresh token lives in the Keychain. On Mac it stays in memory, so quitting, a crash
+/// or a force quit all sign you out. The short-lived access token is always in memory.
 /// Shared by iOS and macOS.
 @MainActor
 final class API {
@@ -58,7 +59,7 @@ final class API {
         email = s.user.email
     }
 
-    /// Restores the last session from the Keychain. False means sign in again.
+    /// Renews the session with the saved refresh token. False means sign in again.
     func refresh() async -> Bool {
         guard let token = Self.keychain() else { return false }
         guard let d = try? await call("POST", "/auth/token?grant_type=refresh_token",
@@ -194,7 +195,18 @@ final class API {
     /// `eq.` filter value, percent-encoded for a query string.
     static func eq(_ v: String) -> String { "eq." + (v.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? v) }
 
-    // MARK: Keychain
+    // MARK: Saved session
+    #if os(macOS)
+    private static var token: String?
+    private static func keychain(set value: String?) { token = value }
+    private static func keychain() -> String? { token }
+
+    /// Versions up to 1.1.2 saved the session. Runs at launch so none is left behind.
+    static func forgetSavedSession() {
+        SecItemDelete([kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service] as CFDictionary)
+        UserDefaults.standard.removeObject(forKey: "debugRefreshToken")
+    }
+    #else
     // Debug builds keep the token in UserDefaults: every ad-hoc re-sign changes the code hash,
     // and the keychain would ask for the login password on each launch.
     #if DEBUG
@@ -214,5 +226,6 @@ final class API {
         guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let d = out as? Data else { return nil }
         return String(data: d, encoding: .utf8)
     }
+    #endif
     #endif
 }

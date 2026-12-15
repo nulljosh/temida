@@ -3,7 +3,7 @@ import SwiftUI
 struct LawyerCardView: View {
     let lawyer: Lawyer
     @Environment(\.openURL) private var openURL
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
 
     private var status: String { store.lawyerStatuses[lawyer.id] ?? "none" }
 

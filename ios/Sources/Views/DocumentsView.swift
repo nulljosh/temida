@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct DocumentsView: View {
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
     @State private var showingForm = false
     @State private var newDate = Date.now
     @State private var newTitle = ""
@@ -32,7 +32,7 @@ struct DocumentsView: View {
             .padding(.bottom, 14)
 
             if !query.isEmpty && entries.isEmpty {
-                ContentUnavailableView.search(text: query)
+                EmptyState.search(text: query)
             } else if store.documentEntries.isEmpty {
                 Text("No documents yet. Log each letter, notice or receipt, and where the original lives.")
                     .font(.temidaText(13))

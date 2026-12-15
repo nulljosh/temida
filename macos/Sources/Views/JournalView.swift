@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct JournalView: View {
-    @Environment(Store.self) private var store
+    @EnvironmentObject private var store: Store
     @State private var showingForm = false
     @State private var editingEntry: JournalEntry? = nil
     @State private var newDate = Date.now
