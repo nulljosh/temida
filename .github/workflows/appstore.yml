@@ -4,7 +4,7 @@ name: app store
 on:
   workflow_dispatch:
     inputs:
-      runner: { description: "Apple chip Macs (macos-15) can queue past GitHub's 15 minute limit; Intel ones have their own line", type: choice, default: macos-15-intel, options: [macos-15-intel, macos-15, macos-26-intel] }
+      runner: { description: "macos-latest is the group that has had free Macs; GitHub drops a job after 15 minutes in line", type: choice, default: macos-latest, options: [macos-latest, macos-15, macos-15-intel, macos-26-intel] }
 permissions:
   contents: read
 concurrency: { group: appstore, cancel-in-progress: false }
