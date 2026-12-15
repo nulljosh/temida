@@ -5,6 +5,8 @@
 Going to court without a lawyer is a lot of paper. Temida keeps it in one place: facts, witnesses, deadlines, money and next steps.
 
 [![Download on the App Store](https://img.shields.io/badge/App_Store-Download-2f4873?logo=apple&logoColor=white)](https://apps.apple.com/app/id6787857503)
+[![Tests](https://img.shields.io/github/actions/workflow/status/nulljosh/temida/test.yml?branch=main&label=Tests&logo=github&color=1f6e46)](https://github.com/nulljosh/temida/actions/workflows/test.yml)
+[![License](https://img.shields.io/badge/License-Apache_2.0-3a5788)](LICENSE)
 
 <img src="screenshots/web-desktop.png" width="640">
 
