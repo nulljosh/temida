@@ -1085,3 +1085,4 @@ body[data-theme="dark"] :is(.author-dlg,.case-search){color-scheme:dark} /* Canv
 .call-part p{margin:0;font-size:17px;line-height:24px;white-space:pre-line;overflow-wrap:anywhere}
 .call-part textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:var(--r-field);border:1px solid color-mix(in srgb,CanvasText 25%,transparent);background:Canvas;color:CanvasText;font:inherit;font-size:17px;resize:vertical}
 @media print{.calls{display:none!important}}
+.tw-out { width: 100%; min-height: 44px; margin-top: 16px; border: 1px solid var(--border); border-radius: var(--r-full); background: none; color: var(--text); font: 600 15px/1 var(--font-body); cursor: pointer; } .tw-out:hover { border-color: var(--accent); color: var(--accent); }

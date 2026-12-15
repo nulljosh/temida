@@ -69,7 +69,7 @@ struct MoneyTabView: View {
                             .padding(.top, 14) }
                     }
                     .padding(Spacing.mdPlus)
-                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                    .temidaCard()
 
                     SectionCard("Per-head damages stack") {
                         VStack(spacing: 0) {

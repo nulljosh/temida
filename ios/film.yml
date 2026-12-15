@@ -1,0 +1,16 @@
+# Adds the filming test to the app project. Used only by .github/workflows/film.yml.
+include: [project.yml]
+targets:
+  Film:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{ target: Temida }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.brief.film
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Film:
+    build: { targets: { Temida: all, Film: [test] } }
+    test: { targets: [Film], config: Debug }

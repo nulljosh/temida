@@ -287,7 +287,8 @@
    "Copy script": "Copier le script",
    "Mark as done": "Marquer comme fait",
    "Not done yet": "Pas encore fait",
-   "That did not save. Check your connection and try again.": "L'enregistrement a échoué. Vérifiez votre connexion et réessayez."
+   "That did not save. Check your connection and try again.": "L'enregistrement a échoué. Vérifiez votre connexion et réessayez.",
+   "Log out": "Se déconnecter"
   },
   "lawl": "Lois",
   "demoNote": "Une affaire inventée. Explorez-la.",
@@ -603,7 +604,8 @@
    "Copy script": "Copiar el guion",
    "Mark as done": "Marcar como hecho",
    "Not done yet": "Aún no hecho",
-   "That did not save. Check your connection and try again.": "No se guardó. Revisa tu conexión e inténtalo de nuevo."
+   "That did not save. Check your connection and try again.": "No se guardó. Revisa tu conexión e inténtalo de nuevo.",
+   "Log out": "Cerrar sesión"
   },
   "lawl": "Leyes",
   "demoNote": "Un caso inventado. Explóralo.",
@@ -919,7 +921,8 @@
    "Copy script": "复制话术",
    "Mark as done": "标记为已完成",
    "Not done yet": "尚未完成",
-   "That did not save. Check your connection and try again.": "未能保存。请检查网络后重试。"
+   "That did not save. Check your connection and try again.": "未能保存。请检查网络后重试。",
+   "Log out": "退出登录"
   },
   "lawl": "法律",
   "demoNote": "这是虚构的案件，随便点点看。",
@@ -1235,7 +1238,8 @@
    "Copy script": "複製話術",
    "Mark as done": "標記為已完成",
    "Not done yet": "尚未完成",
-   "That did not save. Check your connection and try again.": "未能儲存。請檢查網路後重試。"
+   "That did not save. Check your connection and try again.": "未能儲存。請檢查網路後重試。",
+   "Log out": "登出"
   },
   "lawl": "法律",
   "demoNote": "這是虛構的案件，隨便點點看。",
@@ -1551,7 +1555,8 @@
    "Copy script": "ਸਕ੍ਰਿਪਟ ਕਾਪੀ ਕਰੋ",
    "Mark as done": "ਹੋ ਗਿਆ ਵਜੋਂ ਨਿਸ਼ਾਨ ਲਗਾਓ",
    "Not done yet": "ਅਜੇ ਨਹੀਂ ਹੋਇਆ",
-   "That did not save. Check your connection and try again.": "ਸੇਵ ਨਹੀਂ ਹੋਇਆ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+   "That did not save. Check your connection and try again.": "ਸੇਵ ਨਹੀਂ ਹੋਇਆ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+   "Log out": "ਲੌਗ ਆਉਟ"
   },
   "lawl": "ਕਾਨੂੰਨ",
   "demoNote": "ਇਹ ਇੱਕ ਮਨਘੜਤ ਕੇਸ ਹੈ। ਖੋਲ੍ਹ ਕੇ ਵੇਖੋ।",

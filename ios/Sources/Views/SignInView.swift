@@ -15,15 +15,15 @@ struct SignInView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Spacer()
+            header
+            Spacer(minLength: 20)
             VStack(spacing: 12) {
-                header
                 if store.authStep == .email || address.isEmpty { emailStep } else { passwordStep } // ponytail: the step lives in Store, the email in @State; a reopened window loses the email
                 messages
             }
             .padding(.horizontal, 24)
             .frame(maxWidth: 380)
-            Spacer()
+            Spacer(minLength: 20)
             Text("Planning aid, not legal advice.")
                 .font(.footnote)
                 .foregroundStyle(.tertiary)
@@ -34,20 +34,26 @@ struct SignInView: View {
     }
 
     private var header: some View {
-        VStack(spacing: 8) {
-            Image("BrandMark")
-                .resizable()
-                .renderingMode(.template)
-                .foregroundStyle(Color.brandSlate)
-                .frame(width: 56, height: 56)
-                .accessibilityHidden(true)
-            Text("Temida")
-                .font(.temidaHeadline(34))
-                .accessibilityAddTraits(.isHeader)
-            Text("Your case, in one brief.")
-                .foregroundStyle(.secondary)
+        ViewThatFits(in: .vertical) { // the keyboard on a small phone leaves room for the name only
+            VStack(spacing: 10) {
+                mark(64)
+                title
+                Text("Your case, in one brief.").font(.title3).foregroundStyle(Color.slateLine)
+            }
+            .padding(32)
+            HStack(spacing: 10) { mark(32); title }.padding(16)
         }
-        .padding(.bottom, 20)
+        .frame(maxWidth: .infinity, maxHeight: 340)
+        .slatePanel()
+        .padding(8)
+    }
+
+    private func mark(_ size: CGFloat) -> some View {
+        Image("BrandMark").resizable().renderingMode(.template).frame(width: size, height: size).accessibilityHidden(true)
+    }
+
+    private var title: some View {
+        Text("Temida").font(.temidaHeadline(34).bold()).accessibilityAddTraits(.isHeader)
     }
 
     private var emailStep: some View {
@@ -99,7 +105,7 @@ struct SignInView: View {
             HStack(spacing: 12) {
                 Text(address.prefix(1).uppercased())
                     .font(.headline)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color.onSlate)
                     .frame(width: 36, height: 36)
                     .background(Color.brandSlate, in: Circle())
                     .accessibilityHidden(true)
@@ -174,7 +180,7 @@ struct SignInView: View {
 struct Capsule48: ButtonStyle {
     var prominent: Bool
     var fill: Color = .brandSlate
-    var ink: Color = .white
+    var ink: Color = .onSlate
     @Environment(\.isEnabled) private var enabled
 
     func makeBody(configuration: Configuration) -> some View {

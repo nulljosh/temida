@@ -744,6 +744,8 @@ const TWEAKS = { theme:'auto', accent:'red', hero:100, density:'comfortable', an
   function set(patch) { Object.assign(TWEAKS, patch); apply(TWEAKS); }
   panel.querySelectorAll('.tw-seg button').forEach(b => b.addEventListener('click', () => set({ [b.parentElement.dataset.key]: b.dataset.v })));
   panel.querySelectorAll('.tw-swatches button').forEach(b => b.addEventListener('click', () => set({ [b.parentElement.dataset.key]: b.dataset.v })));
+  const out = document.getElementById('twOut');
+  if (out) out.addEventListener('click', async () => { out.disabled = true; await _sb.auth.signOut({ scope: 'local' }); location.replace('/'); });
   document.getElementById('twHero').addEventListener('input', e => set({ hero: parseInt(e.target.value) }));
   document.getElementById('twAnnot').addEventListener('change', e => set({ annot: e.target.checked }));
   document.getElementById('twDecay').addEventListener('change', e => set({ decay: e.target.checked }));

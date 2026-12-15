@@ -59,6 +59,6 @@ struct GroundRowView: View {
                 .transition(.opacity.combined(with: .move(edge: .top)))
             }
         }
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+        .temidaCard()
     }
 }

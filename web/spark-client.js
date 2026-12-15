@@ -68,7 +68,8 @@ function createClient(url, _anonKey, opts = {}) {
       if (!r.error && session) save({ ...session, user: r.data }, "USER_UPDATED");
       return r.error ? r : { data: { user: r.data }, error: null };
     },
-    async signOut() { if (session) await raw("POST", "/auth/logout", {}); save(null, "SIGNED_OUT"); return { error: null }; },
+    // The API's logout ends every session the account has. { scope: "local" } forgets this browser only.
+    async signOut(o = {}) { if (session && o.scope !== "local") await raw("POST", "/auth/logout", {}); save(null, "SIGNED_OUT"); return { error: null }; },
     async deleteAccount() { const r = await raw("DELETE", "/auth/user"); if (!r.error) save(null, "SIGNED_OUT"); return r; },
   };
 

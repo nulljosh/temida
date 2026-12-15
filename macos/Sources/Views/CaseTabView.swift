@@ -51,7 +51,7 @@ struct CaseTabView: View {
                             }
                         }
                         .padding(18)
-                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                        .temidaCard()
                     }
                 }
 

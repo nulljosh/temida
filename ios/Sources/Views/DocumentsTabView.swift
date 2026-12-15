@@ -13,7 +13,7 @@ struct DocumentsTabView: View {
                         Label("Search case law", systemImage: "magnifyingglass")
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(16)
-                            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                            .temidaCard()
                     }
                     .buttonStyle(.plain)
                     #endif

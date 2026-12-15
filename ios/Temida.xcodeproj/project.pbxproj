@@ -12,7 +12,7 @@
 		0E7F995FA625583D4A0DEEFE /* BiometricLockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD3DAE2AE6AC94860A366CD9 /* BiometricLockView.swift */; };
 		17633BCEDF5D1D4540F52F4B /* NextStepsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2225A5DA530BC81879DA9C3 /* NextStepsView.swift */; };
 		18A13429F97CC99AA0ABE0A2 /* NoticeCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 291C5FC67EE346CA1EACCD76 /* NoticeCardView.swift */; };
-		1A16DE5F10F27D71E8B7C2B1 /* TemidaSerif-Semibold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 205FB5BB03832F44C58460BD /* TemidaSerif-Semibold.ttf */; };
+		1C3DB7BEC0D2406901A13F8B /* Engraving.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03207231E653110D3A18E0C3 /* Engraving.swift */; };
 		1CE25DAB77EFC331BCF1608B /* LimitationBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 557578960B5A26DBEF0EEE29 /* LimitationBannerView.swift */; };
 		1FB3A315AB75F326A5933CA9 /* JournalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D933D2EADFD9A2FE3667F061 /* JournalView.swift */; };
 		21F7F532201BA70BF95636CA /* BriefPDF.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9699576164ED97E7EB3C5DD6 /* BriefPDF.swift */; };
@@ -25,6 +25,7 @@
 		3FB67B7FD076270BB097F504 /* NativeFragments.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C19227D75357918B93085F /* NativeFragments.swift */; };
 		40A81CB4DC1E621A48839CEB /* ChecklistIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 586C464B5CFAFECE75BEA82C /* ChecklistIndex.swift */; };
 		4AB172DE8547F9FBCB1C732C /* FamilyCaseData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E87AACAC037F4113EC0358F /* FamilyCaseData.swift */; };
+		4BC6F01848503CC2BB04F62F /* Compat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12496618EF741942C9179E38 /* Compat.swift */; };
 		4D130B25CDFE17B17752AD95 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CE3CE5F0ECC84B75E51DF1D /* OnboardingView.swift */; };
 		4E98BE7FA1DE4A976CC6419F /* LawyerCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ECDD6A2C0F886F61EA0A661 /* LawyerCardView.swift */; };
 		504F7C7F93025B417636668F /* MoneyTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A19775CEA35F5425527E7415 /* MoneyTabView.swift */; };
@@ -45,6 +46,8 @@
 		9DCA9F19A33EC5994D30BFAC /* DocumentsTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6D2FF5DAB2D788DFDC44619 /* DocumentsTabView.swift */; };
 		9DCBD6497A260CF074014E21 /* CanLIIModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2424E42DEE992666CC393DC6 /* CanLIIModels.swift */; };
 		9F48CE04A91E9FE9D8D67882 /* Temida.icon in Resources */ = {isa = PBXBuildFile; fileRef = B15CE04F359A0629C83D315A /* Temida.icon */; };
+		A17E79DF63C73CDF10C8DA52 /* CallsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0938EC456B61FA2171E3D18 /* CallsView.swift */; };
+		A835398F812594AAC0119B26 /* CallToMake.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D46CB1942876C940DA2F569 /* CallToMake.swift */; };
 		AD2647C823D292833B39A345 /* CaseLawDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13025ECB63BCA60B5C42D41E /* CaseLawDetailView.swift */; };
 		C150A503F9A485D91EAAB632 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 51875AAA7BDAC4E46BDB31C6 /* InfoPlist.xcstrings */; };
 		C934F7DFD7F028F7F5C3C1EE /* API.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08602ACA9550B1A2D182688D /* API.swift */; };
@@ -56,27 +59,26 @@
 		E9E298058F3C1F8D2A44CFC9 /* CanLIIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4783D42556DCC7937FF51AA2 /* CanLIIClient.swift */; };
 		ECDC0DDC500865B30D813604 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9B87A2342470BF701D407A2 /* ContentView.swift */; };
 		F72B8F03336FF530F26D3749 /* ChecklistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB1904EFAE5E3C6CDA4B2CF4 /* ChecklistView.swift */; };
-		4BC6F01848503CC2BB04F62F /* Compat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12496618EF741942C9179E38 /* Compat.swift */; };
 		F9E04602F1BFDE40AFC03FF3 /* CoverHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F60B9F2F54FD3EBC326C635 /* CoverHeaderView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		03207231E653110D3A18E0C3 /* Engraving.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engraving.swift; sourceTree = "<group>"; };
 		08602ACA9550B1A2D182688D /* API.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = API.swift; sourceTree = "<group>"; };
 		087AB2C4A4A40D961A36180E /* CaseTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaseTabView.swift; sourceTree = "<group>"; };
 		0FEC5B199860AD73E675E74B /* DocumentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentsView.swift; sourceTree = "<group>"; };
 		111F67B6353AB624E54CB66F /* CaseDataMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaseDataMapper.swift; sourceTree = "<group>"; };
+		12496618EF741942C9179E38 /* Compat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Compat.swift; sourceTree = "<group>"; };
 		13025ECB63BCA60B5C42D41E /* CaseLawDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaseLawDetailView.swift; sourceTree = "<group>"; };
 		149C1F776067C58E9CB4C5A1 /* Spacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Spacing.swift; sourceTree = "<group>"; };
 		1AB2CF1E29133E73B5856CD8 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		1C2E3FE5AA8BC3F51295CFBE /* AddToCaseSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddToCaseSheet.swift; sourceTree = "<group>"; };
-		12496618EF741942C9179E38 /* Compat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Compat.swift; sourceTree = "<group>"; };
+		1D46CB1942876C940DA2F569 /* CallToMake.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallToMake.swift; sourceTree = "<group>"; };
 		1F60B9F2F54FD3EBC326C635 /* CoverHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoverHeaderView.swift; sourceTree = "<group>"; };
-		205FB5BB03832F44C58460BD /* TemidaSerif-Semibold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "TemidaSerif-Semibold.ttf"; sourceTree = "<group>"; };
 		2424E42DEE992666CC393DC6 /* CanLIIModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanLIIModels.swift; sourceTree = "<group>"; };
 		28A3B1A7CE0AEE69EFFE588D /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
 		291C5FC67EE346CA1EACCD76 /* NoticeCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoticeCardView.swift; sourceTree = "<group>"; };
 		2CFB028BD318054B3ACFC605 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
-		3D50E1438776D9A280549C63 /* Temida.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Temida.entitlements; sourceTree = "<group>"; };
 		40CE8AE04DE6DC4CA35133DB /* Store+Authoring.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Store+Authoring.swift"; sourceTree = "<group>"; };
 		40F03FC849B17D80EDB8F884 /* CaseLawView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaseLawView.swift; sourceTree = "<group>"; };
 		4783D42556DCC7937FF51AA2 /* CanLIIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanLIIClient.swift; sourceTree = "<group>"; };
@@ -111,6 +113,7 @@
 		D6D2FF5DAB2D788DFDC44619 /* DocumentsTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentsTabView.swift; sourceTree = "<group>"; };
 		D933D2EADFD9A2FE3667F061 /* JournalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalView.swift; sourceTree = "<group>"; };
 		DB1904EFAE5E3C6CDA4B2CF4 /* ChecklistView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChecklistView.swift; sourceTree = "<group>"; };
+		E0938EC456B61FA2171E3D18 /* CallsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallsView.swift; sourceTree = "<group>"; };
 		EE35D9A17F3CFADB0ADEB1CE /* BylawCaseData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BylawCaseData.swift; sourceTree = "<group>"; };
 		F1C5D29DB0D578C0F5F690C9 /* WhatsNewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsNewSheet.swift; sourceTree = "<group>"; };
 		F3C19227D75357918B93085F /* NativeFragments.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeFragments.swift; sourceTree = "<group>"; };
@@ -126,7 +129,6 @@
 				75F1E143794C04DF9A680F50 /* Info.plist */,
 				51875AAA7BDAC4E46BDB31C6 /* InfoPlist.xcstrings */,
 				B851AC1001DC857F85749FF1 /* Localizable.xcstrings */,
-				3D50E1438776D9A280549C63 /* Temida.entitlements */,
 				F1C5D29DB0D578C0F5F690C9 /* WhatsNewSheet.swift */,
 				C258303881B6BB26D4AB0C07 /* CaseLaw */,
 				1FD08794C24EB3634729364E /* Models */,
@@ -149,6 +151,7 @@
 				08602ACA9550B1A2D182688D /* API.swift */,
 				9699576164ED97E7EB3C5DD6 /* BriefPDF.swift */,
 				EE35D9A17F3CFADB0ADEB1CE /* BylawCaseData.swift */,
+				1D46CB1942876C940DA2F569 /* CallToMake.swift */,
 				7726D77C0CF473D3C435AC77 /* CaseData.swift */,
 				111F67B6353AB624E54CB66F /* CaseDataMapper.swift */,
 				586C464B5CFAFECE75BEA82C /* ChecklistIndex.swift */,
@@ -169,7 +172,6 @@
 			isa = PBXGroup;
 			children = (
 				4ACF3BF14F4F8CBFBBBCE855 /* Assets.xcassets */,
-				FED51BDD5C412443B177E550 /* fonts */,
 				030E81FCF0D0B8CD6F1C0749 /* Sources */,
 				F69030FEEBE11384F04281B4 /* temida */,
 				1E4A5F9D7268D4B5F61F4FF5 /* Products */,
@@ -203,12 +205,14 @@
 				1C2E3FE5AA8BC3F51295CFBE /* AddToCaseSheet.swift */,
 				BD3DAE2AE6AC94860A366CD9 /* BiometricLockView.swift */,
 				A92E2B6E3E576227CD36BF48 /* CallScriptView.swift */,
+				E0938EC456B61FA2171E3D18 /* CallsView.swift */,
 				087AB2C4A4A40D961A36180E /* CaseTabView.swift */,
 				DB1904EFAE5E3C6CDA4B2CF4 /* ChecklistView.swift */,
 				12496618EF741942C9179E38 /* Compat.swift */,
 				1F60B9F2F54FD3EBC326C635 /* CoverHeaderView.swift */,
 				D6D2FF5DAB2D788DFDC44619 /* DocumentsTabView.swift */,
 				0FEC5B199860AD73E675E74B /* DocumentsView.swift */,
+				03207231E653110D3A18E0C3 /* Engraving.swift */,
 				4F7A48859802C2C364E7B3D7 /* GroundRowView.swift */,
 				D933D2EADFD9A2FE3667F061 /* JournalView.swift */,
 				7ECDD6A2C0F886F61EA0A661 /* LawyerCardView.swift */,
@@ -225,15 +229,6 @@
 				D0F908211E086A5C456A3EC0 /* WitnessCardView.swift */,
 			);
 			path = Views;
-			sourceTree = "<group>";
-		};
-		FED51BDD5C412443B177E550 /* fonts */ = {
-			isa = PBXGroup;
-			children = (
-				205FB5BB03832F44C58460BD /* TemidaSerif-Semibold.ttf */,
-			);
-			name = fonts;
-			path = ../web/fonts;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -307,7 +302,6 @@
 				C150A503F9A485D91EAAB632 /* InfoPlist.xcstrings in Resources */,
 				2A1E40313979E8FDBCD66B5C /* Localizable.xcstrings in Resources */,
 				9F48CE04A91E9FE9D8D67882 /* Temida.icon in Resources */,
-				1A16DE5F10F27D71E8B7C2B1 /* TemidaSerif-Semibold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -326,6 +320,8 @@
 				21F7F532201BA70BF95636CA /* BriefPDF.swift in Sources */,
 				980972283EB61974C16902FD /* BylawCaseData.swift in Sources */,
 				3E6D4DFB6D360C9022F7CEA2 /* CallScriptView.swift in Sources */,
+				A835398F812594AAC0119B26 /* CallToMake.swift in Sources */,
+				A17E79DF63C73CDF10C8DA52 /* CallsView.swift in Sources */,
 				E9E298058F3C1F8D2A44CFC9 /* CanLIIClient.swift in Sources */,
 				9DCBD6497A260CF074014E21 /* CanLIIModels.swift in Sources */,
 				8B24A3A8CF8E087ED31DEB81 /* CaseData.swift in Sources */,
@@ -335,11 +331,12 @@
 				394B93BCAF1A0AC2E019A056 /* CaseTabView.swift in Sources */,
 				40A81CB4DC1E621A48839CEB /* ChecklistIndex.swift in Sources */,
 				F72B8F03336FF530F26D3749 /* ChecklistView.swift in Sources */,
-				ECDC0DDC500865B30D813604 /* ContentView.swift in Sources */,
 				4BC6F01848503CC2BB04F62F /* Compat.swift in Sources */,
+				ECDC0DDC500865B30D813604 /* ContentView.swift in Sources */,
 				F9E04602F1BFDE40AFC03FF3 /* CoverHeaderView.swift in Sources */,
 				9DCA9F19A33EC5994D30BFAC /* DocumentsTabView.swift in Sources */,
 				26DE20D09FD3E62AAD9E689C /* DocumentsView.swift in Sources */,
+				1C3DB7BEC0D2406901A13F8B /* Engraving.swift in Sources */,
 				4AB172DE8547F9FBCB1C732C /* FamilyCaseData.swift in Sources */,
 				91E090055D164223E5550C70 /* GroundRowView.swift in Sources */,
 				1FB3A315AB75F326A5933CA9 /* JournalView.swift in Sources */,
@@ -418,7 +415,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -484,7 +481,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

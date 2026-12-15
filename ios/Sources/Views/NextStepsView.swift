@@ -22,7 +22,10 @@ struct NextStepsView: View {
     var body: some View {
         NavigationStack {
             List {
-                if checklist.isEmpty {
+                if !store.calls.isEmpty { CallRows() }
+                if checklist.isEmpty && !store.calls.isEmpty {
+                    EmptyView()
+                } else if checklist.isEmpty {
                     EmptyState("No steps yet", systemImage: "checklist",
                                            description: Text("Steps for this case show up here."))
                 } else if open.isEmpty {

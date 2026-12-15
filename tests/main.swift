@@ -67,6 +67,14 @@ let pages = CGPDFDocument(pdfURL as CFURL)?.numberOfPages ?? 0
 check("long brief spans pages (\(pages))", pages > 1 && pages < 20)
 check("empty brief is one page", CGPDFDocument(try! BriefPDF(title: "x", sections: []).write() as CFURL)?.numberOfPages == 1)
 
+// Calls: a file's title and text become a name, a number and headed parts, the same way web/calls.js reads them.
+let call = CallToMake(title: "Call 2: Sample Person, 604-555-0142 (number not confirmed)", text: "WHY HER: Lived next door.\n\nSAY: Hi.\n\nASK:\n1. Did you see it?\n2. Will you write it down?")
+check("call: number, name, phone, note", call?.number == 2 && call?.name == "Sample Person" && call?.phone == "604-555-0142" && call?.note == "number not confirmed")
+check("call: dials digits only", call?.telephone?.absoluteString == "tel:6045550142")
+check("call: parts in order", call?.parts.map(\.part) == [.why, .say, .ask] && call?.parts.last?.text == "1. Did you see it?\n2. Will you write it down?")
+check("call: no phone is fine", CallToMake(title: "Call 10: Tenant line", text: "")?.phone == "")
+check("call: other files are not calls", CallToMake(title: "Lease notes", text: "SAY: no") == nil && CallToMake(title: "Phone Call 1: x", text: "") == nil)
+
 if failures > 0 {
     print("\(failures) check(s) FAILED")
     exit(1)

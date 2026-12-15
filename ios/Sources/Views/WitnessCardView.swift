@@ -75,6 +75,6 @@ struct WitnessCardView: View {
             }
         }
         .padding(Spacing.mdPlus)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+        .temidaCard()
     }
 }

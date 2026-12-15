@@ -66,11 +66,9 @@ struct LimitationBannerView: View {
             .font(.temidaText(13))
             .foregroundStyle(.secondary)
         }
-        .padding(Spacing.md)
+        .padding(Spacing.lg)
         .background(
-            RoundedRectangle(cornerRadius: 14)
-                .fill(Color.briefDanger.opacity(0.08))
-                .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.briefDanger, lineWidth: 1))
+            RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.briefDanger.opacity(0.08))
         )
         .accessibilityElement(children: .combine)
     }

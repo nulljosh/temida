@@ -76,7 +76,7 @@ struct LawyerCardView: View {
                                 .font(.temidaText(13))
                                 .accessibilityHidden(true)
                         }
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.onSlate)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 8)
                         .background(Color.briefAccent, in: RoundedRectangle(cornerRadius: 8))
@@ -125,7 +125,7 @@ struct LawyerCardView: View {
             }
             .padding([.horizontal, .bottom], 16)
         }
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+        .temidaCard()
     }
 
     private func tagColor(_ style: TagStyle) -> Color {

@@ -83,7 +83,7 @@ struct JournalView: View {
             }
         }
         .padding(Spacing.mdPlus)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+        .temidaCard()
         .sheet(isPresented: $showingForm, onDismiss: { editingEntry = nil; newText = "" }) {
             NavigationStack {
                 Form {

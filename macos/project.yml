@@ -7,7 +7,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "1.1.2"
+    MARKETING_VERSION: "1.2.0"
     CURRENT_PROJECT_VERSION: "202612010211"
     DEVELOPMENT_TEAM: QMM486NPYC
 targets:
@@ -32,12 +32,9 @@ targets:
         buildPhase: resources
       - path: ../Temida.icon
         buildPhase: resources
-      - path: ../web/fonts/TemidaSerif-Semibold.ttf
-        buildPhase: resources
     info:
       path: Info.plist
       properties:
-        ATSApplicationFontsPath: "."
         CFBundleLocalizations: [en, fr, es, zh-Hans, zh-Hant, pa]
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"

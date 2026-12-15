@@ -7,7 +7,7 @@ struct DocumentsView: View {
     @State private var newTitle = ""
     @State private var newText = ""
     var query = "" // v11: the Files tab search
-    private var entries: [DocumentEntry] { query.isEmpty ? store.documentEntries : store.documentEntries.filter { $0.title.localizedCaseInsensitiveContains(query) || $0.text.localizedCaseInsensitiveContains(query) } }
+    private var entries: [DocumentEntry] { query.isEmpty ? store.plainDocuments : store.plainDocuments.filter { $0.title.localizedCaseInsensitiveContains(query) || $0.text.localizedCaseInsensitiveContains(query) } }
 
     private func fmt(_ iso: String) -> String {
         let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"
@@ -33,7 +33,7 @@ struct DocumentsView: View {
 
             if !query.isEmpty && entries.isEmpty {
                 EmptyState.search(text: query)
-            } else if store.documentEntries.isEmpty {
+            } else if store.plainDocuments.isEmpty {
                 Text("No documents yet. Log each letter, notice or receipt, and where the original lives.")
                     .font(.temidaText(13))
                     .foregroundStyle(.secondary)
@@ -67,7 +67,7 @@ struct DocumentsView: View {
             }
         }
         .padding(18)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+        .temidaCard()
         .sheet(isPresented: $showingForm, onDismiss: { newTitle = ""; newText = "" }) {
             NavigationStack {
                 Form {

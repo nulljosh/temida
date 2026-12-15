@@ -1,11 +1,11 @@
 import SwiftUI
 
-let whatsNewVersion = "1.1.0"
+let whatsNewVersion = "1.2.0"
 private var whatsNewBullets: [String] {
     [
         String(localized: "Add facts, deadlines and lawyers yourself from the + button"),
         String(localized: "Now in French, Spanish, Chinese and Punjabi"),
-        String(localized: "Clearer labels for VoiceOver and larger text"),
+        String(localized: "Share your case as a clean PDF"),
     ]
 }
 

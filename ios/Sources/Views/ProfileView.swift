@@ -113,7 +113,7 @@ struct ProfileView: View {
                 .overlay(alignment: .bottomTrailing) {
                     Image(systemName: "camera.fill")
                         .font(.system(.caption2, weight: .semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.onSlate)
                         .frame(width: 22, height: 22)
                         .background(Color.brandSlate, in: Circle())
                         .overlay(Circle().stroke(.background, lineWidth: 2))
@@ -142,7 +142,7 @@ struct AvatarView: View {
             } else {
                 Text(verbatim: initial.uppercased())
                     .font(.system(size: size * 0.4, weight: .semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color.onSlate)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(Color.brandSlate)
             }
@@ -157,10 +157,10 @@ struct AvatarView: View {
         let seed: UInt64
         private static let inks: [Color] = [
             Color(red: 0.17, green: 0.21, blue: 0.31), // slate
-            Color(red: 0.71, green: 0.31, blue: 0.17), // terracotta
+            Color(red: 0.23, green: 0.34, blue: 0.53), // slate 600
             Color(red: 0.18, green: 0.36, blue: 0.27), // forest
-            Color(red: 0.66, green: 0.45, blue: 0.10), // ochre
-            Color(red: 0.48, green: 0.18, blue: 0.18), // oxblood
+            Color(red: 0.18, green: 0.28, blue: 0.45), // slate 700
+            Color(red: 0.35, green: 0.48, blue: 0.70), // light slate
             Color(red: 0.12, green: 0.31, blue: 0.47), // ink blue
         ]
 

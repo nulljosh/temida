@@ -1,0 +1,61 @@
+# Films the iPhone app on the made-up case for the landing page (artifact "film"), and proves both apps build with the current Xcode.
+name: film
+on:
+  workflow_dispatch:
+  push:
+    branches: [film]
+permissions:
+  contents: read
+concurrency:
+  group: film-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 30
+    defaults: { run: { working-directory: ios } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen ffmpeg
+      - name: Build
+        run: |
+          xcodebuild -version
+          xcodegen -s film.yml -p .
+          D=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          ds=[(k,d) for k,v in json.load(sys.stdin)['devices'].items() if 'iOS' in k for d in v if d['name'].startswith('iPhone') and d['name'].endswith('Pro')]
+          print(sorted(ds,key=lambda x:([int(n) for n in x[0].split('iOS-')[1].split('-')],x[1]['name']))[-1][1]['udid'])")
+          echo "D=$D" >> "$GITHUB_ENV"; xcrun simctl boot "$D"
+          xcodebuild build-for-testing -quiet ONLY_ACTIVE_ARCH=YES COMPILER_INDEX_STORE_ENABLE=NO -scheme Film -destination "platform=iOS Simulator,id=$D" -derivedDataPath build CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= > build.log 2>&1 || { grep -E 'error:' build.log | sort -u | head -30; tail -5 build.log; exit 1; }
+          xcrun simctl bootstatus "$D" -b; xcrun simctl ui "$D" appearance light
+          xcrun simctl status_bar "$D" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+      - name: Film
+        run: |
+          mkdir -p out; xcrun simctl io "$D" recordVideo --codec h264 --force raw.mp4 > rec.log 2>&1 & REC=$!
+          until grep -q 'Recording started' rec.log; do sleep 0.2; done
+          python3 -c "import time; print('RECORD x', time.time())" > steps.txt
+          T=0; TEST_RUNNER_DEMO="$(cat ../tools/demo-brief.json)" TEST_RUNNER_SHOTS="$PWD/out" xcodebuild test-without-building -scheme Film -destination "platform=iOS Simulator,id=$D" -derivedDataPath build > test.log 2>&1 || T=1
+          kill -INT $REC; wait $REC || true
+          grep -h '^STEP' test.log | tee -a steps.txt; grep -E 'error:|Test Case.*(passed|failed)' test.log | sort -u | head -20 || true
+          python3 - <<'PY'
+          import subprocess
+          rows=[l.split() for l in open('steps.txt')]; t0=float(rows[0][2]); name=None
+          for _,n,t in rows[1:]:
+              if n!='end': name,at=n,float(t)-t0; continue
+              subprocess.run(['ffmpeg','-y','-loglevel','error','-i','raw.mp4','-ss',f'{at:.2f}','-t',f'{float(t)-t0-at:.2f}','-an','-vf','fps=30,scale=552:-2','-c:v','libx264','-profile:v','main','-pix_fmt','yuv420p','-crf','25','-preset','slow','-movflags','+faststart',f'out/{name}.mp4'],check=True)
+          PY
+          cp raw.mp4 steps.txt test.log out/; ls -la out; exit $T
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: film, path: ios/out }
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 20
+    defaults: { run: { working-directory: macos } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: |
+          xcodegen
+          xcodebuild build -quiet -scheme Temida -configuration Release -destination "generic/platform=macOS" -derivedDataPath build COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= CODE_SIGN_ENTITLEMENTS= > build.log 2>&1 || { grep -E 'error:' build.log | sort -u | head -30; tail -5 build.log; exit 1; }
+          lipo -archs build/Build/Products/Release/Temida.app/Contents/MacOS/Temida

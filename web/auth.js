@@ -41,7 +41,7 @@ function loadApp() {
   window._sb = _client;
   window._userId = _uid;
   const s = document.createElement('script');
-  s.src = 'script.js?v=58';
+  s.src = 'script.js?v=59';
   document.body.appendChild(s);
 }
 

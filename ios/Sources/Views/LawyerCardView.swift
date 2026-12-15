@@ -125,7 +125,7 @@ struct LawyerCardView: View {
             }
             .padding([.horizontal, .bottom], 16)
         }
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+        .temidaCard()
     }
 
     private func tagColor(_ style: TagStyle) -> Color {

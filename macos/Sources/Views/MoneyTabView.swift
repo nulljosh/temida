@@ -66,7 +66,7 @@ struct MoneyTabView: View {
                             .padding(.top, 14) }
                     }
                     .padding(18)
-                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                    .temidaCard()
                     .onAppear { barsVisible = true }
 
                     SectionCard("Per-head damages stack") {

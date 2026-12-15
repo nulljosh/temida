@@ -2,6 +2,12 @@
   "_note": "A made-up tenancy dispute for demo screenshots. Every name, place and figure is fictional. Run a debug build with -demoFile <path to this file>; it never touches the network.",
   "profile": { "full_name": "Maya Rivera", "avatar_seed": "48213" },
   "done": [1, 2, 3],
+  "documents": [
+    {"date": "2026-07-08", "title": "Call 1: Lakeside Legal Clinic, 604-555-0142 (free)", "text": "SAY: Hi, my landlord kept my $2,400 deposit and never offered a move-out inspection. Can someone look at my file?\nASK:\n1. Do you take tenancy disputes?\n2. What should I bring?\nWHY THEM: Free advice for tenants."},
+    {"date": "2026-07-08", "title": "Call 2: Jordan Tse, 604-555-0117", "text": "SAY: Would you write down what you saw of the heater problem, and sign it?\nASK:\n1. When did your unit lose heat?\n2. Did you write to the landlord too?"},
+    {"date": "2026-07-02", "title": "Move-out photos", "text": "Forty photos of every room, taken the day the keys went back. Originals on the phone."},
+    {"date": "2026-01-14", "title": "Space heater receipt", "text": "Bought on the fourth night under 15 degrees. Original in the blue folder."}
+  ],
   "fragments": {
     "native": {
       "rcmp": {

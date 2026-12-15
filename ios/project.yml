@@ -12,7 +12,7 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "1.1.0"
+    MARKETING_VERSION: "1.2.0"
     CURRENT_PROJECT_VERSION: "202610191430"
     # Universal: iPad was never excluded for a design reason, only never enabled.
     TARGETED_DEVICE_FAMILY: "1,2"
@@ -27,8 +27,6 @@ targets:
         buildPhase: resources
       - path: ../Temida.icon
         buildPhase: resources
-      - path: ../web/fonts/TemidaSerif-Semibold.ttf
-        buildPhase: resources
     entitlements:
       path: Temida.entitlements
       properties:
@@ -41,7 +39,6 @@ targets:
     info:
       path: Sources/Info.plist
       properties:
-        UIAppFonts: ["TemidaSerif-Semibold.ttf"]
         # INFOPLIST_KEY_ build settings never reach this hand-made plist, so every key lives here.
         CFBundleDisplayName: Temida
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]

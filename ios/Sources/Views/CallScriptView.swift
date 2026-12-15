@@ -44,6 +44,6 @@ struct CallScriptView: View {
             .frame(maxHeight: 220)
         }
         .padding(Spacing.mdPlus)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+        .temidaCard()
     }
 }

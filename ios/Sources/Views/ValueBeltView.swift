@@ -38,7 +38,7 @@ struct ValueBeltView: View {
                 .accessibilityElement(children: .combine)
             }
         }
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+        .temidaCard()
         }
     }
 }

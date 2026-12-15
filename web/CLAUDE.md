@@ -59,9 +59,9 @@ temp dir, injects `window.APP_CONFIG`, and calls `wrangler pages deploy`.
 
 ## Cache busting
 Bump the `?v=` on every CSS or JS file you change. Current values:
-- `index.html`: `tokens.css?v=5`, `style.css?v=91`, `hero.css?v=5`, `engrave.js?v=2`, `hero.js?v=3`, `i18n.js?v=18`, `auth.js?v=64`
-- `auth.js` appends `script.js?v=58`. Bump it there, not in `index.html`.
-- `script.js` appends `webmcp.js?v=2`, `author.js?v=10` , `law.js?v=1` and `calls.js?v=1`; `i18n.js` loads `i18n.json?v=16`, `law.js` loads `law.json?v=1`.
+- `index.html`: `tokens.css?v=5`, `style.css?v=92`, `hero.css?v=6`, `engrave.js?v=2`, `hero.js?v=3`, `i18n.js?v=19`, `auth.js?v=65`
+- `auth.js` appends `script.js?v=59`. Bump it there, not in `index.html`.
+- `script.js` appends `webmcp.js?v=2`, `author.js?v=10` , `law.js?v=1` and `calls.js?v=1`; `i18n.js` loads `i18n.json?v=17`, `law.js` loads `law.json?v=1`.
 
 `sw.js` has `CACHE = 'themis-v1'`. It is network-first, with the cache only as an offline fallback,
 so the name rarely needs a bump.

@@ -32,6 +32,7 @@ struct BriefChecklistRow: Decodable {
 struct BriefLawyerRow: Decodable {
     let lawyer_id: String
     let status: String
+    let notes: String?
 }
 
 // MARK: - Write payloads
@@ -44,6 +45,9 @@ private struct DocumentUpsert: Encodable {
 }
 private struct ChecklistUpsert: Encodable {
     let user_id: String; let item_index: Int; let completed: Bool
+}
+private struct CallUpsert: Encodable {
+    let user_id: String; let lawyer_id: String; let status: String; let notes: String
 }
 private struct LawyerUpsert: Encodable {
     let user_id: String; let lawyer_id: String; let status: String
@@ -69,6 +73,7 @@ final class Store: ObservableObject {
     @Published private(set) var documentEntries: [DocumentEntry] = []
     @Published private(set) var completedItems: Set<Int> = []
     @Published private(set) var lawyerStatuses: [String: String] = [:]
+    @Published private(set) var callNotes: [String: String] = [:]
     @Published var accountActionError: String?
     /// Case content lives in plain globals SwiftUI cannot observe; bumping this after a load
     /// rebuilds the views that read them (ContentView keys on it).
@@ -447,6 +452,7 @@ final class Store: ObservableObject {
         let cases: CaseDataDTO
         let fragments: FragmentsValue
         let done: [Int]
+        let documents: [DocumentEntry]?
     }
 
     @MainActor func loadDemo() -> Bool {
@@ -460,6 +466,7 @@ final class Store: ObservableObject {
             apply(d.cases)
             completedItems = Set(d.done)
             journalEntries = journalSeed.sorted { $0.date > $1.date }
+            documentEntries = d.documents ?? []
             profileLoaded = true; casesChecked = true; hasBrief = true
             needsSignIn = false; biometricLocked = false
         } catch { NSLog("[Temida] demo file did not load: %@", String(describing: error)) }
@@ -521,8 +528,30 @@ final class Store: ObservableObject {
     @MainActor private func loadLawyerStatuses() async {
         let rows: [BriefLawyerRow]? = try? await api.select("brief_lawyer_status")
         var map: [String: String] = [:]
-        (rows ?? []).forEach { map[$0.lawyer_id] = $0.status }
+        var notes: [String: String] = [:]
+        (rows ?? []).forEach { map[$0.lawyer_id] = $0.status; notes[$0.lawyer_id] = $0.notes }
         lawyerStatuses = map
+        callNotes = notes
+    }
+
+    // MARK: Calls. A file titled "Call 3: Name, 604-555-0100 (note)" is a call to make. The web reads them the same way (calls.js).
+
+    var calls: [CallToMake] { documentEntries.compactMap { CallToMake(title: $0.title, text: $0.text) }.sorted { $0.number < $1.number } }
+    /// Files that are not calls.
+    var plainDocuments: [DocumentEntry] { documentEntries.filter { CallToMake(title: $0.title, text: $0.text) == nil } }
+    func isDone(_ call: CallToMake) -> Bool { lawyerStatuses[call.key] == "done" }
+
+    /// False means it did not save and nothing changed.
+    @discardableResult
+    @MainActor func saveCall(_ call: CallToMake, done: Bool, notes: String) async -> Bool {
+        let status = done ? "done" : "none"
+        if let uid = userId { // the demo has no account: changes stay local
+            do { try await api.upsert("brief_lawyer_status", CallUpsert(user_id: uid, lawyer_id: call.key, status: status, notes: notes)) }
+            catch { return false }
+        }
+        lawyerStatuses[call.key] = status
+        callNotes[call.key] = notes
+        return true
     }
 
     @MainActor func cycleLawyerStatus(_ lawyerId: String) async {

@@ -48,10 +48,6 @@
 	<string>Temida uses Face ID to protect your case data.</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
 	<string>Temida adds the next steps you choose to Reminders.</string>
-	<key>UIAppFonts</key>
-	<array>
-		<string>TemidaSerif-Semibold.ttf</string>
-	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
