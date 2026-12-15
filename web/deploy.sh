@@ -16,13 +16,12 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 # _headers must stay in this list. It carries the CSP and HSTS; Pages only applies it if
 # it is actually uploaded, and for months it was not, so the site shipped with no CSP at all.
 PUBLISH=(auth.js i18n.js i18n.json spark-client.js script.js style.css sw.js manifest.json _headers
-         icon.svg favicon.svg apple-touch-icon.png privacy.html tokens.css og.png footer-shader.js webmcp.js author.js law.js law.json calls.js hero.css hero.js temida.svg th-head.webp th-scales.webp th-sword.webp)
+         icon.svg favicon.svg apple-touch-icon.png privacy.html tokens.css og.png engrave.js webmcp.js author.js law.js law.json calls.js hero.css hero.js shot-case.webp shot-tasks.webp shot-money.webp)
 
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 
 cp "${PUBLISH[@]}" "$STAGE/"
-mkdir -p "$STAGE/fonts" && cp fonts/*.woff2 fonts/OFL.txt "$STAGE/fonts/"
 cp -R brand "$STAGE/brand"
 
 cp index.html "$STAGE/index.html"
@@ -33,5 +32,8 @@ node --check "$STAGE/auth.js"
 node --check "$STAGE/spark-client.js"
 node --check "$STAGE/law.js"
 node --check "$STAGE/calls.js"
+node --check "$STAGE/engrave.js"
+node --check "$STAGE/hero.js"
+node --check "$STAGE/i18n.js"
 
 npx wrangler pages deploy "$STAGE" --project-name themis --branch main

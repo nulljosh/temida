@@ -18,6 +18,7 @@ Screenshots use a made-up case.
 
 - **Case:** facts, witnesses, grounds and a journal. Add, edit and search all of it.
 - **Deadlines:** pick a BC rule and the due date and section fill in.
+- **Law:** BC and federal sections, word for word, with a short summary.
 - **Tasks:** next steps, sent to Reminders or Calendar from the apps.
 - **Money:** scenarios, damages and comparable awards.
 - **Files:** documents, plus case-law search on iPhone.

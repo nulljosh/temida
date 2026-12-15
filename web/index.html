@@ -8,29 +8,23 @@
 <meta name="theme-color" content="#2f4873">
   <meta name="apple-itunes-app" content="app-id=6787857503">
 <title>Temida, your case in order</title>
-<meta name="description" content="Build and defend legal cases with clarity. Track evidence, deadlines, damages, and strategy in one place.">
+<meta name="description" content="Run your own court case. Facts, witnesses, deadlines, money and next steps in one private file, on the web and iPhone.">
 <link rel="stylesheet" href="tokens.css?v=5">
-<link rel="stylesheet" href="style.css?v=90">
-<link rel="stylesheet" href="hero.css?v=3">
+<link rel="stylesheet" href="style.css?v=91">
+<link rel="stylesheet" href="hero.css?v=4">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Temida">
     <meta property="og:title" content="Temida, your case in order">
-    <meta property="og:description" content="Build and defend legal cases with clarity. Track evidence, deadlines, damages, and strategy in one place.">
+    <meta property="og:description" content="Run your own court case. Facts, witnesses, deadlines, money and next steps in one private file, on the web and iPhone.">
     <meta property="og:url" content="https://temida.jaybulb.com">
-    <meta property="og:image" content="https://temida.jaybulb.com/og.png">
+    <meta property="og:image" content="https://temida.jaybulb.com/og.png?v=2">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Temida, your case in order">
-    <meta name="twitter:description" content="Build and defend legal cases with clarity. Track evidence, deadlines, damages, and strategy in one place.">
-    <meta name="twitter:image" content="https://temida.jaybulb.com/og.png">
-  <style>
-  @media (prefers-reduced-motion: no-preference) {
-    html.js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease-out, transform .6s ease-out; }
-    html.js .reveal.in-view { opacity: 1; transform: translateY(0); }
-  }
-  </style>
+    <meta name="twitter:description" content="Run your own court case. Facts, witnesses, deadlines, money and next steps in one private file, on the web and iPhone.">
+    <meta name="twitter:image" content="https://temida.jaybulb.com/og.png?v=2">
   </head>
 <body data-accent="red" data-activecase="rcmp">
 <script>document.body.dataset.theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'white' : 'dark';</script>
@@ -42,93 +36,99 @@
 
 <div class="auth-overlay" id="authOverlay">
 
-  <header class="lp-nav" aria-label="Site">
-    <a class="lp-logo" href="./" aria-label="Temida home">
-      <svg class="lp-mark" viewBox="0 0 1024 1024" width="24" height="24" aria-hidden="true" color="var(--accent)"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="56" d="M208 312H816"/><path stroke-width="24" d="M222 312L164 556M222 312L280 556M802 312L744 556M802 312L860 556"/></g><g fill="currentColor"><path d="M404 340H620V384H404Z"/><path d="M448 392H490V752H448Z"/><path d="M491 392H533V752H491Z" opacity="0"/><path d="M500 392H524V752H500Z"/><path d="M534 392H576V752H534Z"/><path d="M396 760H628V800H396Z"/><path d="M348 808H676V852H348Z"/><path d="M128 552H316L290 598H154Z"/><path d="M708 552H896L870 598H734Z"/></g></svg>
-      <span>Temida</span>
-    </a>
-    <nav class="lp-links">
-      <a href="#features">Features</a>
-      <a href="#download">Download</a>
-    </nav>
-    <div class="lp-nav-cta">
-      <button class="lp-btn lp-btn-ghost" type="button" data-auth="login">Log in</button>
-      <button class="lp-btn lp-btn-solid" type="button" data-auth="register">Register</button>
+  <div class="ld">
+  <header class="ld-nav">
+    <a class="ld-logo" href="./" aria-label="Temida home"><svg viewBox="0 0 1024 1024" width="26" height="26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="56" d="M208 312H816"/><path stroke-width="24" d="M222 312L164 556M222 312L280 556M802 312L744 556M802 312L860 556"/></g><g fill="currentColor"><path d="M404 340H620V384H404Z"/><path d="M448 392H490V752H448Z"/><path d="M500 392H524V752H500Z"/><path d="M534 392H576V752H534Z"/><path d="M396 760H628V800H396Z"/><path d="M348 808H676V852H348Z"/><path d="M128 552H316L290 598H154Z"/><path d="M708 552H896L870 598H734Z"/></g></svg><span>Temida</span></a>
+    <nav aria-label="Site"><a href="#features" data-i="features">Features</a><a href="#download" data-i="download">Download</a></nav>
+    <div class="ld-nav-cta">
+      <button type="button" class="ld-link" data-auth="login" data-i="login">Log in</button>
+      <button type="button" class="ld-btn" data-auth="register" data-i="register">Register</button>
     </div>
   </header>
 
-  <main class="lp-main">
-  <section class="lp-hero th-hero">
-    <div class="lp-hero-bg" aria-hidden="true" inert><div class="bwall" id="bwall"></div></div>
-    <div class="lp-hero-copy">
-      <p class="th-kicker">Named for Temida, goddess of law and order</p>
-      <h1 class="lp-h1">Your case,<br>in one brief.</h1>
-      <p class="lp-lead">A private file for the facts, the money and the deadlines of a legal claim. On the web, iPhone and Mac.</p>
-      <div class="lp-cta-row">
-        <button class="lp-btn lp-btn-solid lp-btn-lg" type="button" data-auth="register">Create a free account</button>
-        <button class="lp-btn lp-btn-ghost lp-btn-lg" type="button" data-auth="login">Log in</button>
+  <main>
+  <section class="ld-hero">
+    <canvas data-engrave="hills" aria-hidden="true"></canvas>
+    <div class="ld-copy">
+      <h1 data-i="h1" data-ih="h1"><span>Your case,</span> <span>in one brief.</span></h1>
+      <p data-i="lead">A private file for the facts, the money and the deadlines of a legal claim. On the web and iPhone.</p>
+      <div class="ld-cta">
+        <button type="button" class="ld-btn" data-auth="register" data-i="cta">Create a free account</button>
+        <a class="ld-btn ld-quiet" href="https://apps.apple.com/app/id6787857503" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path id="apl" fill="currentColor" d="M16.37 12.74c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.61 2.25 2.75 2.21 1.1-.04 1.52-.71 2.86-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.55zM14.18 6.27c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23z"/></svg><span data-i="appstore">Download on the App Store</span></a>
       </div>
-      <a class="lp-appstore th-badge" href="https://apps.apple.com/app/id6787857503" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path id="apl" fill="currentColor" d="M16.37 12.74c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.61 2.25 2.75 2.21 1.1-.04 1.52-.71 2.86-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.55zM14.18 6.27c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23z"/></svg><span>Download on the App Store</span></a>
     </div>
-      </section>
+    <div class="ld-demo" id="demo">
+      <div class="ld-tabs" role="tablist" aria-label="Temida">
+        <button type="button" role="tab" id="dt-case" aria-controls="dp" aria-selected="true" data-i="c1l">Case</button>
+        <button type="button" role="tab" id="dt-tasks" aria-controls="dp" aria-selected="false" tabindex="-1" data-i="c2l">Tasks</button>
+        <button type="button" role="tab" id="dt-money" aria-controls="dp" aria-selected="false" tabindex="-1" data-i="c3l">Money</button>
+        <button type="button" role="tab" id="dt-files" aria-controls="dp" aria-selected="false" tabindex="-1" data-i="c4l">Files</button>
+        <button type="button" role="tab" id="dt-law" aria-controls="dp" aria-selected="false" tabindex="-1" data-i="lawl">Law</button>
+      </div>
+      <div class="ld-panel" id="dp" role="tabpanel" aria-labelledby="dt-case" tabindex="0"></div>
+    </div>
+    <p class="ld-note" data-i="demoNote">A made-up case. Have a look around.</p>
+  </section>
 
-  <section class="lp-section" id="features">
-    <div class="lp-sec-head"><h2>Features</h2></div>
-    <div class="lp-cards">
-      <article class="lp-card"><div class="lp-card-no"><svg class="th-tab-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Case</div><h3>Everything, in order</h3><p>Facts, witnesses, grounds and a journal, in the order you work them.</p></article>
-      <article class="lp-card"><div class="lp-card-no"><svg class="th-tab-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9"/></svg>Tasks</div><h3>The next step</h3><p>Open steps first. Send any one to Reminders or Calendar.</p></article>
-      <article class="lp-card"><div class="lp-card-no"><svg class="th-tab-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-5M3 20h18"/></svg>Money</div><h3>Your range</h3><p>Low, likely and high, before anyone asks you for a number.</p></article>
-      <article class="lp-card"><div class="lp-card-no"><svg class="th-tab-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V19h18V9h-9l-2-2zM3 7h7"/></svg>Files</div><h3>Paper, kept</h3><p>Log every letter, notice and receipt, and where the original lives.</p></article>
-      <article class="lp-card"><div class="lp-card-no"><svg class="th-tab-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2"/></svg>Private</div><h3>Yours alone</h3><p>Every brief is scoped to your account. No ads, no trackers.</p></article>
+  <section class="ld-sec" id="features">
+    <h2 data-i="diyTitle">Built for doing it yourself.</h2>
+    <p class="ld-sub" data-i="diySub">Keep the kind of file a lawyer would want to be handed.</p>
+    <div class="ld-phones">
+      <figure><img src="shot-case.webp" width="552" height="1200" loading="lazy" alt="The Case tab on iPhone, with a made-up tenancy dispute"><figcaption><h3 data-i="c1h">Everything, in order</h3><p data-i="c1p">Facts, witnesses, grounds and a journal, in the order you work them.</p></figcaption></figure>
+      <figure><img src="shot-tasks.webp" width="552" height="1200" loading="lazy" alt="The Tasks tab on iPhone"><figcaption><h3 data-i="c2h">The next step</h3><p data-i="c2p">Open steps first. Send any one to Reminders or Calendar.</p></figcaption></figure>
+      <figure><img src="shot-money.webp" width="552" height="1200" loading="lazy" alt="The Money tab on iPhone"><figcaption><h3 data-i="c3h">Your range</h3><p data-i="c3p">Low, likely and high, before anyone asks you for a number.</p></figcaption></figure>
+    </div>
+    <div class="ld-tiles">
+      <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2"/></svg><h3 data-i="d1h">Deadlines, counted</h3><p data-i="d1p">Pick a BC rule and a start date. Temida works out the last day.</p></article>
+      <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M8 20h8M4 7h16M4 7l-2 7h5zM20 7l-3 7h5z"/></svg><h3 data-i="lwh">The law itself</h3><p data-i="lwp">BC and federal sections, word for word, with a short summary.</p></article>
+      <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V19h18V9h-9l-2-2zM3 7h7"/></svg><h3 data-i="c4h">Paper, kept</h3><p data-i="c4p">Log every letter, notice and receipt, and where the original lives.</p></article>
+      <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></svg><h3 data-i="pdh">One clean PDF</h3><p data-i="pdp">Print the whole brief for a lawyer or a hearing.</p></article>
+      <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><h3 data-i="lgh">Six languages</h3><p data-i="lgp">English, French, Spanish, Punjabi, and Chinese in both scripts.</p></article>
+      <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2"/></svg><h3 data-i="c5h">Yours alone</h3><p data-i="c5p">Only your account can open your brief. No ads.</p></article>
     </div>
   </section>
 
-  <section class="th-plats th-dark" id="download">
-    <h2>Download Temida</h2>
-    <p>The same brief everywhere, synced through your own account.</p>
-    <div class="th-plat-row">
-      <div><small>iOS 17+</small><b>iPhone</b><a class="lp-appstore th-badge" href="https://apps.apple.com/app/id6787857503" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#apl"/></svg><span>Download on the App Store</span></a></div>
-      <div><small>macOS 14+</small><b>Mac</b><span class="lp-btn lp-btn-ghost">Coming soon</span></div>
-      <div><small>Any browser</small><b>Web</b><button class="lp-btn lp-btn-solid" type="button" data-auth="login">Open the web app</button></div>
+  <section class="ld-sec ld-faq" id="faq">
+    <h2 data-i="faqTitle">Questions</h2>
+    <div>
+      <details><summary data-i="q1">What is Temida?</summary><p data-i="a1">A private file for running your own court case. It keeps the facts, people, deadlines, money and paper in one place.</p></details>
+      <details><summary data-i="q2">Is it legal advice?</summary><p data-i="a2">No. It keeps your case in order and shows you the law word for word. Check big decisions with a lawyer.</p></details>
+      <details><summary data-i="q3">Who can see my case?</summary><p data-i="a3">Only your account. Nothing is public and there is no sharing link.</p></details>
+      <details><summary data-i="q4">Does it work outside British Columbia?</summary><p data-i="a4">Yes, for everything except the deadline rules, which are for BC only. Anywhere else, enter the date yourself.</p></details>
     </div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Temida?", "acceptedAnswer": {"@type": "Answer", "text": "A private file for running your own court case. It keeps the facts, people, deadlines, money and paper in one place."}}, {"@type": "Question", "name": "Is it legal advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It keeps your case in order and shows you the law word for word. Check big decisions with a lawyer."}}, {"@type": "Question", "name": "Who can see my case?", "acceptedAnswer": {"@type": "Answer", "text": "Only your account. Nothing is public and there is no sharing link."}}, {"@type": "Question", "name": "Does it work outside British Columbia?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for everything except the deadline rules, which are for BC only. Anywhere else, enter the date yourself."}}]}</script>
   </section>
 
-  
-<section class="faq" id="faq"><style>.faq{max-width:720px;margin:0 auto;padding:64px 20px}.faq h2{font-size:28px;line-height:1.2;font-weight:600;margin:0 0 20px}.faq details{border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding:16px 0}.faq details:last-child{border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";opacity:.6}.faq details[open] summary::after{content:"\2212"}.faq p{margin:12px 0 0;opacity:.75;line-height:1.5}</style><h2>FAQ</h2><details><summary>What is Temida?</summary><p>A tool to build and defend legal cases. Track evidence, deadlines, damages and strategy in one place.</p></details><details><summary>Who is it for?</summary><p>Anyone who has to keep a case in order and wants it all on one page.</p></details><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Temida?", "acceptedAnswer": {"@type": "Answer", "text": "A tool to build and defend legal cases. Track evidence, deadlines, damages and strategy in one place."}}, {"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Anyone who has to keep a case in order and wants it all on one page."}}]}</script></section>
-</main>
+  <section class="ld-dl" id="download">
+    <h2 data-i="dlTitle">Download Temida</h2>
+    <p data-i="dlSub">The same brief everywhere, synced through your own account.</p>
+    <div class="ld-plats">
+      <div><b>iPhone</b><small>iOS 17+</small><a class="ld-btn" href="https://apps.apple.com/app/id6787857503" target="_blank" rel="noopener">App Store</a></div>
+      <div><b>Web</b><small data-i="anyBrowser">Any browser</small><button type="button" class="ld-btn" data-auth="login" data-i="openWeb">Open the web app</button></div>
+      <div><b>Mac</b><small>macOS 13.3+</small><span class="ld-soon" data-i="soon">Coming soon</span></div>
+    </div>
+  </section>
+  </main>
 
-  <footer class="lp-foot th-foot" aria-label="Site">
-    <div class="th-tiles" aria-hidden="true"><img src="th-head.webp" alt="" width="80" height="80" loading="lazy"><img src="th-scales.webp" alt="" width="80" height="80" loading="lazy"><img src="th-sword.webp" alt="" width="80" height="80" loading="lazy"></div>
-    <nav class="th-icons" aria-label="Footer">
-      <a href="https://apps.apple.com/app/id6787857503" target="_blank" rel="noopener" title="iPhone app" aria-label="iPhone app"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.74c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.61 2.25 2.75 2.21 1.1-.04 1.52-.71 2.86-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.55zM14.18 6.27c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23z"/></svg></a>
-      <button type="button" data-auth="register" title="Create an account" aria-label="Create an account"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
-      <button type="button" data-auth="login" title="Log in" aria-label="Log in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/></svg></button>
-      <a href="privacy.html" title="Privacy" aria-label="Privacy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></a>
-      <a href="brand/" title="Brand kit" aria-label="Brand kit"><svg viewBox="0 0 1024 1024" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="56" d="M208 312H816"/><path stroke-width="24" d="M222 312L164 556M222 312L280 556M802 312L744 556M802 312L860 556"/></g><g fill="currentColor"><path d="M404 340H620V384H404Z"/><path d="M448 392H490V752H448Z"/><path d="M491 392H533V752H491Z" opacity="0"/><path d="M500 392H524V752H500Z"/><path d="M534 392H576V752H534Z"/><path d="M396 760H628V800H396Z"/><path d="M348 808H676V852H348Z"/><path d="M128 552H316L290 598H154Z"/><path d="M708 552H896L870 598H734Z"/></g></svg></a>
-      <a href="https://jaybulb.com" title="Portfolio" aria-label="Portfolio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a>
-      <button type="button" title="Back to top" aria-label="Back to top" onclick="document.getElementById('authOverlay').scrollTo({ top: 0, behavior: 'smooth' })"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-    </nav>
-    <label class="th-lang"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select id="lang" aria-label="Language" title="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="pa">ਪੰਜਾਬੀ</option></select></label>
-    <div class="lp-foot-band" aria-hidden="true"><canvas class="lp-foot-shader"></canvas></div>
-    <p class="th-fine">v11.0.0 &middot; <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache 2.0</a> &middot; &copy; 2026 Jaybulb &middot; Not legal advice</p>
+  <footer class="ld-foot">
+    <div class="ld-foot-top">
+      <div class="ld-foot-mark"><img src="icon.svg?v=2" width="56" height="56" alt=""><p><b data-i="footLine">Your side of it, in writing.</b><span data-i="kicker">Named for Temida, goddess of law and order</span></p></div>
+      <nav aria-label="Footer">
+        <div><h3>Temida</h3><a href="#features" data-i="features">Features</a><a href="#download" data-i="download">Download</a><a href="https://apps.apple.com/app/id6787857503" target="_blank" rel="noopener" data-i="fIphone">iPhone app</a></div>
+        <div><h3 data-i="account">Account</h3><button type="button" data-auth="register" data-i="fCreate">Create an account</button><button type="button" data-auth="login" data-i="login">Log in</button><a href="privacy.html" data-i="fPrivacy">Privacy</a></div>
+        <div><h3 data-i="more">More</h3><a href="https://github.com/nulljosh/temida" target="_blank" rel="noopener">GitHub</a><a href="brand/" data-i="fBrand">Brand kit</a><a href="https://jaybulb.com" data-i="fPortfolio">Portfolio</a></div>
+      </nav>
+    </div>
+    <div class="ld-foot-fine">
+      <p>v11.0.0 &middot; <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache 2.0</a> &middot; &copy; 2026 Jaybulb &middot; <span data-i="notAdvice">Not legal advice</span></p>
+      <select id="lang" data-i="language" data-ih="label" aria-label="Language" title="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="pa">ਪੰਜਾਬੀ</option></select>
+    </div>
+    <canvas data-engrave="glyphs" aria-hidden="true"></canvas>
   </footer>
-  <script src="footer-shader.js?v=2" defer></script>
-  <script src="i18n.js?v=16" defer></script>
-  <script src="hero.js?v=2" defer></script>
-<script>
-// Hero parallax: the background drifts at 40% of scroll, the copy at 15% and fades out.
-// The landing scrolls inside #authOverlay, not the window. Off under reduced motion.
-(function () {
-  var box = document.getElementById('authOverlay'), hero = document.querySelector('.lp-hero');
-  if (!box || !hero || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var ticking = false;
-  box.addEventListener('scroll', function () {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(function () { hero.style.setProperty('--sy', Math.min(box.scrollTop, 900)); ticking = false; });
-  }, { passive: true });
-})();
-</script>
-
+  </div>
+  <script src="engrave.js?v=1" defer></script>
+  <script src="hero.js?v=3" defer></script>
+  <script src="i18n.js?v=17" defer></script>
 
   <!-- Sign-in / registration modal -->
   <div class="auth-modal" id="authModal" hidden>

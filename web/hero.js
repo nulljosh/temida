@@ -1,70 +1,46 @@
-// Hero wall: Temida's screens on sample data (never a real case). Each card plays its screen, holds, and starts over.
+// The demo in the hero: Temida's five tabs on a made-up case (tools/demo-brief.json). Nothing is saved or sent.
 (function () {
-  var wall = document.getElementById('bwall'); if (!wall) return;
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var n = innerWidth <= 560 ? 3 : innerWidth <= 900 ? 6 : 9;
+  var panel = document.getElementById('dp'), tabs = [].slice.call(document.querySelectorAll('.ld-tabs [role=tab]')); if (!panel) return;
   var el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-  var money = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
-  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, still ? 0 : ms); }); };
-  var head = function (a, l, r) { var h = el('div', 'bc-hd'); h.appendChild(el('span', '', l)); h.appendChild(el('span', '', r || '')); a.appendChild(h); return h; };
+  var put = function (p) { for (var i = 1; i < arguments.length; i++) p.appendChild(arguments[i]); return p; };
+  var row = function (k, v) { return put(el('div', 'dr'), el('span', '', k), el('b', '', v)); };
+  var left = Math.max(0, Math.ceil((new Date(2028, 5, 30) - new Date()) / 864e5));
+  var TASKS = [['Save the lease and the deposit receipt', 1], ['Photograph the move-out condition', 1], ['Send a written demand for the deposit', 0], ['Ask Jordan for a signed statement', 0], ['File the tribunal application', 0]];
 
-  var DEADLINES = [['Reply to the notice', 9], ['Serve the claim', 14], ['Hearing day', 21]];
-  var RANGES = [[4200, 9800, 16500], [1800, 3400, 6200], [12000, 21500, 30000]];
-  var TASKS = [['Find the tenancy agreement', 'Photograph the damage', 'Send the demand letter', 'File the claim'],
-               ['Order the records', 'List the witnesses', 'Draft the timeline', 'Book a legal clinic call']];
-  var DAYS = [[['Mar 2', 'Notice received'], ['Mar 9', 'Repair requested'], ['Apr 1', 'Second letter sent'], ['Apr 15', 'Reply due']],
-              [['Jun 3', 'Contract signed'], ['Jul 18', 'Work stopped'], ['Aug 2', 'Invoice disputed'], ['Aug 30', 'Claim filed']]];
-  var NOTES = ['Called the office. They said the repair is booked for Friday, and they will send it in writing.',
-               'Original letter is in the blue folder. Scanned copy saved to Files.',
-               'Clinic said to keep every receipt and write down each call the same day.'];
-
-  var PLAYS = [
-    function deadline(a, i) {
-      var d = DEADLINES[i % DEADLINES.length]; head(a, 'Next deadline', '');
-      a.appendChild(el('div', 'bc-big', d[0])); var s = a.appendChild(el('div', 'bc-sub'));
-      var bar = a.appendChild(el('div', 'bc-bar')).appendChild(el('i'));
-      var go = function (left) { s.textContent = 'in ' + left + (left === 1 ? ' day' : ' days'); bar.style.width = (100 - left / d[1] * 100) + '%'; };
-      return (function step(left) { go(left); return left <= 1 ? wait(2400) : wait(900).then(function () { return step(left - 1); }); })(d[1]);
+  var VIEWS = {
+    case: function (p) {
+      put(p, el('h3', '', 'Rivera v. Harbourview Rentals'), el('p', 'ds', 'A $2,400 deposit kept after move-out, and four months with a broken heater.'));
+      put(p, put(el('div', 'dd'), put(el('div', ''), el('span', '', 'Filing deadline'), el('small', '', 'Two years from move-out, Jun 30, 2028')), el('b', '', left + ' days')));
+      put(p, put(el('div', 'dg'), row('Moved out', 'Jun 30, 2026'), row('Deposit paid', '$2,400'), row('Repair requests', 'Three, in writing'), row('Witness', 'Jordan Tse')));
     },
-    function range(a, i) {
-      var r = RANGES[i % RANGES.length]; head(a, 'Your range', 'Money');
-      var rows = ['Low', 'Likely', 'High'].map(function (l) {
-        var row = a.appendChild(el('div', 'bc-row')); row.appendChild(el('span', 'bc-sub', l));
-        var bar = row.appendChild(el('div', 'bc-bar')).appendChild(el('i')); var b = row.appendChild(el('b', '', '$0')); return [bar, b];
+    tasks: function (p) {
+      var h = el('h3'), n = function () { h.textContent = TASKS.filter(function (t) { return !t[1]; }).length + ' open'; }; n(); p.appendChild(h);
+      TASKS.forEach(function (t) {
+        var l = el('label', 'dt'), i = el('input'); i.type = 'checkbox'; i.checked = !!t[1];
+        i.onchange = function () { t[1] = i.checked; n(); }; put(p, put(l, i, el('span', '', t[0])));
       });
-      return wait(400).then(function () {
-        rows.forEach(function (x, j) { x[0].style.width = (r[j] / r[2] * 100) + '%'; });
-        var t0 = performance.now();
-        return new Promise(function (done) { (function tick(t) { var p = still ? 1 : Math.min(1, (t - t0) / 900);
-          rows.forEach(function (x, j) { x[1].textContent = money(r[j] * p); }); p < 1 ? requestAnimationFrame(tick) : done(); })(t0); });
-      }).then(function () { return wait(4200); });
     },
-    function tasks(a, i) {
-      var t = TASKS[i % TASKS.length]; var h = head(a, 'Tasks', '0 of ' + t.length);
-      var lis = t.map(function (x) { var li = a.appendChild(el('div', 'bc-li')); li.appendChild(el('span', '', x)); return li; });
-      return lis.reduce(function (p, li, j) { return p.then(function () { li.classList.add('on'); return wait(800); })
-        .then(function () { li.classList.add('done'); h.lastChild.textContent = (j + 1) + ' of ' + t.length; return wait(500); }); }, Promise.resolve())
-        .then(function () { return wait(2600); });
+    money: function (p) {
+      put(p, el('h3', '', '$4,100 likely'), el('p', 'ds', 'Deposit and rent abatement.'));
+      [['Low', 2400], ['Likely', 4100], ['High', 5600]].forEach(function (r) { var b = el('i'); b.style.width = r[1] / 56 + '%'; put(p, put(el('div', 'dm'), el('span', '', r[0]), put(el('div', 'db'), b), el('b', '', '$' + r[1].toLocaleString('en-US')))); });
+      put(p, put(el('div', 'dg'), row('Deposit', '$2,400 to $4,800'), row('Rent abatement', '$1,200 to $2,400')));
     },
-    function timeline(a, i) {
-      var d = DAYS[i % DAYS.length]; head(a, 'Timeline', 'Facts');
-      var lis = d.map(function (x) { var li = a.appendChild(el('div', 'bc-li')); li.appendChild(el('em', '', x[0])); li.appendChild(el('span', '', x[1])); return li; });
-      return lis.reduce(function (p, li) { return p.then(function () { li.classList.add('on', 'done'); return wait(1100); }); }, Promise.resolve())
-        .then(function () { return wait(2400); });
+    files: function (p) {
+      p.appendChild(el('h3', '', '4 files'));
+      [['Lease and deposit receipt', 'Sep 1, 2024'], ['Repair requests, three emails', 'Nov 2025 to Jan 2026'], ['Space heater receipt', 'Jan 14, 2026'], ['Move-out photos', 'Jun 30, 2026']].forEach(function (f) { p.appendChild(row(f[0], f[1])); });
     },
-    function journal(a, i) {
-      var s = NOTES[i % NOTES.length]; head(a, 'Journal', 'Today'); var p = a.appendChild(el('div', 'bc-txt'));
-      if (still) { p.textContent = s; return wait(0); }
-      var w = s.split(' ');
-      return w.reduce(function (q, x, j) { return q.then(function () { p.textContent = w.slice(0, j + 1).join(' '); return wait(110); }); }, Promise.resolve())
-        .then(function () { return wait(3000); });
+    law: function (p) {
+      put(p, el('h3', '', 'Limitation Act (BC), s. 6(1)'), el('p', 'dq', 'Subject to this Act, a court proceeding in respect of a claim must not be commenced more than 2 years after the day on which the claim is discovered.'),
+        el('p', 'ds', 'In short: you have two years from the day you found out, or should have.'), el('p', 'dsrc', 'From BC Laws. Not an official version.'));
     }
-  ];
-
-  for (var i = 0; i < n; i++) (function (i) {
-    var a = wall.appendChild(el('div', 'bc')), play = PLAYS[(i * 2) % PLAYS.length], round = Math.floor(i / PLAYS.length);
-    var run = function () { a.textContent = ''; return play(a, round++); };
-    if (still) { run(); return; }
-    wait(i * 120).then(function loop() { return run().then(loop); });
-  })(i);
+  };
+  function show(tab, focus) {
+    tabs.forEach(function (t) { var on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', tab.id); panel.textContent = ''; VIEWS[tab.id.slice(3)](panel); if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.onclick = function () { show(t); };
+    t.onkeydown = function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); } };
+  });
+  show(tabs[0]);
 })();

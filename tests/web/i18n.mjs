@@ -12,4 +12,7 @@ for (const [lang, t] of Object.entries(T)) {
   const missing = [...used].filter(s => /^[A-Z]/.test(s) && !/^[A-Z_]+$/.test(s) && !(s in t.auth));
   assert.deepEqual(missing, [], `${lang}: no translation`);
 }
+// The landing: every data-i key has text in every language, and no language keeps a key the page dropped.
+const keys = [...new Set([...fs.readFileSync(new URL('index.html', web), 'utf8').matchAll(/data-i="(\w+)"/g)].map(m => m[1]))].sort();
+for (const [lang, t] of Object.entries(T)) assert.deepEqual(Object.keys(t).filter(k => k !== 'auth').sort(), keys, `${lang}: landing text`);
 console.log(`i18n ok: ${used.size} strings, ${Object.keys(T).length} languages`);

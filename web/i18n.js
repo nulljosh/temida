@@ -1,30 +1,13 @@
 // Landing translations. English lives in index.html; the other languages swap text in by selector.
 // Picks ?lang=, then the saved choice, then the browser language. The sign-in modal, onboarding and the signed-in shell are translated too.
 (function () {
-  // [key, selector, how]: how is 'text' (default), 'last' (last text node, after an icon), 'alt', 'label' (aria-label + title), 'aria' (aria-label only), 'h1'.
-  var SLOTS = [
-    ['features', '.lp-links a[href="#features"]'], ['download', '.lp-links a[href="#download"]'],
-    ['login', '.lp-nav [data-auth=login], .lp-cta-row [data-auth=login]'], ['register', '.lp-nav [data-auth=register]'],
-    ['kicker', '.th-kicker'], ['h1', '.lp-h1', 'h1'], ['lead', '.lp-lead'],
-    ['cta', '.lp-cta-row [data-auth=register]'], ['appstore', '.lp-appstore span'], ['alt', '.th-art svg', 'aria'],
-    ['featTitle', '#features h2'],
-    ['c1l', '.lp-card:nth-child(1) .lp-card-no', 'last'], ['c1h', '.lp-card:nth-child(1) h3'], ['c1p', '.lp-card:nth-child(1) p'],
-    ['c2l', '.lp-card:nth-child(2) .lp-card-no', 'last'], ['c2h', '.lp-card:nth-child(2) h3'], ['c2p', '.lp-card:nth-child(2) p'],
-    ['c3l', '.lp-card:nth-child(3) .lp-card-no', 'last'], ['c3h', '.lp-card:nth-child(3) h3'], ['c3p', '.lp-card:nth-child(3) p'],
-    ['c4l', '.lp-card:nth-child(4) .lp-card-no', 'last'], ['c4h', '.lp-card:nth-child(4) h3'], ['c4p', '.lp-card:nth-child(4) p'],
-    ['c5l', '.lp-card:nth-child(5) .lp-card-no', 'last'], ['c5h', '.lp-card:nth-child(5) h3'], ['c5p', '.lp-card:nth-child(5) p'],
-    ['dlTitle', '#download h2'], ['dlSub', '#download > p'], ['anyBrowser', '.th-plat-row > div:nth-child(3) small'],
-    ['soon', '.th-plat-row span.lp-btn'], ['openWeb', '.th-plat-row [data-auth=login]'],
-    ['fIphone', '.th-icons a[href^="https://apps"]', 'label'], ['fCreate', '.th-icons [data-auth=register]', 'label'],
-    ['login', '.th-icons [data-auth=login]', 'label'], ['fPrivacy', '.th-icons a[href="privacy.html"]', 'label'],
-    ['fBrand', '.th-icons a[href="brand/"]', 'label'], ['fPortfolio', '.th-icons a[href="https://jaybulb.com"]', 'label'],
-    ['fTop', '.th-icons button:last-child', 'label'], ['notAdvice', '.th-fine', 'last'], ['language', '#lang', 'label']
-  ];
+  // Landing text carries data-i="key"; data-ih says how to write it: text (default), label (aria-label + title) or h1 (one span per line).
+  var SLOTS = [].slice.call(document.querySelectorAll('[data-i]')).map(function (el) { return [el.dataset.i, el, el.dataset.ih]; });
   // Translations live in i18n.json (landing slots by key, sign-in strings keyed by their English text).
   // English never fetches it.
   var LANGS = ['fr', 'es', 'zh-Hans', 'zh-Hant', 'pa'], T = {}, cur = 'en', loading;
   function load() {
-    return loading || (loading = fetch('i18n.json?v=14').then(function (r) { return r.json(); }).then(function (j) { T = j; }).catch(function () {}));
+    return loading || (loading = fetch('i18n.json?v=15').then(function (r) { return r.json(); }).then(function (j) { T = j; }).catch(function () {}));
   }
   // Sign-in modal: static text translated by its English source; auth.js calls temidaT() for the rest.
   var AUTH = [['#authModalClose', 'label'], ['#authEmail', 'ph'], ['#authFormEmail .auth-btn'], ['#authPassword', 'ph'],
@@ -80,7 +63,7 @@
   function read(how, el) {
     if (how === 'alt') return el.alt;
     if (how === 'label' || how === 'aria') return el.getAttribute('aria-label');
-    if (how === 'h1') return el.innerHTML.replace(/<br>/g, '|');
+    if (how === 'h1') return [].map.call(el.children, function (c) { return c.textContent; }).join('|');
     if (how === 'last') return lastText(el).nodeValue;
     if (how === 'ph') return el.placeholder;
     return el.textContent;
@@ -89,27 +72,20 @@
     if (how === 'alt') el.alt = v;
     else if (how === 'aria') el.setAttribute('aria-label', v);
     else if (how === 'label') { el.setAttribute('aria-label', v); el.title = v; }
-    else if (how === 'h1') { el.textContent = ''; v.split('|').forEach(function (s, i) { if (i) el.appendChild(document.createElement('br')); el.appendChild(document.createTextNode(s)); }); }
+    else if (how === 'h1') { el.textContent = ''; v.split('|').forEach(function (s, i) { if (i) el.appendChild(document.createTextNode(' ')); el.appendChild(document.createElement('span')).textContent = s; }); }
     else if (how === 'last') lastText(el).nodeValue = v;
     else if (how === 'ph') el.placeholder = v;
     else el.textContent = v;
   }
-  SLOTS.forEach(function (s) {
-    document.querySelectorAll(s[1]).forEach(function (el, i) { if (!i && !(s[0] in en)) en[s[0]] = read(s[2], el); });
-  });
-  en.notAdvice = 'Not legal advice';
-  var authEn = AUTH.map(function (a) { var el = document.querySelector(a[0]); return el && read(a[1], el); }); // the fine print is one text node; apply() swaps only its last phrase
+  SLOTS.forEach(function (s) { if (!(s[0] in en)) en[s[0]] = read(s[2], s[1]); });
+  var authEn = AUTH.map(function (a) { var el = document.querySelector(a[0]); return el && read(a[1], el); });
   function apply(lang) {
     cur = lang;
     var t = T[lang] || {};
     document.documentElement.lang = LANGS.indexOf(lang) > -1 ? lang : 'en';
     window.temidaTree(document.getElementById('emptyState')); window.temidaTree(document.getElementById('onboard')); window.temidaShell();
     AUTH.forEach(function (a, i) { var el = document.querySelector(a[0]); if (el && authEn[i]) write(a[1], el, window.temidaT(authEn[i])); });
-    SLOTS.forEach(function (s) {
-      var v = t[s[0]] || en[s[0]];
-      if (s[0] === 'notAdvice') { var n = lastText(document.querySelector(s[1])); n.nodeValue = n.nodeValue.replace(/ [^·]+$/, ' ' + v); return; }
-      document.querySelectorAll(s[1]).forEach(function (el) { write(s[2], el, v); });
-    });
+    SLOTS.forEach(function (s) { write(s[2], s[1], t[s[0]] || en[s[0]]); });
     document.dispatchEvent(new Event('themis-lang'));
   }
   function pick() {
