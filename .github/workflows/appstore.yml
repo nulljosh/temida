@@ -3,6 +3,8 @@
 name: app store
 on:
   workflow_dispatch:
+    inputs:
+      runner: { description: "Apple chip Macs (macos-15) can queue past GitHub's 15 minute limit; Intel ones have their own line", type: choice, default: macos-15-intel, options: [macos-15-intel, macos-15, macos-26-intel] }
 permissions:
   contents: read
 concurrency: { group: appstore, cancel-in-progress: false }
@@ -15,7 +17,7 @@ jobs:
         include:
           - { dir: ios, platform: iOS, type: ios, profile: IOS_PROFILE, ext: mobileprovision }
           - { dir: macos, platform: macOS, type: macos, profile: MAC_PROFILE, ext: provisionprofile }
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 40
     defaults: { run: { working-directory: "${{ matrix.dir }}" } }
     env: { TEAM: QMM486NPYC, BUNDLE: com.nulljosh.brief }
