@@ -282,7 +282,17 @@
    "Sources and licences": "Sources et licences",
    "Read the law": "Lire la loi",
    "The law library did not load. Reload to try again.": "Les lois ne se sont pas chargées. Rechargez la page pour réessayer.",
-   "This date leaves out any extra time for a person under a disability. Ask a lawyer if that could apply.": "Cette date ne compte pas le temps supplémentaire possible pour une personne ayant une incapacité. Demandez à un avocat si cela peut s'appliquer."
+   "This date leaves out any extra time for a person under a disability. Ask a lawyer if that could apply.": "Cette date ne compte pas le temps supplémentaire possible pour une personne ayant une incapacité. Demandez à un avocat si cela peut s'appliquer.",
+   "Calls": "Appels",
+   "Call": "Appeler",
+   "What to say": "Quoi dire",
+   "What to ask": "Quoi demander",
+   "Why them": "Pourquoi cette personne",
+   "Notes from the call": "Notes de l'appel",
+   "Copy script": "Copier le script",
+   "Mark as done": "Marquer comme fait",
+   "Not done yet": "Pas encore fait",
+   "That did not save. Check your connection and try again.": "L'enregistrement a échoué. Vérifiez votre connexion et réessayez."
   }
  },
  "es": {
@@ -568,7 +578,17 @@
    "Sources and licences": "Fuentes y licencias",
    "Read the law": "Leer la ley",
    "The law library did not load. Reload to try again.": "Las leyes no se cargaron. Recarga la página para intentarlo de nuevo.",
-   "This date leaves out any extra time for a person under a disability. Ask a lawyer if that could apply.": "Esta fecha no cuenta el tiempo adicional posible para una persona con incapacidad. Pregunta a un abogado si podría aplicarse."
+   "This date leaves out any extra time for a person under a disability. Ask a lawyer if that could apply.": "Esta fecha no cuenta el tiempo adicional posible para una persona con incapacidad. Pregunta a un abogado si podría aplicarse.",
+   "Calls": "Llamadas",
+   "Call": "Llamar",
+   "What to say": "Qué decir",
+   "What to ask": "Qué preguntar",
+   "Why them": "Por qué esta persona",
+   "Notes from the call": "Notas de la llamada",
+   "Copy script": "Copiar el guion",
+   "Mark as done": "Marcar como hecho",
+   "Not done yet": "Aún no hecho",
+   "That did not save. Check your connection and try again.": "No se guardó. Revisa tu conexión e inténtalo de nuevo."
   }
  },
  "zh-Hans": {
@@ -854,7 +874,17 @@
    "Sources and licences": "来源与许可",
    "Read the law": "阅读法律条文",
    "The law library did not load. Reload to try again.": "法律库未能加载。请刷新页面重试。",
-   "This date leaves out any extra time for a person under a disability. Ask a lawyer if that could apply.": "此日期未计入无法自理事务者（person under a disability）可能享有的额外时间。如可能适用，请咨询律师。"
+   "This date leaves out any extra time for a person under a disability. Ask a lawyer if that could apply.": "此日期未计入无法自理事务者（person under a disability）可能享有的额外时间。如可能适用，请咨询律师。",
+   "Calls": "通话",
+   "Call": "致电",
+   "What to say": "要说的话",
+   "What to ask": "要问的问题",
+   "Why them": "为什么找他们",
+   "Notes from the call": "通话记录",
+   "Copy script": "复制话术",
+   "Mark as done": "标记为已完成",
+   "Not done yet": "尚未完成",
+   "That did not save. Check your connection and try again.": "未能保存。请检查网络后重试。"
   }
  },
  "zh-Hant": {
@@ -1140,7 +1170,17 @@
    "Sources and licences": "來源與授權",
    "Read the law": "閱讀法律條文",
    "The law library did not load. Reload to try again.": "法律庫未能載入。請重新整理頁面再試。",
-   "This date leaves out any extra time for a person under a disability. Ask a lawyer if that could apply.": "此日期未計入無法自理事務者（person under a disability）可能享有的額外時間。如可能適用，請諮詢律師。"
+   "This date leaves out any extra time for a person under a disability. Ask a lawyer if that could apply.": "此日期未計入無法自理事務者（person under a disability）可能享有的額外時間。如可能適用，請諮詢律師。",
+   "Calls": "通話",
+   "Call": "致電",
+   "What to say": "要說的話",
+   "What to ask": "要問的問題",
+   "Why them": "為什麼找他們",
+   "Notes from the call": "通話記錄",
+   "Copy script": "複製話術",
+   "Mark as done": "標記為已完成",
+   "Not done yet": "尚未完成",
+   "That did not save. Check your connection and try again.": "未能儲存。請檢查網路後重試。"
   }
  },
  "pa": {
@@ -1426,7 +1466,17 @@
    "Sources and licences": "ਸਰੋਤ ਅਤੇ ਲਾਇਸੈਂਸ",
    "Read the law": "ਕਾਨੂੰਨ ਪੜ੍ਹੋ",
    "The law library did not load. Reload to try again.": "ਕਾਨੂੰਨ ਲੋਡ ਨਹੀਂ ਹੋਏ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ ਪੰਨਾ ਰੀਲੋਡ ਕਰੋ।",
-   "This date leaves out any extra time for a person under a disability. Ask a lawyer if that could apply.": "ਇਸ ਤਾਰੀਖ ਵਿੱਚ ਅਸਮਰੱਥਾ ਵਾਲੇ ਵਿਅਕਤੀ (person under a disability) ਲਈ ਵਾਧੂ ਸਮਾਂ ਨਹੀਂ ਗਿਣਿਆ ਗਿਆ। ਜੇ ਇਹ ਲਾਗੂ ਹੋ ਸਕਦਾ ਹੈ ਤਾਂ ਵਕੀਲ ਨੂੰ ਪੁੱਛੋ।"
+   "This date leaves out any extra time for a person under a disability. Ask a lawyer if that could apply.": "ਇਸ ਤਾਰੀਖ ਵਿੱਚ ਅਸਮਰੱਥਾ ਵਾਲੇ ਵਿਅਕਤੀ (person under a disability) ਲਈ ਵਾਧੂ ਸਮਾਂ ਨਹੀਂ ਗਿਣਿਆ ਗਿਆ। ਜੇ ਇਹ ਲਾਗੂ ਹੋ ਸਕਦਾ ਹੈ ਤਾਂ ਵਕੀਲ ਨੂੰ ਪੁੱਛੋ।",
+   "Calls": "ਕਾਲਾਂ",
+   "Call": "ਕਾਲ ਕਰੋ",
+   "What to say": "ਕੀ ਕਹਿਣਾ ਹੈ",
+   "What to ask": "ਕੀ ਪੁੱਛਣਾ ਹੈ",
+   "Why them": "ਇਹ ਵਿਅਕਤੀ ਕਿਉਂ",
+   "Notes from the call": "ਕਾਲ ਦੇ ਨੋਟ",
+   "Copy script": "ਸਕ੍ਰਿਪਟ ਕਾਪੀ ਕਰੋ",
+   "Mark as done": "ਹੋ ਗਿਆ ਵਜੋਂ ਨਿਸ਼ਾਨ ਲਗਾਓ",
+   "Not done yet": "ਅਜੇ ਨਹੀਂ ਹੋਇਆ",
+   "That did not save. Check your connection and try again.": "ਸੇਵ ਨਹੀਂ ਹੋਇਆ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
   }
  }
 }

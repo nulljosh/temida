@@ -1447,3 +1447,28 @@ body[data-shell] .case-switcher,body[data-shell] .strip .meta,body[data-shell] #
 body[data-theme="dark"] :is(.author-dlg,.case-search){color-scheme:dark} /* Canvas follows the app theme, or theme text is light on white */
 @media (max-width:700px){.law-sec .ground-hd{grid-template-columns:60px 1fr auto}.law-sec .ground-inner{padding-left:0}.law-d1{padding-left:16px}.law-d2{padding-left:32px}}
 @media print{.law,.law-links{display:none!important}}
+
+/* v12 call list (calls.js): a grouped list, one 56 px row per call; the reader reuses .author-dlg and .law-dlg */
+.calls{scroll-margin-top:140px;margin-bottom:48px}
+.calls #callsT:focus,.call-dlg h2:focus{outline:none}
+.call-count{margin-left:auto;font-size:13px;color:var(--mid)}
+.call-list{border-radius:var(--r-list);overflow:hidden;background:var(--paper-2)}
+.call-row{display:grid;grid-template-columns:56px 1fr;align-items:center;min-height:64px}
+.call-row+.call-row{border-top:1px solid var(--rule)}
+.call-row button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;min-height:64px}
+.call-box{position:relative;width:56px}
+.call-box::before{content:"";position:absolute;inset:0;margin:auto;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:2px solid color-mix(in srgb,var(--ink) 40%,transparent)}
+.call-row.done .call-box::before{content:"\2713";background:var(--good);border-color:var(--good);color:#fff;font-size:14px;font-weight:700;line-height:20px;text-align:center}
+.call-open{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:10px 16px 10px 0;text-align:left}
+.call-open::after{content:"";position:static}
+.call-name{font-size:17px;line-height:22px;font-weight:600}
+.call-sub{font-size:13px;line-height:18px;color:var(--mid);overflow-wrap:anywhere}
+.call-row.done .call-name{color:var(--mid);font-weight:400;text-decoration:line-through}
+.call-row button:focus-visible{outline:4px solid color-mix(in srgb,var(--accent) 30%,transparent);outline-offset:-4px;border-radius:12px}
+@media (hover:hover){.call-open:hover .call-name{color:var(--accent)}}
+.call-tel{display:flex;align-items:center;justify-content:center;min-height:48px;margin:8px 0 16px;border-radius:999px;background:var(--accent);color:var(--bg);font-size:17px;font-weight:600;text-decoration:none}
+.call-part{display:block;margin:0 0 16px}
+.call-part h3{margin:0 0 4px;font-size:13px;line-height:18px;font-weight:600;color:var(--mid)}
+.call-part p{margin:0;font-size:17px;line-height:24px;white-space:pre-line;overflow-wrap:anywhere}
+.call-part textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:var(--r-field);border:1px solid color-mix(in srgb,CanvasText 25%,transparent);background:Canvas;color:CanvasText;font:inherit;font-size:17px;resize:vertical}
+@media print{.calls{display:none!important}}

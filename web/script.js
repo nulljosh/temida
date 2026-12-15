@@ -88,7 +88,7 @@ const LAWYER_LEVERAGE = { none:0, voicemail:5, emailed:15, callback:40, consulte
 const BASELINE_PROJECTION = 400;
 const CEILING_PROJECTION  = 3000;
 
-let _lawyerStatuses = {};
+let _lawyerStatuses = {}, _lawyerNotes = {}, _docs = []; // calls.js reads these and redraws on `temida-data`
 const STATUS_CYCLE = ['none','voicemail','emailed','callback','consulted','retained','declined'];
 const STATUS_LABEL = { none:'Not contacted', voicemail:'Voicemail left', emailed:'Email sent', callback:'Callback received', consulted:'Consulted', retained:'Retained', declined:'Declined' };
 // Fixed UI words go through tr() (auth.js). Dates follow the picked language.
@@ -681,7 +681,9 @@ function renderDocuments(entries) {
 async function loadDocumentsFromDB() {
   if (!_sb || !_userId) return;
   const { data } = await _sb.from('brief_documents').select('*').eq('user_id', _userId).order('date', { ascending: false });
-  renderDocuments(data || []);
+  _docs = data || [];
+  renderDocuments(_docs.filter(d => !/^Call \d+: /i.test(d.title))); // those are the call list, calls.js
+  document.dispatchEvent(new Event('temida-data'));
 }
 
 (function(){
@@ -791,7 +793,8 @@ function loadChecklistFromDB() {
 function loadLawyerStatusFromDB() {
   if (!_sb) return;
   return _sb.from('brief_lawyer_status').select('*').then(res => {
-    (res.data||[]).forEach(r => { _lawyerStatuses[r.lawyer_id] = r.status; });
+    (res.data||[]).forEach(r => { _lawyerStatuses[r.lawyer_id] = r.status; _lawyerNotes[r.lawyer_id] = r.notes || ''; });
+    document.dispatchEvent(new Event('temida-data'));
     document.querySelectorAll('.lawyer[data-lawyer-id]').forEach(card => {
       const id = card.dataset.lawyerId;
       const status = _lawyerStatuses[id] || (LAWYERS.find(l => l.id === id) || {}).status || 'none';
@@ -840,6 +843,7 @@ window.briefRefresh = async () => { await fetchCaseData(); setActiveCase(webActi
 document.body.appendChild(Object.assign(document.createElement('script'), { src: 'webmcp.js?v=2' }));
 document.body.appendChild(Object.assign(document.createElement('script'), { src: 'author.js?v=10' }));
 document.body.appendChild(Object.assign(document.createElement('script'), { src: 'law.js?v=1' }));
+document.body.appendChild(Object.assign(document.createElement('script'), { src: 'calls.js?v=1' }));
 
 // ===== LANGUAGE =====
 // i18n.js fires 'themis-lang' after every language change; script.js rebuilds only what holds its own fixed words.
