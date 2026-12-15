@@ -2,9 +2,9 @@
 
 Name: Temida
 
-Tagline (54): Keep your own court case organized, without a lawyer
+Tagline (45): Run your own court case from one private file
 
-Description (219): Temida holds your case facts, witnesses, grounds, damages scenarios, lawyer contacts, timeline, and checklist in one private place, synced across web, iPhone, and Mac. Built for people representing themselves in court.
+Description (264): Keep the facts, witnesses, deadlines, money and next steps of your case in one private file. Look up the BC law behind a deadline, keep a list of who to call and what to ask, and walk into a lawyer's office ready. Free on the web, iPhone and Mac. Not legal advice.
 
 Topics: Legal Tech, Productivity, Personal Finance
 
@@ -27,4 +27,5 @@ It's a narrow tool built from one real case, not a legal-advice product and not 
 
 Free. Happy to answer anything.
 
-Post: https://www.producthunt.com/posts/new/WSCLY3KRZAF3V5GOUQGP24TGHVD4L6L7JU (scheduled Dec 3 2026, 12:01 a.m. PT)
+Product page: https://www.producthunt.com/products/temida (launched Dec 3 2026, page refreshed Dec 15 2026)
+Pictures: `launch/gallery/` (the made-up demo case only)
