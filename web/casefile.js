@@ -147,7 +147,8 @@
       go.disabled = true; say.classList.remove('err'); say.textContent = tr('Making the PDF');
       try {
         const u = (await _sb.auth.getUser()).data.user, day = new Date(), iso = new Date(day - day.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-        const out = await make({ title: C().title, name: ((u || {}).user_metadata || {}).full_name || '', date: fmtD(iso, { month: 'long', day: 'numeric', year: 'numeric' }), sections: picked, exhibits: exhibits.map(x => ({ ...x })) },
+        const out = await make({ title: C().title === 'Brief' ? tr('Case file') : C().title, // 'Brief' is only the stand-in for a case with no name
+          name: ((u || {}).user_metadata || {}).full_name || '', date: fmtD(iso, { month: 'long', day: 'numeric', year: 'numeric' }), sections: picked, exhibits: exhibits.map(x => ({ ...x })) },
           (n, of) => { say.textContent = tr('Making the PDF') + ' (' + n + ' / ' + of + ')'; });
         const url = URL.createObjectURL(out), a = el('a'); a.href = url; a.download = 'Case file ' + iso + '.pdf'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 600000);
         say.textContent = tr('Done. It is in your downloads.');
