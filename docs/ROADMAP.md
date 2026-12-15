@@ -21,8 +21,8 @@ From the App Store screens of ProSe, Clio for Clients, Rocket Lawyer, CaseFleet 
 
 | Gap | Seen in | Size | Status |
 |---|---|---|---|
-| Keep real files (photos, PDFs, letters, recordings), in folders by kind of evidence | ProSe, Clio | L | Next, 1.3 |
-| One court-ready PDF: cover page, index, one page per exhibit | ProSe | M | After files |
+| Keep real files (photos, PDFs, letters, recordings), in folders by kind of evidence | ProSe, Clio | L | Web done; iPhone and Mac next, 1.3. No folders yet |
+| One court-ready PDF: cover page, index, one page per exhibit | ProSe | M | Web done; iPhone and Mac next, 1.3 |
 | A countdown to the next deadline at the top of the Case tab, for every account (the banner needs private setup data today) | ProSe | S | Open |
 | "What's next" under it: the first three calls or steps | ProSe, Things | S | Done, 1.2.0 |
 | Search public case law and save a case to the file | none of them | M | Open |

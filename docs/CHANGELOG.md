@@ -3,6 +3,8 @@
 ## 1.2.0 - 2026-12-15
 One version number from here on. The web had reached 11 while the App Store app was on 1.1, so everything now follows the App Store. Older headings below keep the numbers they had.
 
+- Files on the web: add PDFs, photos, letters and recordings to your case, up to 20 MB each. Only your own sign-in can open them.
+- Make a PDF on the web: a cover, an index with page numbers, your facts, deadlines, witnesses and grounds, then the papers you tick as Exhibit A, B, C. Your device makes it.
 - What's next: the first three calls or steps sit near the top of the Case tab on iPhone and Mac.
 - Calls in the Tasks tab on iPhone and Mac: tap one for the number, the script and notes, and check it off.
 - iPhone and Mac match the website: slate, engraved hills, the same cards.

@@ -18,6 +18,8 @@ Vanilla JS PWA for Temida. Live at temida.jaybulb.com (Cloudflare Pages project 
 - `style.css` — dark/light themes, mobile-first; the brand overrides sit at the end
 - `law.js`, `law.json`: the law library under the case. `law.json` holds statute sections word for word from official sources, our one or two sentence summaries, the source and its date, and the licence notices that must stay on screen. Public law only, never case content. `law.js` adds the Law button (in the page's tabs, or the strip when there are none), the search, and the "Read the law" links on Limitation Act deadlines. It never works out a date; s. 25 is a legal question. `tests/web/law.mjs` checks the data.
 - `calls.js`: the call list at the top of the case. Any `brief_documents` row titled `Call <n>: Name, phone (note)` becomes a row; lines starting SAY, ASK or WHY become headings. Done and notes save to `brief_lawyer_status` under `call:<title>`.
+- `files.js`: the Files section: add, open and delete real files through `/brief-files` on the API (20 MB a file, owner sign-in only).
+- `casefile.js`: Make a PDF. Builds the whole case file on the device with `vendor/pdf-lib`; ticked papers become lettered exhibits, and what can't be embedded gets a page saying it comes separately. Money, tasks and calls never go in.
 
 ## Auth
 - Email + password, two-step flow. **Multi-user**: step 2 offers both **Sign in** and **Create
@@ -59,9 +61,9 @@ temp dir, injects `window.APP_CONFIG`, and calls `wrangler pages deploy`.
 
 ## Cache busting
 Bump the `?v=` on every CSS or JS file you change. Current values:
-- `index.html`: `tokens.css?v=5`, `style.css?v=92`, `hero.css?v=7`, `engrave.js?v=2`, `hero.js?v=4`, `i18n.js?v=19`, `auth.js?v=65`
-- `auth.js` appends `script.js?v=59`. Bump it there, not in `index.html`.
-- `script.js` appends `webmcp.js?v=3`, `author.js?v=10` , `law.js?v=1` and `calls.js?v=1`; `i18n.js` loads `i18n.json?v=17`, `law.js` loads `law.json?v=1`.
+- `index.html`: `tokens.css?v=5`, `style.css?v=93`, `hero.css?v=8`, `engrave.js?v=2`, `hero.js?v=4`, `i18n.js?v=20`, `auth.js?v=66`
+- `auth.js` appends `script.js?v=60`. Bump it there, not in `index.html`.
+- `script.js` appends `webmcp.js?v=3`, `author.js?v=10`, `law.js?v=1`, `calls.js?v=1`, `files.js?v=1` and `casefile.js?v=1`; `i18n.js` loads `i18n.json?v=18`, `law.js` loads `law.json?v=1`.
 
 `sw.js` has `CACHE = 'themis-v1'`. It is network-first, with the cache only as an offline fallback,
 so the name rarely needs a bump.
