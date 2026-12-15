@@ -32,8 +32,9 @@ jobs:
           PROFILE: ${{ secrets[matrix.profile] }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
-          for v in DIST_P12 INSTALLER_P12 P12_PASSWORD PROFILE ASC_KEY_ID ASC_KEY_P8; do [ -n "${!v}" ] || { echo "::error::missing secret for $v"; exit 1; }; done
+          for v in DIST_P12 INSTALLER_P12 P12_PASSWORD PROFILE ASC_KEY_ID ASC_KEY_P8 ASC_ISSUER_ID; do [ -n "${!v}" ] || { echo "::error::missing secret for $v"; exit 1; }; done
           cd "$RUNNER_TEMP"; KC=$RUNNER_TEMP/sign.keychain-db; KP=$(uuidgen)
           security create-keychain -p "$KP" "$KC"; security set-keychain-settings -lut 3600 "$KC"; security unlock-keychain -p "$KP" "$KC"
           for c in DIST_P12 INSTALLER_P12; do
