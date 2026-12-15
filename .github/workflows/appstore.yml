@@ -5,18 +5,20 @@ on:
   workflow_dispatch:
     inputs:
       runner: { description: "macos-latest is the group that has had free Macs; GitHub drops a job after 15 minutes in line", type: choice, default: macos-latest, options: [macos-latest, macos-15, macos-15-intel, macos-26-intel] }
+      only: { description: "One app, to wait in a second line for a Mac while another run holds its place", type: choice, default: both, options: [both, ios, macos] }
 permissions:
   contents: read
-concurrency: { group: appstore, cancel-in-progress: false }
+concurrency: { group: "appstore-${{ inputs.runner }}", cancel-in-progress: false }
 jobs:
   upload:
     if: github.ref == 'refs/heads/main'
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { dir: ios, platform: iOS, type: ios, profile: IOS_PROFILE, ext: mobileprovision }
-          - { dir: macos, platform: macOS, type: macos, profile: MAC_PROFILE, ext: provisionprofile }
+        include: >-
+          ${{ fromJSON(inputs.only == 'ios' && '[{"dir":"ios","platform":"iOS","type":"ios","profile":"IOS_PROFILE","ext":"mobileprovision"}]'
+          || inputs.only == 'macos' && '[{"dir":"macos","platform":"macOS","type":"macos","profile":"MAC_PROFILE","ext":"provisionprofile"}]'
+          || '[{"dir":"ios","platform":"iOS","type":"ios","profile":"IOS_PROFILE","ext":"mobileprovision"},{"dir":"macos","platform":"macOS","type":"macos","profile":"MAC_PROFILE","ext":"provisionprofile"}]') }}
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 40
     defaults: { run: { working-directory: "${{ matrix.dir }}" } }
