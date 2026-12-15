@@ -8,3 +8,6 @@ web/law.json holds statute text that is not covered by the Apache License. It is
   (https://www.bclaws.gov.bc.ca/standards/Licence.html). The required statement is in the file and shown in the app.
 - Criminal Code: Justice Canada, under the Open Government Licence - Canada (https://open.canada.ca/en/open-government-licence-canada).
 - Charter: legislation.gov.uk, under the Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+web/vendor/pdf-lib-1.17.1.min.js is pdf-lib (https://pdf-lib.js.org), Copyright (c) 2019 Andrew Dillon, under the MIT License
+(https://github.com/Hopding/pdf-lib/blob/master/LICENSE.md).

@@ -676,6 +676,8 @@ document.body.appendChild(Object.assign(document.createElement('script'), { src:
 document.body.appendChild(Object.assign(document.createElement('script'), { src: 'author.js?v=10' }));
 document.body.appendChild(Object.assign(document.createElement('script'), { src: 'law.js?v=1' }));
 document.body.appendChild(Object.assign(document.createElement('script'), { src: 'calls.js?v=1' }));
+document.body.appendChild(Object.assign(document.createElement('script'), { src: 'files.js?v=1' }));
+document.body.appendChild(Object.assign(document.createElement('script'), { src: 'casefile.js?v=1' }));
 
 // ===== LANGUAGE =====
 // i18n.js fires 'themis-lang' after every language change; script.js rebuilds only what holds its own fixed words.

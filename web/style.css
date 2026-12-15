@@ -1086,3 +1086,24 @@ body[data-theme="dark"] :is(.author-dlg,.case-search){color-scheme:dark} /* Canv
 .call-part textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:var(--r-field);border:1px solid color-mix(in srgb,CanvasText 25%,transparent);background:Canvas;color:CanvasText;font:inherit;font-size:17px;resize:vertical}
 @media print{.calls{display:none!important}}
 .tw-out { width: 100%; min-height: 44px; margin-top: 16px; border: 1px solid var(--border); border-radius: var(--r-full); background: none; color: var(--text); font: 600 15px/1 var(--font-body); cursor: pointer; } .tw-out:hover { border-color: var(--accent); color: var(--accent); }
+
+/* files.js: the paper itself, in the same list as the calls */
+.files{scroll-margin-top:140px;margin-bottom:48px}
+.file-row{display:grid;grid-template-columns:1fr auto;align-items:center;min-height:64px;padding-left:16px}
+.file-row+.file-row{border-top:1px solid var(--rule)}
+.file-row button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;min-height:64px}
+.file-row .file-del{padding:0 16px;font-size:15px;color:var(--mid)}
+.file-add{display:block;width:100%;min-height:48px;margin-top:16px;border:0;border-radius:999px;background:var(--accent);color:var(--bg);font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.file-add:disabled{opacity:.5}
+.file-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.file-btns .file-add{margin:0}
+.file-pdf{background:none;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.pdf-pick{display:grid;grid-template-columns:44px 1fr;align-items:center;min-height:56px;cursor:pointer}.pdf-pick+.pdf-pick{border-top:1px solid var(--rule)}
+.pdf-pick input{width:22px;height:22px;margin:0;accent-color:var(--accent)}.pdf-pick .call-name,.pdf-pick .call-sub{display:block;overflow-wrap:anywhere}
+.file-row button:focus-visible,.file-add:focus-visible{outline:4px solid color-mix(in srgb,var(--accent) 30%,transparent);outline-offset:-4px;border-radius:12px}
+.file-add:focus-visible{outline-offset:2px;border-radius:999px}
+.file-say{min-height:20px;margin:8px 0 0;font-size:15px;line-height:20px;color:var(--mid);overflow-wrap:anywhere}
+.file-say.err{color:var(--danger)}
+.files.drop .call-list,.files.drop .file-add{outline:2px dashed var(--accent);outline-offset:4px}
+@media (hover:hover){.file-row .file-del:hover{color:var(--danger)}}
+@media (min-width:700px){.file-add{width:auto;padding:0 32px}}
+@media print{.files{display:none!important}}

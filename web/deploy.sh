@@ -16,13 +16,14 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 # _headers must stay in this list. It carries the CSP and HSTS; Pages only applies it if
 # it is actually uploaded, and for months it was not, so the site shipped with no CSP at all.
 PUBLISH=(boot.js auth.js i18n.js i18n.json spark-client.js script.js style.css sw.js manifest.json _headers
-         icon.svg favicon.svg apple-touch-icon.png privacy.html tokens.css og.png engrave.js webmcp.js author.js law.js law.json calls.js hero.css hero.js shot-case.webp shot-tasks.webp shot-money.webp clip-case.mp4 clip-tasks.mp4 clip-money.mp4)
+         icon.svg favicon.svg apple-touch-icon.png privacy.html tokens.css og.png engrave.js webmcp.js author.js law.js law.json calls.js files.js casefile.js hero.css hero.js shot-case.webp shot-tasks.webp shot-money.webp clip-case.mp4 clip-tasks.mp4 clip-money.mp4)
 
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 
 cp "${PUBLISH[@]}" "$STAGE/"
 cp -R brand "$STAGE/brand"
+cp -R vendor "$STAGE/vendor"
 
 cp index.html "$STAGE/index.html"
 
@@ -35,6 +36,8 @@ if grep -nE "<script>| on[a-z]+=\"" "$STAGE/index.html"; then echo "inline scrip
 node --check "$STAGE/spark-client.js"
 node --check "$STAGE/law.js"
 node --check "$STAGE/calls.js"
+node --check "$STAGE/files.js"
+node --check "$STAGE/casefile.js"
 node --check "$STAGE/engrave.js"
 node --check "$STAGE/hero.js"
 node --check "$STAGE/i18n.js"
