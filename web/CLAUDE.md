@@ -7,7 +7,7 @@ Vanilla JS PWA for Temida. Live at temida.jaybulb.com (Cloudflare Pages project 
 ## Key files
 - `index.html`: the signed-out landing page (its own `<main>`, so app markup goes into `.page > main`), the new-user empty state and the tweaks panel. The web has no tab bar; the tabs are native only.
 - `#authOverlay` is the whole signed-out surface, a public landing page that scrolls inside it. Markup in `index.html` under `.ld`, styles in `hero.css` (phone first: base rules are the phone, `min-width` blocks add the rest).
-  - Hero: a slate frame with engraved hills (`engrave.js`, a still 2D canvas) and a five-tab demo on the made-up case (`hero.js`).
+  - Hero: a slate frame with engraved hills that move in depth on scroll (`engrave.js`) and a five-tab demo on the made-up case (`hero.js`).
   - Then phone shots (`shot-*.webp`, from `ios/screenshots`), six tiles, questions, download, and a footer with text links, the language picker and the engraved glyphs.
   - Text carries `data-i="key"`; `i18n.js` swaps it from `i18n.json`. `tests/web/i18n.mjs` fails if a key lacks a language.
   - `#authModal` opens from any `[data-auth="login"|"register"]` button. `auth.js` owns that wiring at the bottom of the file; the ids inside the card are unchanged.
@@ -59,9 +59,9 @@ temp dir, injects `window.APP_CONFIG`, and calls `wrangler pages deploy`.
 
 ## Cache busting
 Bump the `?v=` on every CSS or JS file you change. Current values:
-- `index.html`: `tokens.css?v=5`, `style.css?v=91`, `hero.css?v=4`, `engrave.js?v=1`, `hero.js?v=3`, `i18n.js?v=17`, `auth.js?v=64`
+- `index.html`: `tokens.css?v=5`, `style.css?v=91`, `hero.css?v=5`, `engrave.js?v=2`, `hero.js?v=3`, `i18n.js?v=18`, `auth.js?v=64`
 - `auth.js` appends `script.js?v=58`. Bump it there, not in `index.html`.
-- `script.js` appends `webmcp.js?v=2`, `author.js?v=10` , `law.js?v=1` and `calls.js?v=1`; `i18n.js` loads `i18n.json?v=15`, `law.js` loads `law.json?v=1`.
+- `script.js` appends `webmcp.js?v=2`, `author.js?v=10` , `law.js?v=1` and `calls.js?v=1`; `i18n.js` loads `i18n.json?v=16`, `law.js` loads `law.json?v=1`.
 
 `sw.js` has `CACHE = 'themis-v1'`. It is network-first, with the cache only as an offline fallback,
 so the name rarely needs a bump.

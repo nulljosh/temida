@@ -1,10 +1,12 @@
 # Changelog: Temida
 
-## Unreleased
+## 1.2.0 - 2026-12-15
+One version number from here on. The web had reached 11 while the App Store app was on 1.1, so everything now follows the App Store. Older headings below keep the numbers they had.
+
+- The landing page moves: the hills shift in depth as you scroll, and the footer glyphs play.
 - Law library on the web: 22 sections of the Charter, Criminal Code, BC Limitation Act and BC Mental Health Act, with search, linked from deadlines.
 - New landing page, built for phones first: a working demo on a made-up case, engraved hills behind it, the same engraving as glyphs in the footer, and text links.
 - Call list on the web: files titled "Call 1: Name, phone" become a list at the top of the case. Open one for the script, write notes, check it off.
-- The Mac app runs on macOS 13.3 and later, and signs out when it quits.
 - New icon with real depth, redrawn from one source (`tools/gen_icon.mjs`). The Mac icon has rounded corners on every version of macOS.
 - New brand kit and design tokens. Red now only ever means a deadline.
 - Web: the opening logo plays once per device, and onboarding can never come back after it is done.

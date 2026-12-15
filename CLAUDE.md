@@ -1,6 +1,6 @@
 # Temida
 
-v11.0.0. A private file for people running their own court case. Web, iPhone and Mac. Public repo.
+v1.2.0 on every platform (the App Store number leads; it can only go up). A private file for people running their own court case. Web, iPhone and Mac. Public repo.
 
 - `web/` vanilla JS PWA, `ios/` and `macos/` SwiftUI, `kmp/` Android and desktop (not shipped)
 - Platform notes: `web/CLAUDE.md`, `ios/CLAUDE.md`, `macos/CLAUDE.md`. Design: `docs/ARCHITECTURE.md`. Brand: `brand/BRAND.md`.

@@ -6,7 +6,7 @@
   "register": "S'inscrire",
   "kicker": "Nommée d'après Temida, déesse de la loi et de l'ordre",
   "h1": "Votre affaire,|en un seul dossier.",
-  "lead": "Un dossier privé pour les faits, l'argent et les échéances d'une réclamation en justice. Sur le web et l'iPhone.",
+  "lead": "Un dossier privé pour les faits, l'argent et les échéances d'une réclamation en justice. Sur le web, l'iPhone et le Mac.",
   "cta": "Créer un compte gratuit",
   "appstore": "Télécharger dans l'App Store",
   "c1l": "Dossier",
@@ -26,7 +26,6 @@
   "dlTitle": "Télécharger Temida",
   "dlSub": "Le même dossier partout, synchronisé par votre propre compte.",
   "anyBrowser": "Tout navigateur",
-  "soon": "Bientôt",
   "openWeb": "Ouvrir l'app web",
   "fIphone": "App iPhone",
   "fCreate": "Créer un compte",
@@ -313,7 +312,8 @@
   "a4": "Oui, sauf pour les règles de délai, qui ne valent que pour la C.-B. Ailleurs, entrez la date vous-même.",
   "footLine": "Votre version, par écrit.",
   "account": "Compte",
-  "more": "Plus"
+  "more": "Plus",
+  "fMac": "App Mac"
  },
  "es": {
   "features": "Funciones",
@@ -322,7 +322,7 @@
   "register": "Registrarse",
   "kicker": "Lleva el nombre de Temida, diosa de la ley y el orden",
   "h1": "Tu caso,|en un solo expediente.",
-  "lead": "Un archivo privado para los hechos, el dinero y los plazos de una reclamación legal. En la web y el iPhone.",
+  "lead": "Un archivo privado para los hechos, el dinero y los plazos de una reclamación legal. En la web, el iPhone y el Mac.",
   "cta": "Crear una cuenta gratis",
   "appstore": "Descárgalo en el App Store",
   "c1l": "Caso",
@@ -342,7 +342,6 @@
   "dlTitle": "Descarga Temida",
   "dlSub": "El mismo expediente en todas partes, sincronizado con tu propia cuenta.",
   "anyBrowser": "Cualquier navegador",
-  "soon": "Próximamente",
   "openWeb": "Abrir la app web",
   "fIphone": "App para iPhone",
   "fCreate": "Crear una cuenta",
@@ -629,7 +628,8 @@
   "a4": "Sí, salvo las reglas de plazos, que son solo para Columbia Británica. En otro lugar, escribe la fecha tú mismo.",
   "footLine": "Tu versión, por escrito.",
   "account": "Cuenta",
-  "more": "Más"
+  "more": "Más",
+  "fMac": "App para Mac"
  },
  "zh-Hans": {
   "features": "功能",
@@ -638,7 +638,7 @@
   "register": "注册",
   "kicker": "以法律与秩序女神 Temida 命名",
   "h1": "你的案件，|尽在一份简报。",
-  "lead": "一个私密档案，记录法律索赔的事实、金额和期限。支持网页和 iPhone。",
+  "lead": "一个私密档案，记录法律索赔的事实、金额和期限。支持网页、iPhone 和 Mac。",
   "cta": "免费创建账户",
   "appstore": "在 App Store 下载",
   "c1l": "案件",
@@ -658,7 +658,6 @@
   "dlTitle": "下载 Temida",
   "dlSub": "同一份简报，处处可用，通过你自己的账户同步。",
   "anyBrowser": "任何浏览器",
-  "soon": "即将推出",
   "openWeb": "打开网页版",
   "fIphone": "iPhone 应用",
   "fCreate": "创建账户",
@@ -945,7 +944,8 @@
   "a4": "能，只有期限规则仅适用于卑诗省。在其他地方，请自行输入日期。",
   "footLine": "你的说法，白纸黑字。",
   "account": "账户",
-  "more": "更多"
+  "more": "更多",
+  "fMac": "Mac 应用"
  },
  "zh-Hant": {
   "features": "功能",
@@ -954,7 +954,7 @@
   "register": "註冊",
   "kicker": "以法律與秩序女神 Temida 命名",
   "h1": "你的案件，|盡在一份簡報。",
-  "lead": "一個私密檔案，記錄法律索償的事實、金額和期限。支援網頁和 iPhone。",
+  "lead": "一個私密檔案，記錄法律索償的事實、金額和期限。支援網頁、iPhone 和 Mac。",
   "cta": "免費建立帳戶",
   "appstore": "在 App Store 下載",
   "c1l": "案件",
@@ -974,7 +974,6 @@
   "dlTitle": "下載 Temida",
   "dlSub": "同一份簡報，處處可用，透過你自己的帳戶同步。",
   "anyBrowser": "任何瀏覽器",
-  "soon": "即將推出",
   "openWeb": "開啟網頁版",
   "fIphone": "iPhone 應用程式",
   "fCreate": "建立帳戶",
@@ -1261,7 +1260,8 @@
   "a4": "能，只有期限規則僅適用於卑詩省。在其他地方，請自行輸入日期。",
   "footLine": "你的說法，白紙黑字。",
   "account": "帳戶",
-  "more": "更多"
+  "more": "更多",
+  "fMac": "Mac 應用程式"
  },
  "pa": {
   "features": "ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ",
@@ -1270,7 +1270,7 @@
   "register": "ਰਜਿਸਟਰ ਕਰੋ",
   "kicker": "ਕਾਨੂੰਨ ਅਤੇ ਵਿਵਸਥਾ ਦੀ ਦੇਵੀ Temida ਦੇ ਨਾਮ 'ਤੇ",
   "h1": "ਤੁਹਾਡਾ ਕੇਸ,|ਇੱਕੋ ਫਾਈਲ ਵਿੱਚ।",
-  "lead": "ਕਾਨੂੰਨੀ ਦਾਅਵੇ ਦੇ ਤੱਥਾਂ, ਪੈਸੇ ਅਤੇ ਆਖਰੀ ਤਾਰੀਖਾਂ ਲਈ ਇੱਕ ਨਿੱਜੀ ਫਾਈਲ। ਵੈੱਬ ਅਤੇ iPhone 'ਤੇ।",
+  "lead": "ਕਾਨੂੰਨੀ ਦਾਅਵੇ ਦੇ ਤੱਥਾਂ, ਪੈਸੇ ਅਤੇ ਆਖਰੀ ਤਾਰੀਖਾਂ ਲਈ ਇੱਕ ਨਿੱਜੀ ਫਾਈਲ। ਵੈੱਬ, iPhone ਅਤੇ Mac 'ਤੇ।",
   "cta": "ਮੁਫ਼ਤ ਖਾਤਾ ਬਣਾਓ",
   "appstore": "App Store ਤੋਂ ਡਾਊਨਲੋਡ ਕਰੋ",
   "c1l": "ਕੇਸ",
@@ -1290,7 +1290,6 @@
   "dlTitle": "Temida ਡਾਊਨਲੋਡ ਕਰੋ",
   "dlSub": "ਹਰ ਥਾਂ ਉਹੀ ਫਾਈਲ, ਤੁਹਾਡੇ ਆਪਣੇ ਖਾਤੇ ਰਾਹੀਂ ਸਿੰਕ।",
   "anyBrowser": "ਕੋਈ ਵੀ ਬ੍ਰਾਊਜ਼ਰ",
-  "soon": "ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ",
   "openWeb": "ਵੈੱਬ ਐਪ ਖੋਲ੍ਹੋ",
   "fIphone": "iPhone ਐਪ",
   "fCreate": "ਖਾਤਾ ਬਣਾਓ",
@@ -1577,6 +1576,7 @@
   "a4": "ਹਾਂ, ਸਿਰਫ਼ ਆਖਰੀ ਤਾਰੀਖ ਦੇ ਨਿਯਮ ਬੀ.ਸੀ. ਲਈ ਹਨ। ਹੋਰ ਥਾਂ ਤਾਰੀਖ ਆਪ ਭਰੋ।",
   "footLine": "ਤੁਹਾਡਾ ਪੱਖ, ਲਿਖਤ ਵਿੱਚ।",
   "account": "ਖਾਤਾ",
-  "more": "ਹੋਰ"
+  "more": "ਹੋਰ",
+  "fMac": "Mac ਐਪ"
  }
 }

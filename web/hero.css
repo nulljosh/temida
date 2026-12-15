@@ -23,8 +23,9 @@ body[data-theme="dark"] .ld { --field: var(--slate-950); }
 
 /* Hero: an inset slate frame, the demo standing in front of the hills */
 .ld-hero { position: relative; overflow: hidden; margin: calc(8px + env(safe-area-inset-top)) 8px 8px; padding: 120px 12px 24px; border-radius: var(--r-card); background: var(--field); color: var(--on); text-align: center; }
-.ld-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--slate-200); --ground: #22375f; } body[data-theme="dark"] .ld-hero canvas { --ground: #15223f; }
+.ld-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--slate-200); }
 .ld-copy, .ld-demo, .ld-note { position: relative; }
+.ld-copy { transform: translate3d(0, calc(var(--sy, 0) * .22px), 0); opacity: calc(1 - var(--sy, 0) / 620); } /* --sy: pixels scrolled, set by engrave.js */
 .ld h1 { font-size: clamp(42px, 13vw, 104px); line-height: .98; letter-spacing: -0.04em; } .ld h1 span { display: block; } .ld h1 span + span { color: var(--slate-200); }
 .ld-copy p { max-width: 34em; margin: 20px auto 28px; padding: 0 8px; color: var(--on2); font-size: clamp(17px, 1.7vw, 21px); text-wrap: balance; }
 .ld-cta { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 8px; } .ld-cta .ld-btn { width: 100%; max-width: 340px; }
@@ -57,7 +58,7 @@ body[data-theme="dark"] .ld { --field: var(--slate-950); }
 
 .ld-dl { margin: clamp(80px, 12vh, 136px) 8px 0; padding: clamp(56px, 9vw, 96px) 24px; border-radius: var(--r-card); background: var(--field); color: var(--on); text-align: center; scroll-margin-top: 12px; } .ld-dl > p { margin-top: 12px; color: var(--on2); font-size: 20px; }
 .ld-plats { display: grid; gap: 28px; max-width: 860px; margin: 40px auto 0; } .ld-plats > div { display: flex; flex-direction: column; align-items: center; } .ld-plats > div + div { border-top: 1px solid rgba(255,255,255,.16); padding-top: 28px; }
-.ld-plats b { font-size: 24px; letter-spacing: -0.02em; } .ld-plats small { margin: 2px 0 20px; color: var(--on2); font-size: 15px; } .ld-soon { min-height: 48px; display: flex; align-items: center; color: var(--on2); }
+.ld-plats b { font-size: 24px; letter-spacing: -0.02em; } .ld-plats small { margin: 2px 0 20px; color: var(--on2); font-size: 15px; }
 
 .ld .ld-foot { display: block; max-width: 1160px; margin: 0 auto; padding: 56px var(--gut) env(safe-area-inset-bottom); border: 0; color: var(--text); font: 400 16px/1.47 var(--font-body); letter-spacing: 0; }
 .ld-foot-top { display: grid; gap: 36px; } .ld-foot-mark { display: flex; gap: 16px; align-items: center; align-self: start; } .ld-foot-mark b { display: block; font-size: 19px; letter-spacing: -0.01em; } .ld-foot-mark span { color: var(--text2); }
