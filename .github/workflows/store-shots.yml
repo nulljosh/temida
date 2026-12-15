@@ -1,0 +1,38 @@
+# App Store pictures of the iPhone and iPad app on the made-up case (artifact "store"). Run by hand.
+name: store shots
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: macos-15
+    timeout-minutes: 30
+    defaults: { run: { working-directory: ios } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); echo "DEVELOPER_DIR=$X" >> "$GITHUB_ENV"; export DEVELOPER_DIR=$X
+          xcodegen
+          xcodebuild build -quiet -scheme Temida -configuration Debug -destination "generic/platform=iOS Simulator" -derivedDataPath build COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= > build.log 2>&1 || { grep -E 'error:' build.log | sort -u | cut -c1-400 | head -30; tail -40 build.log | cut -c1-400; exit 1; }
+      - run: |
+          mkdir -p out; APP=$(ls -d build/Build/Products/Debug-iphonesimulator/Temida.app)
+          for want in "iPhone:Pro Max" "iPad:Pro 13-inch"; do
+            D=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          a,b=sys.argv[1].split(':')
+          ds=[([int(n) for n in k.split('iOS-')[1].split('-')],d['name'],d['udid']) for k,v in json.load(sys.stdin)['devices'].items() if 'iOS' in k for d in v if d['name'].startswith(a) and b in d['name']]
+          print(sorted(ds)[-1][2])" "$want")
+            xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b > /dev/null; xcrun simctl ui "$D" appearance light
+            xcrun simctl status_bar "$D" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+            xcrun simctl install "$D" "$APP"
+            xcrun simctl launch "$D" com.nulljosh.brief -demoFile "$GITHUB_WORKSPACE/tools/demo-brief.json" -tab 0 UITEST_x; sleep 25 # first launch plays the splash
+            for t in 0 1 2 3; do
+              xcrun simctl launch --terminate-running-process "$D" com.nulljosh.brief -demoFile "$GITHUB_WORKSPACE/tools/demo-brief.json" -tab $t UITEST_x; sleep 12
+              xcrun simctl io "$D" screenshot "out/${want%%:*}-$t.png"
+            done
+            xcrun simctl shutdown "$D"
+          done; sips -g pixelWidth -g pixelHeight out/*.png
+      - uses: actions/upload-artifact@v4
+        with: { name: store, path: ios/out }
