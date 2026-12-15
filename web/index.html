@@ -5,16 +5,16 @@
 <meta charset="UTF-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#2b3550">
+<meta name="theme-color" content="#2f4873">
   <meta name="apple-itunes-app" content="app-id=6787857503">
 <title>Temida, your case in order</title>
 <meta name="description" content="Build and defend legal cases with clarity. Track evidence, deadlines, damages, and strategy in one place.">
-<link rel="stylesheet" href="tokens.css?v=4">
-<link rel="stylesheet" href="style.css?v=88">
+<link rel="stylesheet" href="tokens.css?v=5">
+<link rel="stylesheet" href="style.css?v=89">
 <link rel="stylesheet" href="hero.css?v=3">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.svg">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Temida">
     <meta property="og:title" content="Temida, your case in order">
@@ -35,9 +35,9 @@
 <body data-accent="red" data-activecase="rcmp">
 <script>document.body.dataset.theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'white' : 'dark';</script>
 
-<!-- Splash: only for a returning session, so the landing never flashes before the brief. auth.js fades it. -->
+<!-- Covers the landing while a saved session loads. The logo animates once per device; after that it is a plain cover (.quiet). auth.js fades it. -->
 <div class="splash" id="splash" hidden aria-hidden="true"><div class="splash-mark"></div><span>Temida</span></div>
-<script>try { if (localStorage.getItem('spark.session')) document.getElementById('splash').hidden = false; } catch (e) {}</script>
+<script>try { if (localStorage.getItem('spark.session')) { var sp = document.getElementById('splash'); if (localStorage.getItem('temida.splash')) sp.className += ' quiet'; else localStorage.setItem('temida.splash', '1'); sp.hidden = false; } } catch (e) {}</script>
 
 
 <div class="auth-overlay" id="authOverlay">
@@ -258,7 +258,7 @@
 </div>
 
 <script src="spark-client.js"></script>
-<script src="auth.js?v=62"></script>
+<script src="auth.js?v=63"></script>
 <script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');

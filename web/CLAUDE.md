@@ -13,8 +13,8 @@ Vanilla JS PWA for Temida. Live at temida.jaybulb.com (Cloudflare Pages project 
   - Download: the App Store badge for iPhone, "Coming soon" for Mac, and a button that opens the web app.
   - Footer: the wordmark band (`footer-shader.js`, WebGL, runs only while the landing is on screen), icon buttons (App Store, create account, log in, privacy, brand kit, portfolio, back to top), and a language picker (`i18n.js`: en, fr, es, zh-Hans, zh-Hant, pa).
   - `#authModal` opens from any `[data-auth="login"|"register"]` button. `auth.js` owns that wiring at the bottom of the file; the ids inside the card are unchanged.
-- Colours: white surfaces and slate accent from `brand/BRAND.md`, set at the end of `style.css` on
-  `body[data-theme]`. Headlines in Temida Serif (`fonts/`, `tokens.css`). Brand kit page: `brand/index.html`.
+- Colours, radii and spacing: `tokens.css`, rules in `brand/BRAND.md`. `style.css` maps them onto `body[data-theme]` at the end. Brand kit page: `brand/index.html`. Icons and marks come from `tools/gen_icon.mjs`; never edit a copy.
+- Splash: the logo animates once per device (`temida.splash`), then `.splash.quiet` is a plain cover. Onboarding runs once per account, backed up by `temida.onboarded.<user id>` if saving the account flag fails.
 - `script.js` — all logic: data fetch/render, DB sync, tweaks
 - `auth.js` — sign-in, private markup injection, the splash and new-account onboarding (its markup is a template here, not in index.html, to keep the page under the token limit)
 - `style.css` — dark/light themes, mobile-first; the brand overrides sit at the end
@@ -60,7 +60,7 @@ temp dir, injects `window.APP_CONFIG`, and calls `wrangler pages deploy`.
 
 ## Cache busting
 Bump the `?v=` on every CSS or JS file you change. Current values:
-- `index.html`: `tokens.css?v=4`, `style.css?v=88`, `footer-shader.js?v=2`, `i18n.js?v=15`, `auth.js?v=62`
+- `index.html`: `tokens.css?v=5`, `style.css?v=89`, `footer-shader.js?v=2`, `i18n.js?v=15`, `auth.js?v=63`
 - `auth.js` appends `script.js?v=57`. Bump it there, not in `index.html`.
 - `script.js` appends `webmcp.js?v=2`, `author.js?v=10` and `law.js?v=1`; `i18n.js` loads `i18n.json?v=13`, `law.js` loads `law.json?v=1`.
 

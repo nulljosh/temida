@@ -58,12 +58,20 @@ setTimeout(hideSplash, 5000);
 
 // Onboarding gate, same as the apps: no `onboarded` flag and no cases row. Any read error means
 // skip it, so an existing account never lands here by accident. ?onboarding previews it and writes nothing.
+// It runs once per account: if saving the flag fails, this browser remembers it and the next load saves it again.
+const doneKey = () => 'temida.onboarded.' + _uid;
+const markDone = async data => {
+  try { localStorage.setItem(doneKey(), '1'); } catch (e) { /* private mode: the account flag still counts */ }
+  await _client.auth.updateUser({ data: { onboarded: '1', ...data } });
+};
 async function onboardingGate() {
   if (new URLSearchParams(location.search).has('onboarding')) return { preview: true, meta: {} };
   const [u, c] = await Promise.all([_client.auth.getUser(), _client.from('brief_data').select('key').eq('key', 'cases')]);
   if (u.error || c.error || !u.data.user) return null;
   const meta = u.data.user.user_metadata || {};
-  return !meta.onboarded && (c.data || []).length === 0 ? { meta } : null;
+  if (meta.onboarded || (c.data || []).length) return null;
+  try { if (localStorage.getItem(doneKey())) { markDone({}); return null; } } catch (e) { /* private mode */ }
+  return { meta };
 }
 
 // Markup lives here, not in index.html, because only a brand-new account ever sees it.
@@ -120,9 +128,7 @@ function runOnboarding(gate) {
           const r = await _client.from('brief_data').upsert({ user_id: _uid, key: 'cases', value: emptyCasesValue(title) });
           if (r.error) { err.textContent = r.error.message; start.disabled = false; return; }
         }
-        const data = { onboarded: '1' };
-        if (name.value.trim()) data.full_name = name.value.trim();
-        await _client.auth.updateUser({ data }); // a failed flag only means the flow shows once more
+        await markDone(name.value.trim() ? { full_name: name.value.trim() } : {});
       }
       el.hidden = true;
       resolve();

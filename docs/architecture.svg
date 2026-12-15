@@ -27,7 +27,7 @@
     <text x="580" y="146" fill="#6e6e73">SwiftUI sidebar, Share as PDF</text>
     <text x="580" y="166" fill="#6e6e73">shares models and some views</text>
 
-    <rect x="290" y="276" width="240" height="80" rx="14" fill="#2b3550"/>
+    <rect x="290" y="276" width="240" height="80" rx="14" fill="#2f4873"/>
     <text x="310" y="304" font-weight="600" fill="#ffffff">jaybulb-api</text>
     <text x="310" y="324" fill="#c9d1e3">Cloudflare Worker, api.jaybulb.com</text>
     <text x="310" y="342" fill="#c9d1e3">sign-in, your rows only, photos</text>

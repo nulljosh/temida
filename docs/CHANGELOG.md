@@ -1,5 +1,11 @@
 # Changelog: Temida
 
+## Unreleased
+- Law library on the web: 22 sections of the Charter, Criminal Code, BC Limitation Act and BC Mental Health Act, with search, linked from deadlines.
+- New icon with real depth, redrawn from one source (`tools/gen_icon.mjs`). The Mac icon has rounded corners on every version of macOS.
+- New brand kit and design tokens. Red now only ever means a deadline.
+- Web: the opening logo plays once per device, and onboarding can never come back after it is done.
+
 ## [v6.4.0] - 2026-10-19
 
 ### A clean PDF for counsel

@@ -41,8 +41,8 @@ extension Font {
 }
 
 extension Color {
-    static let brandSlate = Color(light: Color(red: 0.169, green: 0.208, blue: 0.314),
-                                  dark: Color(red: 0.624, green: 0.690, blue: 0.839))
+    static let brandSlate = Color(light: Color(red: 0.184, green: 0.282, blue: 0.451),
+                                  dark: Color(red: 0.639, green: 0.749, blue: 0.918))
 
     init(light: Color, dark: Color) {
         #if os(iOS)

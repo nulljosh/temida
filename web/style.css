@@ -36,11 +36,11 @@ body {
 /* Light mode gets its surfaces from tokens.css automatically; only the status colours
    need deepening for contrast on white. */
 body[data-theme="white"] {
-  --danger: #b03220;
+  --danger: var(--deadline);
   --danger-soft: rgba(176,50,32,0.10);
-  --warn: #976316;
+  --warn: var(--soon);
   --warn-soft: rgba(151,99,22,0.10);
-  --good: #1f6e46;
+  --good: var(--done);
   --good-soft: rgba(31,110,70,0.10);
 }
 body[data-accent="amber"] { --danger: #d18a3a; --danger-soft: rgba(209,138,58,0.14); }
@@ -924,7 +924,7 @@ body[data-theme="white"] {
 #authErrPass { order: 5; }
 .auth-btn-alt { background: var(--paper-2); color: var(--ink); border: 1px solid var(--rule-strong); }
 .mode-register #authSignup { order: 2; background: var(--accent); color: #fff; border: none; }
-body[data-theme="dark"] .mode-register #authSignup { color: #0b0f1a; }
+body[data-theme="dark"] .mode-register #authSignup { color: #0b1220; }
 .mode-register #authFormPass button[type="submit"] { order: 3; background: var(--paper-2); color: var(--ink); border: 1px solid var(--rule-strong); }
 
 /* --- Motion / responsive ------------------------------------------------ */
@@ -953,10 +953,10 @@ body[data-theme="dark"] .mode-register #authSignup { color: #0b0f1a; }
 }
 
 /* Brand pass: slate accent from brand/tokens.css, calm landing (no animated background). */
-:root { --accent: #2b3550; --accent-dot: #2b3550; }
-:root[data-theme="dark"], body[data-theme="dark"] { --accent: #9fb0d6; --accent-dot: #9fb0d6; }
+:root { --accent: var(--slate-700); --accent-dot: var(--slate-700); }
+:root[data-theme="dark"], body[data-theme="dark"] { --accent: var(--slate-200); --accent-dot: var(--slate-200); }
 .lp-btn-solid { background: var(--accent); color: #fff; }
-body[data-theme="dark"] .lp-btn-solid { color: #0b0f1a; }
+body[data-theme="dark"] .lp-btn-solid { color: #0b1220; }
 
 /* Footer, after the Joshua Tree landing: closing mark and line, a link directory, one meta line. */
 .lp-foot { display: block; max-width: 1080px; margin: 0 auto; padding: 64px clamp(20px, 4vw, 40px) 40px; border-top: 1px solid var(--rule); position: relative; z-index: 1; }
@@ -1009,7 +1009,7 @@ body[data-theme="dark"] {
 .auth-input { min-height: 48px; padding: 0 16px; border-radius: 12px; font-size: 17px; background: var(--bg); }
 .auth-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); }
 .auth-btn { min-height: 48px; border-radius: 999px; font-size: 15px; letter-spacing: 0; text-transform: none; background: var(--accent); color: #fff; }
-body[data-theme="dark"] .auth-btn { color: #0b0f1a; }
+body[data-theme="dark"] .auth-btn { color: #0b1220; }
 .auth-btn-alt, body[data-theme="dark"] .auth-btn-alt { background: transparent; color: var(--ink); border: 1px solid var(--rule-strong); }
 .auth-card { border-radius: 28px; }
 
@@ -1140,7 +1140,7 @@ details.draft .d-kind,
 .lp-foot-icons { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
 .lp-foot-ic { width: 48px; height: 48px; border-radius: 999px; display: inline-grid; place-items: center; color: var(--ink); background: var(--bg2); border: 1px solid var(--rule); cursor: pointer; transition: color .15s, background .15s, transform .15s; }
 .lp-foot-ic:hover { color: #fff; background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
-body[data-theme="dark"] .lp-foot-ic:hover { color: #0b0f1a; }
+body[data-theme="dark"] .lp-foot-ic:hover { color: #0b1220; }
 .lp-foot-word { color: var(--bg); opacity: 1; }
 
 /* The band carries the mark, large, in paper colour: a glyph, not a word. */
@@ -1181,6 +1181,12 @@ body[data-theme="dark"] .lp-foot-ic:hover { color: #0b0f1a; }
 .splash { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: var(--bg); color: var(--text); transition: opacity .4s ease; }
 .splash[hidden], .onboard[hidden], .ob-step[hidden] { display: none; }
 .splash.out { opacity: 0; pointer-events: none; }
+/* every load after the first: no logo, no word, and a spinner only when the wait is long enough to notice */
+.splash.quiet { transition-duration: .15s; }
+.splash.quiet > * { display: none; }
+.splash.quiet::after { content: ""; width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--border, #d2d2d7); border-top-color: var(--accent); opacity: 0; animation: splash-wait .2s .8s forwards, splash-spin .9s linear infinite; }
+@keyframes splash-wait { to { opacity: 1; } }
+@keyframes splash-spin { to { transform: rotate(360deg); } }
 .splash-mark, .ob-mark { background: var(--accent); -webkit-mask: url(brand/mark.svg) center / contain no-repeat; mask: url(brand/mark.svg) center / contain no-repeat; }
 .splash-mark { width: 88px; height: 88px; animation: splash-mark .8s .1s cubic-bezier(.2, .8, .2, 1) both; }
 .splash span { font-family: var(--font-display); font-size: 34px; font-weight: 600; letter-spacing: -0.015em; animation: splash-word .8s .25s cubic-bezier(.2, .8, .2, 1) both; }
@@ -1216,7 +1222,7 @@ body[data-theme="dark"] .lp-foot-ic:hover { color: #0b0f1a; }
 @media (max-width: 600px) { .lp-demo { padding: 0 16px; margin-bottom: 32px; } .lp-demo video { border-radius: 14px; } }
 
 /* ===== Temida landing: one slate field, an engraving, a giant serif (after the Hermes Agent page) ===== */
-:root { --th-field: #2b3550; --th-on: #f2f2f2; --th-soft: #9fb0d6; --th-wide: max(20px, calc((100vw - 1160px) / 2)); }
+:root { --th-field: var(--slate-800); --th-on: #f2f2f2; --th-soft: var(--slate-200); --th-wide: max(20px, calc((100vw - 1160px) / 2)); }
 body[data-theme="dark"] { --th-field: #1a2133; }
 .lp-nav { background: var(--th-field); color: var(--th-on); border-bottom: 0; }
 .lp-nav .lp-logo, .lp-nav .lp-links a { color: var(--th-on); }
@@ -1308,7 +1314,8 @@ body[data-theme="dark"] { --th-field: #1a2133; }
 .th-tab-ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 /* Accessibility: links in the app footer inherit the footer ink, the active case chip keeps 4.5:1 in dark. */
 footer a { color: inherit; }
-.cs-btn.active { background: #b03220; border-color: #b03220; }
+.cs-btn.active { background: var(--accent); border-color: var(--accent); } /* red means deadline, never "selected" */
+body[data-theme="dark"] .cs-btn.active { color: #0b1220; }
 /* Language picker: a native select behind a globe, sized like the footer icons. */
 .th-lang { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border-radius: 24px; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
 .th-lang select { appearance: none; background: none; border: 0; color: inherit; font: 500 15px var(--sans); padding: 8px 0; cursor: pointer; }

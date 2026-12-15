@@ -1,4 +1,14 @@
 @import url('https://jaybulb.com/tokens.css');
 
-/* Headlines use the same system face as interface text (#11). */
-:root { --font-display: var(--font-body); } /* one face everywhere (#11) */
+/* Temida design tokens, the one source for the web. Rules: brand/BRAND.md. The icon (tools/gen_icon.mjs) uses the same slate. */
+:root {
+  --slate-50: #f1f5fc; --slate-100: #dde7f7; --slate-200: #a3bfea; --slate-400: #7ea2d8;
+  --slate-600: #3a5788; --slate-700: #2f4873; --slate-800: #22375f; --slate-950: #15223f;
+
+  --deadline: #b03220; --soon: #976316; --done: #1f6e46; /* on data only, never on chrome */
+
+  --r-card: 28px; --r-list: 20px; --r-field: 12px; --r-full: 999px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-6: 24px; --s-8: 32px; --s-12: 48px;
+
+  --font-display: var(--font-body); /* one face everywhere (#11) */
+}
