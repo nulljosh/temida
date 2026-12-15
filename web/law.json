@@ -1,0 +1,783 @@
+{
+ "notices": [
+  "Copyright © King's Printer, Victoria, British Columbia, Canada. These materials contain information that has been derived from information originally made available by the Province of British Columbia at: http://www.bclaws.gov.bc.ca and this information is being used in accordance with the King's Printer Licence – British Columbia available at: https://www.bclaws.gov.bc.ca/standards/Licence.html. They have not, however, been produced in affiliation with, or with the endorsement of, the Province of British Columbia and THESE MATERIALS ARE NOT AN OFFICIAL VERSION.",
+  "The Criminal Code text comes from the XML files Justice Canada publishes at https://github.com/justicecanada/laws-lois-xml. Contains information licensed under the Open Government Licence – Canada: https://open.canada.ca/en/open-government-licence-canada. It is not an official version.",
+  "The Charter text comes from Schedule B to the Canada Act 1982 at https://www.legislation.gov.uk/ukpga/1982/11/schedule/B. Contains public sector information licensed under the Open Government Licence v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/. It is not an official version.",
+  "Idea from Lean Canadian Law by Richardson Dackam: https://github.com/richardsondx/lean-canadian-law"
+ ],
+ "acts": [
+  {
+   "id": "charter",
+   "title": "Canadian Charter of Rights and Freedoms",
+   "source": "legislation.gov.uk",
+   "current": "2026-02-04",
+   "checked": {
+    "source": "canada.ca",
+    "url": "https://www.canada.ca/en/canadian-heritage/services/how-rights-protected/guide-canadian-charter-rights-freedoms.html"
+   },
+   "sections": [
+    {
+     "id": "charter-1",
+     "n": "1",
+     "h": "Rights and freedoms in Canada",
+     "cite": "Canadian Charter of Rights and Freedoms, s. 1, Part I of the Constitution Act, 1982, being Schedule B to the Canada Act 1982 (U.K.), 1982, c. 11",
+     "plain": "Charter rights can be limited, but only by law, and only if the government can show the limit is reasonable and justified in a free and democratic society.",
+     "text": [
+      {
+       "t": "The Canadian Charter of Rights and Freedoms guarantees the rights and freedoms set out in it subject only to such reasonable limits prescribed by law as can be demonstrably justified in a free and democratic society."
+      }
+     ],
+     "url": "https://www.legislation.gov.uk/ukpga/1982/11/schedule/B/paragraph/1"
+    },
+    {
+     "id": "charter-7",
+     "n": "7",
+     "h": "Life, liberty and security of person",
+     "cite": "Canadian Charter of Rights and Freedoms, s. 7, Part I of the Constitution Act, 1982, being Schedule B to the Canada Act 1982 (U.K.), 1982, c. 11",
+     "plain": "The state cannot take away your life, liberty or security of the person unless it respects the principles of fundamental justice.",
+     "text": [
+      {
+       "t": "Everyone has the right to life, liberty and security of the person and the right not to be deprived thereof except in accordance with the principles of fundamental justice."
+      }
+     ],
+     "url": "https://www.legislation.gov.uk/ukpga/1982/11/schedule/B/paragraph/7"
+    },
+    {
+     "id": "charter-8",
+     "n": "8",
+     "h": "Search or seizure",
+     "cite": "Canadian Charter of Rights and Freedoms, s. 8, Part I of the Constitution Act, 1982, being Schedule B to the Canada Act 1982 (U.K.), 1982, c. 11",
+     "plain": "Police and other state officials may not search you, your home or your things, or seize anything, in an unreasonable way.",
+     "text": [
+      {
+       "t": "Everyone has the right to be secure against unreasonable search or seizure."
+      }
+     ],
+     "url": "https://www.legislation.gov.uk/ukpga/1982/11/schedule/B/paragraph/8"
+    },
+    {
+     "id": "charter-9",
+     "n": "9",
+     "h": "Detention or imprisonment",
+     "cite": "Canadian Charter of Rights and Freedoms, s. 9, Part I of the Constitution Act, 1982, being Schedule B to the Canada Act 1982 (U.K.), 1982, c. 11",
+     "plain": "The state cannot detain or imprison you arbitrarily, which means without a proper legal reason.",
+     "text": [
+      {
+       "t": "Everyone has the right not to be arbitrarily detained or imprisoned."
+      }
+     ],
+     "url": "https://www.legislation.gov.uk/ukpga/1982/11/schedule/B/paragraph/9"
+    },
+    {
+     "id": "charter-10",
+     "n": "10",
+     "h": "Arrest or detention",
+     "cite": "Canadian Charter of Rights and Freedoms, s. 10, Part I of the Constitution Act, 1982, being Schedule B to the Canada Act 1982 (U.K.), 1982, c. 11",
+     "plain": "If you are arrested or detained, you must be told why promptly, be able to speak to a lawyer without delay, and be told you have that right. You can also ask a court to decide whether the detention is lawful, and be released if it is not.",
+     "text": [
+      {
+       "t": "Everyone has the right on arrest or detention"
+      },
+      {
+       "l": "(a)",
+       "t": "to be informed promptly of the reasons therefor;",
+       "d": 1
+      },
+      {
+       "l": "(b)",
+       "t": "to retain and instruct counsel without delay and to be informed of that right; and",
+       "d": 1
+      },
+      {
+       "l": "(c)",
+       "t": "to have the validity of the detention determined by way of habeas corpus and to be released if the detention is not lawful.",
+       "d": 1
+      }
+     ],
+     "url": "https://www.legislation.gov.uk/ukpga/1982/11/schedule/B/paragraph/10"
+    },
+    {
+     "id": "charter-12",
+     "n": "12",
+     "h": "Treatment or punishment",
+     "cite": "Canadian Charter of Rights and Freedoms, s. 12, Part I of the Constitution Act, 1982, being Schedule B to the Canada Act 1982 (U.K.), 1982, c. 11",
+     "plain": "The state cannot treat or punish anyone in a cruel and unusual way.",
+     "text": [
+      {
+       "t": "Everyone has the right not to be subjected to any cruel and unusual treatment or punishment."
+      }
+     ],
+     "url": "https://www.legislation.gov.uk/ukpga/1982/11/schedule/B/paragraph/12"
+    },
+    {
+     "id": "charter-15",
+     "n": "15",
+     "h": "Equality before and under law and equal protection and benefit of law",
+     "cite": "Canadian Charter of Rights and Freedoms, s. 15, Part I of the Constitution Act, 1982, being Schedule B to the Canada Act 1982 (U.K.), 1982, c. 11",
+     "plain": "The law must treat people equally, without discrimination on grounds such as race, sex, age, religion or disability. Programs meant to improve conditions for disadvantaged groups are allowed.",
+     "text": [
+      {
+       "l": "(1)",
+       "t": "Every individual is equal before and under the law and has the right to the equal protection and equal benefit of the law without discrimination and, in particular, without discrimination based on race, national or ethnic origin, colour, religion, sex, age or mental or physical disability."
+      },
+      {
+       "m": "Affirmative action programs"
+      },
+      {
+       "l": "(2)",
+       "t": "Subsection (1) does not preclude any law, program or activity that has as its object the amelioration of conditions of disadvantaged individuals or groups including those that are disadvantaged because of race, national or ethnic origin, colour, religion, sex, age or mental or physical disability."
+      }
+     ],
+     "url": "https://www.legislation.gov.uk/ukpga/1982/11/schedule/B/paragraph/15"
+    },
+    {
+     "id": "charter-24",
+     "n": "24",
+     "h": "Enforcement of guaranteed rights and freedoms",
+     "cite": "Canadian Charter of Rights and Freedoms, s. 24, Part I of the Constitution Act, 1982, being Schedule B to the Canada Act 1982 (U.K.), 1982, c. 11",
+     "plain": "If your Charter rights were infringed, you can ask a court for a fitting remedy. Evidence obtained through a breach must be excluded if using it would bring the administration of justice into disrepute.",
+     "text": [
+      {
+       "l": "(1)",
+       "t": "Anyone whose rights or freedoms, as guaranteed by this Charter, have been infringed or denied may apply to a court of competent jurisdiction to obtain such remedy as the court considers appropriate and just in the circumstances."
+      },
+      {
+       "m": "Exclusion of evidence bringing administration of justice into disrepute"
+      },
+      {
+       "l": "(2)",
+       "t": "Where, in proceedings under subsection (1), a court concludes that evidence was obtained in a manner that infringed or denied any rights or freedoms guaranteed by this Charter, the evidence shall be excluded if it is established that, having regard to all the circumstances, the admission of it in the proceedings would bring the administration of justice into disrepute."
+      }
+     ],
+     "url": "https://www.legislation.gov.uk/ukpga/1982/11/schedule/B/paragraph/24"
+    }
+   ]
+  },
+  {
+   "id": "criminal-code",
+   "title": "Criminal Code",
+   "source": "Justice Laws Website",
+   "current": "2026-07-21",
+   "sections": [
+    {
+     "id": "criminal-code-25",
+     "n": "25",
+     "h": "Protection of persons acting under authority",
+     "cite": "Criminal Code, R.S.C., 1985, c. C-46, s. 25",
+     "plain": "Someone the law requires or authorizes to enforce it, such as a police officer, may use as much force as is necessary if they act on reasonable grounds. Force meant or likely to cause death or grievous bodily harm must also meet the stricter tests in subsections (3) to (5).",
+     "text": [
+      {
+       "l": "(1)",
+       "t": "Every one who is required or authorized by law to do anything in the administration or enforcement of the law"
+      },
+      {
+       "l": "(a)",
+       "t": "as a private person,",
+       "d": 1
+      },
+      {
+       "l": "(b)",
+       "t": "as a peace officer or public officer,",
+       "d": 1
+      },
+      {
+       "l": "(c)",
+       "t": "in aid of a peace officer or public officer, or",
+       "d": 1
+      },
+      {
+       "l": "(d)",
+       "t": "by virtue of his office,",
+       "d": 1
+      },
+      {
+       "t": "is, if he acts on reasonable grounds, justified in doing what he is required or authorized to do and in using as much force as is necessary for that purpose."
+      },
+      {
+       "m": "Idem"
+      },
+      {
+       "l": "(2)",
+       "t": "Where a person is required or authorized by law to execute a process or to carry out a sentence, that person or any person who assists him is, if that person acts in good faith, justified in executing the process or in carrying out the sentence notwithstanding that the process or sentence is defective or that it was issued or imposed without jurisdiction or in excess of jurisdiction."
+      },
+      {
+       "m": "When not protected"
+      },
+      {
+       "l": "(3)",
+       "t": "Subject to subsections (4) and (5), a person is not justified for the purposes of subsection (1) in using force that is intended or is likely to cause death or grievous bodily harm unless the person believes on reasonable grounds that it is necessary for the self-preservation of the person or the preservation of any one under that person’s protection from death or grievous bodily harm."
+      },
+      {
+       "m": "When protected"
+      },
+      {
+       "l": "(4)",
+       "t": "A peace officer, and every person lawfully assisting the peace officer, is justified in using force that is intended or is likely to cause death or grievous bodily harm to a person to be arrested, if"
+      },
+      {
+       "l": "(a)",
+       "t": "the peace officer is proceeding lawfully to arrest, with or without warrant, the person to be arrested;",
+       "d": 1
+      },
+      {
+       "l": "(b)",
+       "t": "the offence for which the person is to be arrested is one for which that person may be arrested without warrant;",
+       "d": 1
+      },
+      {
+       "l": "(c)",
+       "t": "the person to be arrested takes flight to avoid arrest;",
+       "d": 1
+      },
+      {
+       "l": "(d)",
+       "t": "the peace officer or other person using the force believes on reasonable grounds that the force is necessary for the purpose of protecting the peace officer, the person lawfully assisting the peace officer or any other person from imminent or future death or grievous bodily harm; and",
+       "d": 1
+      },
+      {
+       "l": "(e)",
+       "t": "the flight cannot be prevented by reasonable means in a less violent manner.",
+       "d": 1
+      },
+      {
+       "m": "Power in case of escape from penitentiary"
+      },
+      {
+       "l": "(5)",
+       "t": "A peace officer is justified in using force that is intended or is likely to cause death or grievous bodily harm against an inmate who is escaping from a penitentiary within the meaning of subsection 2(1) of the Corrections and Conditional Release Act, if"
+      },
+      {
+       "l": "(a)",
+       "t": "the peace officer believes on reasonable grounds that any of the inmates of the penitentiary poses a threat of death or grievous bodily harm to the peace officer or any other person; and",
+       "d": 1
+      },
+      {
+       "l": "(b)",
+       "t": "the escape cannot be prevented by reasonable means in a less violent manner.",
+       "d": 1
+      }
+     ],
+     "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-25.html"
+    },
+    {
+     "id": "criminal-code-26",
+     "n": "26",
+     "h": "Excessive force",
+     "cite": "Criminal Code, R.S.C., 1985, c. C-46, s. 26",
+     "plain": "Anyone the law allows to use force is criminally responsible for any force that goes too far.",
+     "text": [
+      {
+       "t": "Every one who is authorized by law to use force is criminally responsible for any excess thereof according to the nature and quality of the act that constitutes the excess."
+      }
+     ],
+     "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-26.html"
+    },
+    {
+     "id": "criminal-code-495",
+     "n": "495",
+     "h": "Arrest without warrant by peace officer",
+     "cite": "Criminal Code, R.S.C., 1985, c. C-46, s. 495",
+     "plain": "A police officer can arrest without a warrant in the cases listed in subsection (1), such as finding someone committing a crime. Subsection (2) limits arrests for some offences when the public interest can be met without one, and subsection (3) says how a breach of that limit counts in court.",
+     "text": [
+      {
+       "l": "(1)",
+       "t": "A peace officer may arrest without warrant"
+      },
+      {
+       "l": "(a)",
+       "t": "a person who has committed an indictable offence or who, on reasonable grounds, he believes has committed or is about to commit an indictable offence;",
+       "d": 1
+      },
+      {
+       "l": "(b)",
+       "t": "a person whom he finds committing a criminal offence; or",
+       "d": 1
+      },
+      {
+       "l": "(c)",
+       "t": "a person in respect of whom he has reasonable grounds to believe that a warrant of arrest or committal, in any form set out in Part XXVIII in relation thereto, is in force within the territorial jurisdiction in which the person is found.",
+       "d": 1
+      },
+      {
+       "m": "Limitation"
+      },
+      {
+       "l": "(2)",
+       "t": "A peace officer shall not arrest a person without warrant for"
+      },
+      {
+       "l": "(a)",
+       "t": "an indictable offence mentioned in section 553,",
+       "d": 1
+      },
+      {
+       "l": "(b)",
+       "t": "an offence for which the person may be prosecuted by indictment or for which he is punishable on summary conviction, or",
+       "d": 1
+      },
+      {
+       "l": "(c)",
+       "t": "an offence punishable on summary conviction,",
+       "d": 1
+      },
+      {
+       "t": "in any case where"
+      },
+      {
+       "l": "(d)",
+       "t": "he believes on reasonable grounds that the public interest, having regard to all the circumstances including the need to",
+       "d": 1
+      },
+      {
+       "l": "(i)",
+       "t": "establish the identity of the person,",
+       "d": 2
+      },
+      {
+       "l": "(ii)",
+       "t": "secure or preserve evidence of or relating to the offence, or",
+       "d": 2
+      },
+      {
+       "l": "(iii)",
+       "t": "prevent the continuation or repetition of the offence or the commission of another offence,",
+       "d": 2
+      },
+      {
+       "t": "may be satisfied without so arresting the person, and",
+       "d": 1
+      },
+      {
+       "l": "(e)",
+       "t": "he has no reasonable grounds to believe that, if he does not so arrest the person, the person will fail to attend court in order to be dealt with according to law.",
+       "d": 1
+      },
+      {
+       "m": "Consequences of arrest without warrant"
+      },
+      {
+       "l": "(3)",
+       "t": "Notwithstanding subsection (2), a peace officer acting under subsection (1) is deemed to be acting lawfully and in the execution of his duty for the purposes of"
+      },
+      {
+       "l": "(a)",
+       "t": "any proceedings under this or any other Act of Parliament; and",
+       "d": 1
+      },
+      {
+       "l": "(b)",
+       "t": "any other proceedings, unless in any such proceedings it is alleged and established by the person making the allegation that the peace officer did not comply with the requirements of subsection (2).",
+       "d": 1
+      }
+     ],
+     "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-495.html"
+    },
+    {
+     "id": "criminal-code-529",
+     "n": "529",
+     "h": "Including authorization to enter in warrant of arrest",
+     "cite": "Criminal Code, R.S.C., 1985, c. C-46, s. 529",
+     "plain": "A judge or justice can add permission to enter a home to an arrest warrant if there are reasonable grounds to believe the person is or will be there. Right before going in, the officer must still have reasonable grounds to believe the person is inside.",
+     "text": [
+      {
+       "l": "(1)",
+       "t": "A warrant to arrest or apprehend a person issued by a judge or justice under this or any other Act of Parliament may authorize a peace officer, subject to subsection (2), to enter a dwelling-house described in the warrant for the purpose of arresting or apprehending the person if the judge or justice is satisfied by information on oath in writing that there are reasonable grounds to believe that the person is or will be present in the dwelling-house."
+      },
+      {
+       "m": "Execution"
+      },
+      {
+       "l": "(2)",
+       "t": "An authorization to enter a dwelling-house granted under subsection (1) is subject to the condition that the peace officer may not enter the dwelling-house unless the peace officer has, immediately before entering the dwelling-house, reasonable grounds to believe that the person to be arrested or apprehended is present in the dwelling-house."
+      }
+     ],
+     "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-529.html"
+    },
+    {
+     "id": "criminal-code-529.1",
+     "n": "529.1",
+     "h": "Warrant to enter dwelling-house",
+     "cite": "Criminal Code, R.S.C., 1985, c. C-46, s. 529.1",
+     "plain": "A judge or justice can issue a warrant to enter a home to arrest someone if there are reasonable grounds to believe the person is or will be there and one of the grounds for arrest in (a) to (c) exists.",
+     "text": [
+      {
+       "t": "A judge or justice may issue a warrant in Form 7.1 authorizing a peace officer to enter a dwelling-house described in the warrant for the purpose of arresting or apprehending a person identified or identifiable by the warrant if the judge or justice is satisfied by information on oath that there are reasonable grounds to believe that the person is or will be present in the dwelling-house and that"
+      },
+      {
+       "l": "(a)",
+       "t": "a warrant referred to in this or any other Act of Parliament to arrest or apprehend the person is in force anywhere in Canada;",
+       "d": 1
+      },
+      {
+       "l": "(b)",
+       "t": "grounds exist to arrest the person without warrant under paragraph 495(1)(a) or (b) or section 672.91; or",
+       "d": 1
+      },
+      {
+       "l": "(c)",
+       "t": "grounds exist to arrest or apprehend without warrant the person under an Act of Parliament, other than this Act.",
+       "d": 1
+      }
+     ],
+     "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-529.1.html"
+    },
+    {
+     "id": "criminal-code-529.2",
+     "n": "529.2",
+     "h": "Reasonable terms and conditions",
+     "cite": "Criminal Code, R.S.C., 1985, c. C-46, s. 529.2",
+     "plain": "The judge or justice must put in the warrant any conditions they consider advisable to make sure the entry is reasonable.",
+     "text": [
+      {
+       "t": "Subject to section 529.4, the judge or justice shall include in a warrant referred to in section 529 or 529.1 any terms and conditions that the judge or justice considers advisable to ensure that the entry into the dwelling-house is reasonable in the circumstances."
+      }
+     ],
+     "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-529.2.html"
+    },
+    {
+     "id": "criminal-code-529.3",
+     "n": "529.3",
+     "h": "Authority to enter dwelling without warrant",
+     "cite": "Criminal Code, R.S.C., 1985, c. C-46, s. 529.3",
+     "plain": "Police may enter a home without a warrant to arrest someone if they have reasonable grounds to believe the person is there, the conditions for a warrant are met, and urgent circumstances make getting one impracticable. Urgent circumstances include preventing imminent harm or loss of evidence, and any other legal power to enter still applies.",
+     "text": [
+      {
+       "l": "(1)",
+       "t": "Without limiting or restricting any power a peace officer may have to enter a dwelling-house under this or any other Act or law, the peace officer may enter the dwelling-house for the purpose of arresting or apprehending a person, without a warrant referred to in section 529 or 529.1 authorizing the entry, if the peace officer has reasonable grounds to believe that the person is present in the dwelling-house, and the conditions for obtaining a warrant under section 529.1 exist but by reason of exigent circumstances it would be impracticable to obtain a warrant."
+      },
+      {
+       "m": "Exigent circumstances"
+      },
+      {
+       "l": "(2)",
+       "t": "For the purposes of subsection (1), exigent circumstances include circumstances in which the peace officer"
+      },
+      {
+       "l": "(a)",
+       "t": "has reasonable grounds to suspect that entry into the dwelling-house is necessary to prevent imminent bodily harm or death to any person; or",
+       "d": 1
+      },
+      {
+       "l": "(b)",
+       "t": "has reasonable grounds to believe that evidence relating to the commission of an indictable offence is present in the dwelling-house and that entry into the dwelling-house is necessary to prevent the imminent loss or imminent destruction of the evidence.",
+       "d": 1
+      }
+     ],
+     "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-529.3.html"
+    }
+   ]
+  },
+  {
+   "id": "limitation-act",
+   "title": "Limitation Act (BC)",
+   "source": "BC Laws",
+   "current": "2026-11-24",
+   "sections": [
+    {
+     "id": "limitation-act-1",
+     "n": "1",
+     "h": "Definitions",
+     "cite": "Limitation Act, S.B.C. 2012, c. 13, s. 1",
+     "plain": "For this Act, a person under a disability is an adult who cannot manage their own affairs, or is substantially impeded in managing them.",
+     "text": [
+      {
+       "t": "In this Act:"
+      },
+      {
+       "t": "\"person under a disability\" means an adult who is incapable of or substantially impeded in managing the adult's affairs;"
+      }
+     ],
+     "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/12013_01#section1",
+     "extract": true
+    },
+    {
+     "id": "limitation-act-6",
+     "n": "6",
+     "h": "Basic limitation period",
+     "cite": "Limitation Act, S.B.C. 2012, c. 13, s. 6",
+     "plain": "A court case usually has to start within 2 years of the day the claim is discovered. Section 8 says when that is.",
+     "text": [
+      {
+       "l": "(1)",
+       "t": "Subject to this Act, a court proceeding in respect of a claim must not be commenced more than 2 years after the day on which the claim is discovered."
+      },
+      {
+       "l": "(2)",
+       "t": "The 2 year limitation period established under subsection (1) of this section does not apply to a court proceeding referred to in section 7."
+      }
+     ],
+     "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/12013_01#section6"
+    },
+    {
+     "id": "limitation-act-8",
+     "n": "8",
+     "h": "General discovery rules",
+     "cite": "Limitation Act, S.B.C. 2012, c. 13, s. 8",
+     "plain": "The clock starts on the first day you knew, or reasonably should have known, that there was harm, that an act or omission caused or contributed to it, whose act it was, and that going to court would be an appropriate way to seek a remedy. Sections 9 to 11 have special rules.",
+     "text": [
+      {
+       "t": "Except for those special situations referred to in sections 9 to 11, a claim is discovered by a person on the first day on which the person knew or reasonably ought to have known all of the following:"
+      },
+      {
+       "l": "(a)",
+       "t": "that injury, loss or damage had occurred;",
+       "d": 1
+      },
+      {
+       "l": "(b)",
+       "t": "that the injury, loss or damage was caused by or contributed to by an act or omission;",
+       "d": 1
+      },
+      {
+       "l": "(c)",
+       "t": "that the act or omission was that of the person against whom the claim is or may be made;",
+       "d": 1
+      },
+      {
+       "l": "(d)",
+       "t": "that, having regard to the nature of the injury, loss or damage, a court proceeding would be an appropriate means to seek to remedy the injury, loss or damage.",
+       "d": 1
+      }
+     ],
+     "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/12013_01#section8"
+    },
+    {
+     "id": "limitation-act-19",
+     "n": "19",
+     "h": "Discovery rule for persons under disability",
+     "cite": "Limitation Act, S.B.C. 2012, c. 13, s. 19",
+     "plain": "For a person under a disability, a claim is discovered on the later of the day the disability ends and the day it is discovered under the usual rules. If a proper notice to proceed is delivered before the disability ends, the day of delivery counts instead.",
+     "text": [
+      {
+       "t": "A claim of a person under a disability is discovered,"
+      },
+      {
+       "l": "(a)",
+       "t": "unless a notice to proceed is delivered under paragraph (b) before the person ceases to be a person under a disability, on the later of the following:",
+       "d": 1
+      },
+      {
+       "l": "(i)",
+       "t": "the day on which the person ceases to be a person under a disability;",
+       "d": 2
+      },
+      {
+       "l": "(ii)",
+       "t": "the day on which the claim is discovered under section 8, 12, 13, 14, 15, 16 or 17, as the case may be, or",
+       "d": 2
+      },
+      {
+       "l": "(b)",
+       "t": "on the day on which a notice to proceed that complies with the requirements of section 20 (2) and any requirements prescribed under section 20 (5) is delivered in accordance with section 20 (1) and with any requirements prescribed under section 20 (5).",
+       "d": 1
+      }
+     ],
+     "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/12013_01#section19"
+    },
+    {
+     "id": "limitation-act-21",
+     "n": "21",
+     "h": "Ultimate limitation period",
+     "cite": "Limitation Act, S.B.C. 2012, c. 13, s. 21",
+     "plain": "Even if another limitation period has not run out, a court case usually cannot start more than 15 years after the act or omission. Subsections (2) and (3) move the start day for some claims, such as those of a person who was under a disability at the time, or where the other side wilfully hid the facts.",
+     "text": [
+      {
+       "l": "(1)",
+       "t": "Subject to Parts 4 and 5, even if the limitation period established by any other section of this Act in respect of a claim has not expired, a court proceeding must not be commenced with respect to the claim more than 15 years after the day on which the act or omission on which the claim is based took place."
+      },
+      {
+       "l": "(2)",
+       "t": "For the purposes of this section and subject to section 24 and subsection (3) of this section, for any of the following claims, the day an act or omission on which the claim is based takes place is as follows:"
+      },
+      {
+       "l": "(a)",
+       "t": "in the case of a claim arising out of a conversion, the day on which the property was first converted by any person;",
+       "d": 1
+      },
+      {
+       "l": "(b)",
+       "t": "in the case of a claim referred to in section 12, 13, 14 or 15, the day on which the claim is discovered in accordance with that section;",
+       "d": 1
+      },
+      {
+       "l": "(c)",
+       "t": "in the case of a claim for contribution or indemnity, the day on which the claimant for contribution or indemnity is served with a pleading in respect of a claim on which the claim for contribution or indemnity is based;",
+       "d": 1
+      },
+      {
+       "l": "(d)",
+       "t": "in the case of a claim of a minor, on the earlier of the following:",
+       "d": 1
+      },
+      {
+       "l": "(i)",
+       "t": "the day on which the minor attains the age of 19 years;",
+       "d": 2
+      },
+      {
+       "l": "(ii)",
+       "t": "the day on which the claim is discovered under section 18 (b);",
+       "d": 2
+      },
+      {
+       "l": "(e)",
+       "t": "in the case of a claim of a person who is under a disability at the time at which the act or omission on which the claim is based takes place, on the earlier of the following:",
+       "d": 1
+      },
+      {
+       "l": "(i)",
+       "t": "the day on which the person ceases to be a person under a disability;",
+       "d": 2
+      },
+      {
+       "l": "(ii)",
+       "t": "the day on which the claim is discovered under section 19 (b).",
+       "d": 2
+      },
+      {
+       "l": "(3)",
+       "t": "If a person against whom a claim is or may be made"
+      },
+      {
+       "l": "(a)",
+       "t": "wilfully conceals from the claimant the fact that",
+       "d": 1
+      },
+      {
+       "l": "(i)",
+       "t": "injury, loss or damage has occurred,",
+       "d": 2
+      },
+      {
+       "l": "(ii)",
+       "t": "the injury, loss or damage was caused by or contributed to by an act or omission, or",
+       "d": 2
+      },
+      {
+       "l": "(iii)",
+       "t": "the act or omission was that of the person against whom the claim is or may be made, or",
+       "d": 2
+      },
+      {
+       "l": "(b)",
+       "t": "wilfully misleads the claimant as to the appropriateness of a court proceeding as a means of remedying the injury, loss or damage,",
+       "d": 1
+      },
+      {
+       "t": "the act or omission on which the claim is based is deemed to have taken place on the day on which the claim is discovered under Part 2."
+      }
+     ],
+     "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/12013_01#section21"
+    },
+    {
+     "id": "limitation-act-25",
+     "n": "25",
+     "h": "Limitation periods suspended if claimant becomes person under disability",
+     "cite": "Limitation Act, S.B.C. 2012, c. 13, s. 25",
+     "plain": "If someone with a claim becomes a person under a disability, both limitation periods stop running while that lasts, subject to section 26. When it ends, the person has the time that was left or one year, whichever is longer.",
+     "text": [
+      {
+       "l": "(1)",
+       "t": "Subject to section 26, if a person with a claim becomes a person under a disability, the basic limitation period and ultimate limitation period applicable to the claim do not run while the person continues to be a person under a disability."
+      },
+      {
+       "l": "(2)",
+       "t": "If the running of the basic limitation period applicable to a claim has been suspended by subsection (1), the basic limitation period resumes running when the person with the claim ceases to be a person under a disability, and that basic limitation period is the longer of the following:"
+      },
+      {
+       "l": "(a)",
+       "t": "the length of time that, when the person with the claim became a person under a disability, remained in the basic limitation period applicable to the claim;",
+       "d": 1
+      },
+      {
+       "l": "(b)",
+       "t": "one year from the time that the person with the claim ceased to be a person under a disability.",
+       "d": 1
+      },
+      {
+       "l": "(3)",
+       "t": "If the running of the ultimate limitation period applicable to a claim has been suspended by subsection (1), the ultimate limitation period resumes running when the person with the claim ceases to be a person under a disability, and that ultimate limitation period is the longer of the following:"
+      },
+      {
+       "l": "(a)",
+       "t": "the length of time that, when the person with the claim became a person under a disability, remained in the ultimate limitation period applicable to the claim;",
+       "d": 1
+      },
+      {
+       "l": "(b)",
+       "t": "one year from the time that the person with the claim ceased to be a person under a disability.",
+       "d": 1
+      }
+     ],
+     "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/12013_01#section25"
+    }
+   ]
+  },
+  {
+   "id": "mental-health-act",
+   "title": "Mental Health Act (BC)",
+   "source": "BC Laws",
+   "current": "2026-11-24",
+   "sections": [
+    {
+     "id": "mental-health-act-28",
+     "n": "28",
+     "h": "Emergency procedures",
+     "cite": "Mental Health Act, R.S.B.C. 1996, c. 288, s. 28",
+     "plain": "A police officer may take a person to a physician or nurse practitioner for examination if satisfied, from what they see or are told, that the person is acting in a way likely to endanger themselves or others and apparently has a mental disorder. The person must be released if a medical certificate is not completed, and a judge or justice can issue a warrant on application.",
+     "text": [
+      {
+       "l": "(1)",
+       "t": "A police officer or constable may apprehend and immediately take a person to a physician or nurse practitioner for examination if satisfied from personal observations, or information received, that the person"
+      },
+      {
+       "l": "(a)",
+       "t": "is acting in a manner likely to endanger that person's own safety or the safety of others, and",
+       "d": 1
+      },
+      {
+       "l": "(b)",
+       "t": "is apparently a person with a mental disorder.",
+       "d": 1
+      },
+      {
+       "l": "(2)",
+       "t": "A person apprehended under subsection (1) must be released if a physician or nurse practitioner does not complete a medical certificate in accordance with section 22 (3) and (4)."
+      },
+      {
+       "l": "(3)",
+       "t": "Anyone may apply to a judge of the Provincial Court or, if no judge is available, to a justice of the peace respecting a person if there are reasonable grounds to believe that section 22 (3) (a) (ii) and (c) describes the condition of the person."
+      },
+      {
+       "l": "(4)",
+       "t": "On application under subsection (3), the judge or justice may issue a warrant in the prescribed form if satisfied that"
+      },
+      {
+       "l": "(a)",
+       "t": "the applicant has reasonable grounds to believe that subsection (3) applies to the person respecting whom the application is made, and",
+       "d": 1
+      },
+      {
+       "l": "(b)",
+       "t": "section 22 cannot be used without unreasonable delay.",
+       "d": 1
+      },
+      {
+       "l": "(5)",
+       "t": "A warrant issued under subsection (4) is authority for the apprehension of the person to be admitted and for the transportation, admission and detention of that person for treatment in or through a designated facility."
+      },
+      {
+       "l": "(6)",
+       "t": "On being admitted as described in subsection (5), a patient must be discharged at the end of 48 hours detention unless the director receives 2 medical certificates, as described in section 22 (3), each completed by a physician."
+      },
+      {
+       "l": "(7)",
+       "t": "On the director receiving 2 medical certificates as described in subsection (6), section 22 (6) and (7) applies to the patient."
+      }
+     ],
+     "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96288_01#section28"
+    }
+   ]
+  }
+ ]
+}

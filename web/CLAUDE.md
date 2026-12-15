@@ -18,6 +18,7 @@ Vanilla JS PWA for Temida. Live at temida.jaybulb.com (Cloudflare Pages project 
 - `script.js` — all logic: data fetch/render, DB sync, tweaks
 - `auth.js` — sign-in, private markup injection, the splash and new-account onboarding (its markup is a template here, not in index.html, to keep the page under the token limit)
 - `style.css` — dark/light themes, mobile-first; the brand overrides sit at the end
+- `law.js`, `law.json`: the law library under the case. `law.json` holds statute sections word for word from official sources, our one or two sentence summaries, the source and its date, and the licence notices that must stay on screen. Public law only, never case content. `law.js` adds the Law button (in the page's tabs, or the strip when there are none), the search, and the "Read the law" links on Limitation Act deadlines. It never works out a date; s. 25 is a legal question. `tests/web/law.mjs` checks the data.
 
 ## Auth
 - Email + password, two-step flow. **Multi-user**: step 2 offers both **Sign in** and **Create
@@ -59,9 +60,9 @@ temp dir, injects `window.APP_CONFIG`, and calls `wrangler pages deploy`.
 
 ## Cache busting
 Bump the `?v=` on every CSS or JS file you change. Current values:
-- `index.html`: `tokens.css?v=4`, `style.css?v=86`, `footer-shader.js?v=2`, `i18n.js?v=14`, `auth.js?v=61`
-- `auth.js` appends `script.js?v=56`. Bump it there, not in `index.html`.
-- `script.js` appends `webmcp.js?v=2` and `author.js?v=9`; `i18n.js` loads `i18n.json?v=12`.
+- `index.html`: `tokens.css?v=4`, `style.css?v=88`, `footer-shader.js?v=2`, `i18n.js?v=15`, `auth.js?v=62`
+- `auth.js` appends `script.js?v=57`. Bump it there, not in `index.html`.
+- `script.js` appends `webmcp.js?v=2`, `author.js?v=10` and `law.js?v=1`; `i18n.js` loads `i18n.json?v=13`, `law.js` loads `law.json?v=1`.
 
 `sw.js` has `CACHE = 'themis-v1'`. It is network-first, with the cache only as an offline fallback,
 so the name rarely needs a bump.

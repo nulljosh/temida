@@ -90,13 +90,13 @@ const CEILING_PROJECTION  = 3000;
 
 let _lawyerStatuses = {};
 const STATUS_CYCLE = ['none','voicemail','emailed','callback','consulted','retained','declined'];
-const STATUS_LABEL = { none:'Not contacted', voicemail:'Voicemail left', emailed:'Email sent', callback:'Callback received', consulted:'Consulted June 26, 2026', retained:'Retained', declined:'Declined' };
-// Fixed UI words go through tr() (auth.js). Dates follow the picked language; the date inside a status label is left as written.
+const STATUS_LABEL = { none:'Not contacted', voicemail:'Voicemail left', emailed:'Email sent', callback:'Callback received', consulted:'Consulted', retained:'Retained', declined:'Declined' };
+// Fixed UI words go through tr() (auth.js). Dates follow the picked language.
 const LOC = () => { const l = document.documentElement.lang; return !l || l === 'en' ? 'en-US' : l; };
 const PA_M = ['ਜਨਵਰੀ','ਫ਼ਰਵਰੀ','ਮਾਰਚ','ਅਪ੍ਰੈਲ','ਮਈ','ਜੂਨ','ਜੁਲਾਈ','ਅਗਸਤ','ਸਤੰਬਰ','ਅਕਤੂਬਰ','ਨਵੰਬਰ','ਦਸੰਬਰ']; // Chrome ships no Punjabi month names
 const dfmt = (d, o) => LOC() === 'pa' ? d.getDate() + ' ' + PA_M[d.getMonth()] + ' ' + d.getFullYear() : d.toLocaleDateString(LOC(), o).toUpperCase();
 const fmtD = (iso, o) => dfmt(new Date(iso + 'T12:00:00'), o);
-const sl = st => st === 'consulted' ? tr('Consulted') + ' June 26, 2026' : tr(STATUS_LABEL[st]);
+const sl = st => tr(STATUS_LABEL[st]);
 const SC_COLOR = { green:'var(--good)', blue:'var(--info)', amber:'var(--warn)', red:'var(--danger)' };
 
 // Rolls up the case's projected leverage from three sources: completed checklist
@@ -264,90 +264,6 @@ function setToday() {
   document.getElementById('todayStr').textContent = dfmt(new Date(), {month:'long',day:'numeric',year:'numeric'});
 }
 setToday();
-
-(function(){
-  const incident = new Date('2023-08-01').getTime();
-  const expired  = new Date('2025-08-01').getTime();
-  const ultimate = new Date('2038-08-01').getTime();
-  const now = new Date();
-  const nowMs = now.getTime();
-  const total = ultimate - incident;
-  const pNow = ((nowMs - incident) / total) * 100;
-  const pExp = ((expired - incident) / total) * 100;
-  const daysSince = Math.floor((nowMs - incident) / 86400000);
-  const daysToUlt = Math.floor((ultimate - nowMs) / 86400000);
-
-
-  const nowClamped = Math.max(8, Math.min(92, pNow));
-  const nowRow = document.getElementById('clockNowRow');
-  if (!nowRow) return; // the limitation clock is part of the owner's own layout
-  const nowLabel = document.createElement('div');
-  nowLabel.className = 'clock-now-label';
-  nowLabel.style.cssText = 'left:' + nowClamped + '%;bottom:0';
-  const whatEl = document.createElement('div'); whatEl.className = 'what'; 
-  const whenEl = document.createElement('div'); whenEl.className = 'when'; whenEl.textContent = now.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}).toUpperCase();
-  window.__relabelClock = () => {
-    document.getElementById('daysOut').textContent = daysToUlt.toLocaleString(LOC()) + ' ' + tr('days to ultimate').toUpperCase();
-    whatEl.textContent = tr('Today') + ' - ' + daysSince.toLocaleString(LOC()) + ' ' + tr('days in');
-  };
-  nowLabel.appendChild(whatEl); nowLabel.appendChild(whenEl);
-  nowRow.appendChild(nowLabel);
-  window.__relabelClock();
-
-  const therapyStart = new Date('2026-05-01').getTime();
-  const pTherapy = ((therapyStart - incident) / total) * 100;
-  const curve = [];
-  for (let i = 0; i <= 80; i++) {
-    const x = (i/80)*100;
-    const t = x < pTherapy ? x/pTherapy : (x-pTherapy)/(100-pTherapy);
-    const y = x < pTherapy ? 0.45+0.55*t : 1.0-0.85*t*t;
-    curve.push([x,y]);
-  }
-  const W=1000, H=70;
-  const pathD = curve.map((p,i)=>(i===0?'M':'L')+(p[0]/100*W).toFixed(1)+','+(((1-p[1])*(H-4)+2)).toFixed(1)).join(' ');
-  const areaD = pathD + ' L' + W + ',' + H + ' L0,' + H + ' Z';
-  const curveYpx = (1-(curve.find(p=>p[0]>=pNow)||curve[curve.length-1])[1])*H;
-  const stemHeight = (96-16)-curveYpx;
-
-  const track = document.getElementById('clockTrack');
-  track.innerHTML =
-    '<svg class="clock-decay-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
-    '<defs><linearGradient id="decayGrad" x1="0" x2="0" y1="0" y2="1">' +
-    '<stop offset="0%" stop-color="var(--warn)" stop-opacity="0.32"/>' +
-    '<stop offset="100%" stop-color="var(--warn)" stop-opacity="0"/>' +
-    '</linearGradient></defs>' +
-    '<path d="' + areaD + '" fill="url(#decayGrad)"/>' +
-    '<path d="' + pathD + '" fill="none" stroke="var(--warn)" stroke-width="1.4" vector-effect="non-scaling-stroke" opacity="0.75"/>' +
-    '</svg>' +
-    '<div class="clock-line"></div>' +
-    '<div class="clock-segment expired" style="left:0%;width:' + pExp + '%"></div>' +
-    '<div class="clock-segment runway" style="left:' + pExp + '%;width:' + (pNow-pExp) + '%"></div>' +
-    '<div class="clock-tick t-incident" style="left:0%;transform:translateX(-50%)"><div class="dot"></div></div>' +
-    '<div class="clock-tick t-expired" style="left:' + pExp + '%;transform:translateX(-50%)"><div class="dot"></div></div>' +
-    '<div class="clock-tick t-now" style="left:' + pNow + '%;transform:translateX(-50%)"><div class="stem" style="height:' + Math.max(0,stemHeight).toFixed(1) + 'px"></div><div class="dot"></div></div>' +
-    '<div class="clock-tick t-ultimate" style="left:100%;transform:translateX(-50%)"><div class="dot"></div></div>';
-
-  const labels = document.getElementById('clockLabels');
-  const tight = pExp < 18;
-  if (tight) {
-    labels.innerHTML =
-      '<div class="clock-label left exp"><div class="when">Aug 2023 to Aug 2025</div><div class="what">Incident to Basic expired</div></div>' +
-      '<div class="clock-label right"><div class="when">Aug 2038</div><div class="what">Ultimate</div></div>';
-  } else {
-    labels.innerHTML =
-      '<div class="clock-label left"><div class="when">Aug 2023</div><div class="what">Incident</div></div>' +
-      '<div class="clock-label exp mid" style="left:' + pExp + '%;transform:translateX(-50%)"><div class="when">Aug 2025</div><div class="what">Basic expired</div></div>' +
-      '<div class="clock-label right"><div class="when">Aug 2038</div><div class="what">Ultimate</div></div>';
-  }
-
-  const capSpan = document.getElementById('clockCapDecay');
-  if (capSpan) {
-    const pastPeak = Date.now() > new Date('2026-05-31').getTime();
-    capSpan.innerHTML = pastPeak
-      ? '<b>peaked May 2026, now decaying</b>'
-      : 'peaks May 2026 &middot; decays toward ultimate &middot; <b>time is an enemy</b>';
-  }
-})();
 
 function renderGrounds(containerId, suffix) {
   const c = document.getElementById(containerId);
@@ -922,7 +838,8 @@ window.briefOpenCase = setActiveCase;
 window.briefRefresh = async () => { await fetchCaseData(); setActiveCase(webActiveCase); }; // author.js after a save
 
 document.body.appendChild(Object.assign(document.createElement('script'), { src: 'webmcp.js?v=2' }));
-document.body.appendChild(Object.assign(document.createElement('script'), { src: 'author.js?v=9' }));
+document.body.appendChild(Object.assign(document.createElement('script'), { src: 'author.js?v=10' }));
+document.body.appendChild(Object.assign(document.createElement('script'), { src: 'law.js?v=1' }));
 
 // ===== LANGUAGE =====
 // i18n.js fires 'themis-lang' after every language change; script.js rebuilds only what holds its own fixed words.
@@ -936,7 +853,6 @@ function labelFields() {
 }
 function retranslate() {
   setToday(); labelFields();
-  if (window.__relabelClock) window.__relabelClock();
   document.querySelectorAll('[data-d]').forEach(e => { e.textContent = fmtD(e.dataset.d, DATE_S); });
   document.querySelectorAll('.tag.status').forEach(c => { c.textContent = sl(c.dataset.status); });
   document.querySelectorAll('.cl-pri[data-pri]').forEach(e => { e.textContent = tr(e.dataset.pri); });

@@ -3,3 +3,9 @@ Copyright 2026 Joshua Trommel
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 Temida Serif is Newsreader, renamed, under the SIL Open Font License 1.1 (web/fonts/OFL.txt).
+
+web/law.json holds statute text that is not covered by the Apache License. It is not an official version.
+- BC statutes: Copyright King's Printer, Victoria, British Columbia, Canada, under the King's Printer Licence - British Columbia
+  (https://www.bclaws.gov.bc.ca/standards/Licence.html). The required statement is in the file and shown in the app.
+- Criminal Code: Justice Canada, under the Open Government Licence - Canada (https://open.canada.ca/en/open-government-licence-canada).
+- Charter: legislation.gov.uk, under the Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).

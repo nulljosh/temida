@@ -129,9 +129,13 @@
     if (kind === 'deadline') { // a rule swaps the due date for a start date and shows the law it follows
       const f = n => form.querySelector('[data-field="' + n + '"]'), el = form.elements; // not form.title: that is the form's own attribute
       const note = document.createElement('p'); note.className = 'author-rule'; f('desc').after(note);
+      const law = document.createElement('div'); law.className = 'law-why'; note.after(law); // the sections behind the rule, from law.js
       const sync = () => {
         const r = RULES[el.rule.value];
         f('start').hidden = !r; f('due').hidden = !!r; note.hidden = !r;
+        const read = r && window.temidaLaw && window.temidaLaw.links(r.cite);
+        law.hidden = !read;
+        law.replaceChildren(...(read ? [tr('This date leaves out any extra time for a person under a disability. Ask a lawyer if that could apply.'), read] : []));
         if (!r) return;
         f('start').firstChild.textContent = tr(r.start); f('start').title = r.hint ? tr(r.hint) : '';
         if (!el.start.value) el.start.value = iso(new Date());

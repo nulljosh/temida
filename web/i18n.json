@@ -267,7 +267,22 @@
    "Worked out from BC law. Check it with a lawyer.": "Calculé selon le droit de la C.-B. Vérifiez-le avec un avocat.",
    "The day you first knew, or reasonably should have known, that you were harmed, who caused it, and that going to court is the right step (s. 8).": "Le jour où vous avez su, ou auriez raisonnablement dû savoir, que vous aviez subi un préjudice, qui l'a causé et qu'une action en justice est la bonne voie (art. 8).",
    "Search this case": "Rechercher dans ce dossier",
-   "Brief could not be read.": "Impossible de lire le dossier."
+   "Brief could not be read.": "Impossible de lire le dossier.",
+   "Law": "Lois",
+   "Search the law": "Rechercher dans les lois",
+   "Statute text is copied word for word from official sources. The plain summaries are ours.": "Le texte de loi est copié mot pour mot de sources officielles. Les résumés simples sont de nous.",
+   "In plain words": "En clair",
+   "Statute text": "Texte de loi",
+   "Extract only. The source has the full section.": "Extrait seulement. L'article complet est à la source.",
+   "Source": "Source",
+   "Current to": "À jour au",
+   "Checked against": "Comparé avec",
+   "Sections found": "Articles trouvés",
+   "Nothing matches. Try fewer words.": "Aucun résultat. Essayez avec moins de mots.",
+   "Sources and licences": "Sources et licences",
+   "Read the law": "Lire la loi",
+   "The law library did not load. Reload to try again.": "Les lois ne se sont pas chargées. Rechargez la page pour réessayer.",
+   "This date leaves out any extra time for a person under a disability. Ask a lawyer if that could apply.": "Cette date ne compte pas le temps supplémentaire possible pour une personne ayant une incapacité. Demandez à un avocat si cela peut s'appliquer."
   }
  },
  "es": {
@@ -538,7 +553,22 @@
    "Worked out from BC law. Check it with a lawyer.": "Calculado según la ley de BC. Confírmalo con un abogado.",
    "The day you first knew, or reasonably should have known, that you were harmed, who caused it, and that going to court is the right step (s. 8).": "El día en que supo, o razonablemente debió saber, que sufrió un daño, quién lo causó y que acudir a los tribunales es el paso adecuado (art. 8).",
    "Search this case": "Buscar en este expediente",
-   "Brief could not be read.": "No se pudo leer el expediente."
+   "Brief could not be read.": "No se pudo leer el expediente.",
+   "Law": "Leyes",
+   "Search the law": "Buscar en las leyes",
+   "Statute text is copied word for word from official sources. The plain summaries are ours.": "El texto legal está copiado palabra por palabra de fuentes oficiales. Los resúmenes sencillos son nuestros.",
+   "In plain words": "En palabras sencillas",
+   "Statute text": "Texto de la ley",
+   "Extract only. The source has the full section.": "Solo un extracto. El artículo completo está en la fuente.",
+   "Source": "Fuente",
+   "Current to": "Vigente al",
+   "Checked against": "Comparado con",
+   "Sections found": "Artículos encontrados",
+   "Nothing matches. Try fewer words.": "Sin resultados. Prueba con menos palabras.",
+   "Sources and licences": "Fuentes y licencias",
+   "Read the law": "Leer la ley",
+   "The law library did not load. Reload to try again.": "Las leyes no se cargaron. Recarga la página para intentarlo de nuevo.",
+   "This date leaves out any extra time for a person under a disability. Ask a lawyer if that could apply.": "Esta fecha no cuenta el tiempo adicional posible para una persona con incapacidad. Pregunta a un abogado si podría aplicarse."
   }
  },
  "zh-Hans": {
@@ -809,7 +839,22 @@
    "Worked out from BC law. Check it with a lawyer.": "根据 BC 省法律计算。请向律师核实。",
    "The day you first knew, or reasonably should have known, that you were harmed, who caused it, and that going to court is the right step (s. 8).": "您首次知道或理应知道自己受到损害、由谁造成，以及诉诸法院是合适做法的那一天（第 8 条）。",
    "Search this case": "搜索此案卷",
-   "Brief could not be read.": "无法读取案卷。"
+   "Brief could not be read.": "无法读取案卷。",
+   "Law": "法律",
+   "Search the law": "搜索法律",
+   "Statute text is copied word for word from official sources. The plain summaries are ours.": "法律条文逐字摘自官方来源。通俗摘要由我们撰写。",
+   "In plain words": "通俗说明",
+   "Statute text": "法律条文",
+   "Extract only. The source has the full section.": "仅为节选。完整条款见来源。",
+   "Source": "来源",
+   "Current to": "更新至",
+   "Checked against": "已核对",
+   "Sections found": "找到的条款",
+   "Nothing matches. Try fewer words.": "没有匹配结果。请减少关键词。",
+   "Sources and licences": "来源与许可",
+   "Read the law": "阅读法律条文",
+   "The law library did not load. Reload to try again.": "法律库未能加载。请刷新页面重试。",
+   "This date leaves out any extra time for a person under a disability. Ask a lawyer if that could apply.": "此日期未计入无法自理事务者（person under a disability）可能享有的额外时间。如可能适用，请咨询律师。"
   }
  },
  "zh-Hant": {
@@ -1080,7 +1125,22 @@
    "Worked out from BC law. Check it with a lawyer.": "根據 BC 省法律計算。請向律師核實。",
    "The day you first knew, or reasonably should have known, that you were harmed, who caused it, and that going to court is the right step (s. 8).": "您首次知道或理應知道自己受到損害、由誰造成，以及訴諸法院是合適做法的那一天（第 8 條）。",
    "Search this case": "搜尋此案卷",
-   "Brief could not be read.": "無法讀取案卷。"
+   "Brief could not be read.": "無法讀取案卷。",
+   "Law": "法律",
+   "Search the law": "搜尋法律",
+   "Statute text is copied word for word from official sources. The plain summaries are ours.": "法律條文逐字摘自官方來源。通俗摘要由我們撰寫。",
+   "In plain words": "通俗說明",
+   "Statute text": "法律條文",
+   "Extract only. The source has the full section.": "僅為節錄。完整條款見來源。",
+   "Source": "來源",
+   "Current to": "更新至",
+   "Checked against": "已核對",
+   "Sections found": "找到的條款",
+   "Nothing matches. Try fewer words.": "沒有相符結果。請減少關鍵字。",
+   "Sources and licences": "來源與授權",
+   "Read the law": "閱讀法律條文",
+   "The law library did not load. Reload to try again.": "法律庫未能載入。請重新整理頁面再試。",
+   "This date leaves out any extra time for a person under a disability. Ask a lawyer if that could apply.": "此日期未計入無法自理事務者（person under a disability）可能享有的額外時間。如可能適用，請諮詢律師。"
   }
  },
  "pa": {
@@ -1351,7 +1411,22 @@
    "Worked out from BC law. Check it with a lawyer.": "BC ਕਾਨੂੰਨ ਮੁਤਾਬਕ ਗਿਣਿਆ ਗਿਆ। ਵਕੀਲ ਨਾਲ ਪੱਕਾ ਕਰੋ।",
    "The day you first knew, or reasonably should have known, that you were harmed, who caused it, and that going to court is the right step (s. 8).": "ਉਹ ਦਿਨ ਜਦੋਂ ਤੁਹਾਨੂੰ ਪਹਿਲੀ ਵਾਰ ਪਤਾ ਲੱਗਾ, ਜਾਂ ਵਾਜਬ ਤੌਰ 'ਤੇ ਪਤਾ ਹੋਣਾ ਚਾਹੀਦਾ ਸੀ, ਕਿ ਤੁਹਾਡਾ ਨੁਕਸਾਨ ਹੋਇਆ, ਕਿਸ ਨੇ ਕੀਤਾ, ਅਤੇ ਅਦਾਲਤ ਜਾਣਾ ਸਹੀ ਕਦਮ ਹੈ (ਧਾਰਾ 8)।",
    "Search this case": "ਇਸ ਕੇਸ ਵਿੱਚ ਖੋਜੋ",
-   "Brief could not be read.": "ਕੇਸ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।"
+   "Brief could not be read.": "ਕੇਸ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।",
+   "Law": "ਕਾਨੂੰਨ",
+   "Search the law": "ਕਾਨੂੰਨ ਵਿੱਚ ਖੋਜੋ",
+   "Statute text is copied word for word from official sources. The plain summaries are ours.": "ਕਾਨੂੰਨ ਦਾ ਪਾਠ ਸਰਕਾਰੀ ਸਰੋਤਾਂ ਤੋਂ ਹੂ-ਬ-ਹੂ ਲਿਆ ਗਿਆ ਹੈ। ਸੌਖੇ ਸਾਰ ਸਾਡੇ ਲਿਖੇ ਹਨ।",
+   "In plain words": "ਸੌਖੇ ਸ਼ਬਦਾਂ ਵਿੱਚ",
+   "Statute text": "ਕਾਨੂੰਨ ਦਾ ਪਾਠ",
+   "Extract only. The source has the full section.": "ਸਿਰਫ਼ ਇੱਕ ਹਿੱਸਾ। ਪੂਰੀ ਧਾਰਾ ਸਰੋਤ ਵਿੱਚ ਹੈ।",
+   "Source": "ਸਰੋਤ",
+   "Current to": "ਇਸ ਤਾਰੀਖ ਤੱਕ ਅੱਪਡੇਟ",
+   "Checked against": "ਇਸ ਨਾਲ ਮਿਲਾਇਆ",
+   "Sections found": "ਮਿਲੀਆਂ ਧਾਰਾਵਾਂ",
+   "Nothing matches. Try fewer words.": "ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ। ਘੱਟ ਸ਼ਬਦ ਵਰਤ ਕੇ ਦੇਖੋ।",
+   "Sources and licences": "ਸਰੋਤ ਅਤੇ ਲਾਇਸੈਂਸ",
+   "Read the law": "ਕਾਨੂੰਨ ਪੜ੍ਹੋ",
+   "The law library did not load. Reload to try again.": "ਕਾਨੂੰਨ ਲੋਡ ਨਹੀਂ ਹੋਏ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ ਪੰਨਾ ਰੀਲੋਡ ਕਰੋ।",
+   "This date leaves out any extra time for a person under a disability. Ask a lawyer if that could apply.": "ਇਸ ਤਾਰੀਖ ਵਿੱਚ ਅਸਮਰੱਥਾ ਵਾਲੇ ਵਿਅਕਤੀ (person under a disability) ਲਈ ਵਾਧੂ ਸਮਾਂ ਨਹੀਂ ਗਿਣਿਆ ਗਿਆ। ਜੇ ਇਹ ਲਾਗੂ ਹੋ ਸਕਦਾ ਹੈ ਤਾਂ ਵਕੀਲ ਨੂੰ ਪੁੱਛੋ।"
   }
  }
 }
