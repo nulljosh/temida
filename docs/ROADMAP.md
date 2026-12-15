@@ -15,3 +15,16 @@ Bugs and small tasks are in [GitHub issues](https://github.com/nulljosh/temida/i
 - **Trust:** passkeys and two-factor sign-in, encryption on the device, an audit log, one-tap export and delete.
 - **Everywhere:** widgets, Watch, Shortcuts, iPad layout, Android, offline first.
 - **Help:** an assistant that reads only your brief, finds gaps and cites your own facts.
+
+## Gaps against similar apps (2026-12-15)
+From the App Store screens of ProSe, Clio for Clients, Rocket Lawyer, CaseFleet and Things. One row is one release.
+
+| Gap | Seen in | Size | Status |
+|---|---|---|---|
+| Keep real files (photos, PDFs, letters, recordings), in folders by kind of evidence | ProSe, Clio | L | Next, 1.3 |
+| One court-ready PDF: cover page, index, one page per exhibit | ProSe | M | After files |
+| A countdown to the next deadline at the top of the Case tab, for every account (the banner needs private setup data today) | ProSe | S | Open |
+| "What's next" under it: the first three open steps | ProSe, Things | S | Open |
+| Search public case law and save a case to the file | none of them | M | Open |
+
+Not copying: a chatbot with a person's name, lawyer messaging, odds of winning.
