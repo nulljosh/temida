@@ -13,7 +13,11 @@ jobs:
     defaults: { run: { working-directory: ios } }
     steps:
       - uses: actions/checkout@v4
-      - run: brew install xcodegen
+      # The ready-made copy: on the Intel Macs brew builds it from source, which takes many minutes
+      - run: |
+          curl -fsSL -o "$RUNNER_TEMP/xg.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xg.zip" | shasum -a 256 -c
+          unzip -q "$RUNNER_TEMP/xg.zip" -d "$RUNNER_TEMP"; echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
       - run: |
           X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); echo "DEVELOPER_DIR=$X" >> "$GITHUB_ENV"; export DEVELOPER_DIR=$X
           xcodegen
