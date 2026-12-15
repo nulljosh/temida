@@ -38,8 +38,10 @@ final class Film: XCTestCase {
         let app = open(1)
         shot("tasks"); mark("tasks"); pause(1)
         let call = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Lakeside'")).firstMatch
-        XCTAssertTrue(call.waitForExistence(timeout: 5)); call.tap(); pause(2.4); shot("call")
-        app.buttons["Mark as done"].firstMatch.tap(); pause(1.2)
+        XCTAssertTrue(call.waitForExistence(timeout: 5)); call.tap()
+        let finish = app.buttons["Mark as done"].firstMatch
+        XCTAssertTrue(finish.waitForExistence(timeout: 10), "the call did not open")
+        pause(2.4); shot("call"); finish.tap(); pause(1.2)
         let box = app.buttons.matching(NSPredicate(format: "label == 'Mark done'"))
         if box.count > 1 { box.element(boundBy: 1).tap(); pause(1.4) }
         mark("end")

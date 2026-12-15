@@ -3,7 +3,7 @@ import SwiftUI
 /// The calls to make, at the top of Tasks. Tap one for the script; the circle checks it off.
 struct CallRows: View {
     @EnvironmentObject private var store: Store
-    @State private var open: CallToMake?
+    @Binding var open: CallToMake? // the screen owns the sheet: one on a Section goes to every row, and none opens
 
     var body: some View {
         Section {
@@ -11,7 +11,6 @@ struct CallRows: View {
         } header: {
             Text("Calls")
         }
-        .sheet(item: $open) { CallSheet(call: $0) }
     }
 
     private func row(_ call: CallToMake) -> some View {
@@ -48,7 +47,7 @@ struct CallRows: View {
 }
 
 /// One call: who, the number, what to say and ask, and room for notes. Closing keeps the notes.
-private struct CallSheet: View {
+struct CallSheet: View {
     let call: CallToMake
     @EnvironmentObject private var store: Store
     @Environment(\.dismiss) private var dismiss

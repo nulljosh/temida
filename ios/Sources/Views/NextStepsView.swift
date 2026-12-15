@@ -4,6 +4,7 @@ import SwiftUI
 struct NextStepsView: View {
     @EnvironmentObject private var store: Store
     @State private var planning: PlanRequest?
+    @State private var calling: CallToMake?
 
     private var checklist: [ChecklistItem] {
         switch store.activeCase {
@@ -22,7 +23,7 @@ struct NextStepsView: View {
     var body: some View {
         NavigationStack {
             List {
-                if !store.calls.isEmpty { CallRows() }
+                if !store.calls.isEmpty { CallRows(open: $calling) }
                 if checklist.isEmpty && !store.calls.isEmpty {
                     EmptyView()
                 } else if checklist.isEmpty {
@@ -56,6 +57,7 @@ struct NextStepsView: View {
             .navigationTitle("Tasks")
             .sheet(item: $planning) { PlanSheet(request: $0) }
         }
+        .sheet(item: $calling) { CallSheet(call: $0) }
     }
 
     private func row(_ item: ChecklistItem) -> some View {
