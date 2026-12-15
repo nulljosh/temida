@@ -15,7 +15,7 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || !e.request.url.startsWith(self.location.origin)) return;
+  if (e.request.method !== 'GET' || !e.request.url.startsWith(self.location.origin) || e.request.headers.has('range')) return; // video asks for byte ranges, which the cache cannot hold
   e.respondWith(
     fetch(e.request)
       .then(r => {

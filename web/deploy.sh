@@ -16,7 +16,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 # _headers must stay in this list. It carries the CSP and HSTS; Pages only applies it if
 # it is actually uploaded, and for months it was not, so the site shipped with no CSP at all.
 PUBLISH=(auth.js i18n.js i18n.json spark-client.js script.js style.css sw.js manifest.json _headers
-         icon.svg favicon.svg apple-touch-icon.png privacy.html tokens.css og.png engrave.js webmcp.js author.js law.js law.json calls.js hero.css hero.js shot-case.webp shot-tasks.webp shot-money.webp)
+         icon.svg favicon.svg apple-touch-icon.png privacy.html tokens.css og.png engrave.js webmcp.js author.js law.js law.json calls.js hero.css hero.js shot-case.webp shot-tasks.webp shot-money.webp clip-case.mp4 clip-tasks.mp4 clip-money.mp4)
 
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT

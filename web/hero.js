@@ -44,3 +44,20 @@
   });
   show(tabs[0]);
 })();
+
+// The phone clips: loaded and played only while on screen, still under reduced motion. A tap, Enter or Space pauses one.
+(function () {
+  var still = matchMedia('(prefers-reduced-motion: reduce)');
+  var play = function (v) { if (!v.src) v.src = v.dataset.clip; var p = v.play(); if (p) p.catch(function () {}); };
+  var flip = function (v) { if (v.paused) { v.dataset.held = ''; play(v); } else { v.dataset.held = '1'; v.pause(); } };
+  var all = [].slice.call(document.querySelectorAll('video[data-clip]'));
+  all.forEach(function (v) {
+    v.muted = true; v.onclick = function () { flip(v); };
+    v.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(v); } };
+  });
+  if (!window.IntersectionObserver) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (!e.isIntersecting) e.target.pause(); else if (!still.matches && !e.target.dataset.held) play(e.target); });
+  }, { threshold: 0.3 });
+  all.forEach(function (v) { io.observe(v); });
+})();

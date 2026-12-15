@@ -49,7 +49,7 @@ body[data-theme="dark"] .ld { --field: var(--slate-950); }
 .ld-phones { display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 320px); gap: 16px; margin: 40px calc(var(--gut) * -1) 0; padding: 0 var(--gut); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; }
 .ld-phones figure { scroll-snap-align: start; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r-card); background: var(--slate-50); text-align: center; } body[data-theme="dark"] .ld-phones figure { background: var(--slate-950); }
 .ld-phones figcaption { order: -1; padding: 32px 24px 28px; } .ld-phones figcaption p, .ld-tiles p { margin-top: 6px; color: var(--text2); }
-.ld-phones img { display: block; width: 74%; height: auto; aspect-ratio: 552 / 780; object-fit: cover; object-position: top; margin: auto auto 0; border: 6px solid #0b1220; border-bottom: 0; border-radius: 36px 36px 0 0; }
+.ld-phones video { display: block; width: 74%; height: auto; aspect-ratio: 552 / 780; object-fit: cover; object-position: top; margin: auto auto 0; border: 6px solid #0b1220; border-bottom: 0; border-radius: 36px 36px 0 0; }
 .ld-tiles { display: grid; gap: 28px; margin-top: 56px; } .ld-tiles article { display: grid; grid-template-columns: 32px 1fr; column-gap: 16px; } .ld-tiles svg { grid-row: span 2; }
 .ld-tiles svg { width: 32px; height: 32px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .ld-faq > div { max-width: 760px; margin: 40px auto 0; } .ld-faq details { border-bottom: 1px solid var(--border); }

@@ -8,7 +8,7 @@ Vanilla JS PWA for Temida. Live at temida.jaybulb.com (Cloudflare Pages project 
 - `index.html`: the signed-out landing page (its own `<main>`, so app markup goes into `.page > main`), the new-user empty state and the tweaks panel. The web has no tab bar; the tabs are native only.
 - `#authOverlay` is the whole signed-out surface, a public landing page that scrolls inside it. Markup in `index.html` under `.ld`, styles in `hero.css` (phone first: base rules are the phone, `min-width` blocks add the rest).
   - Hero: a slate frame with engraved hills that move in depth on scroll (`engrave.js`) and a five-tab demo on the made-up case (`hero.js`).
-  - Then phone shots (`shot-*.webp`, from `ios/screenshots`), six tiles, questions, download, and a footer with text links, the language picker and the engraved glyphs.
+  - Then phone clips (`clip-*.mp4`, filmed by `.github/workflows/film.yml` on the made-up case, with `shot-*.webp` as the still), six tiles, questions, download, and a footer with text links, the language picker and the engraved glyphs.
   - Text carries `data-i="key"`; `i18n.js` swaps it from `i18n.json`. `tests/web/i18n.mjs` fails if a key lacks a language.
   - `#authModal` opens from any `[data-auth="login"|"register"]` button. `auth.js` owns that wiring at the bottom of the file; the ids inside the card are unchanged.
 - Colours, radii and spacing: `tokens.css`, rules in `brand/BRAND.md`. `style.css` maps them onto `body[data-theme]` at the end. Brand kit page: `brand/index.html`. Icons and marks come from `tools/gen_icon.mjs`; never edit a copy.
@@ -59,7 +59,7 @@ temp dir, injects `window.APP_CONFIG`, and calls `wrangler pages deploy`.
 
 ## Cache busting
 Bump the `?v=` on every CSS or JS file you change. Current values:
-- `index.html`: `tokens.css?v=5`, `style.css?v=92`, `hero.css?v=6`, `engrave.js?v=2`, `hero.js?v=3`, `i18n.js?v=19`, `auth.js?v=65`
+- `index.html`: `tokens.css?v=5`, `style.css?v=92`, `hero.css?v=7`, `engrave.js?v=2`, `hero.js?v=4`, `i18n.js?v=19`, `auth.js?v=65`
 - `auth.js` appends `script.js?v=59`. Bump it there, not in `index.html`.
 - `script.js` appends `webmcp.js?v=3`, `author.js?v=10` , `law.js?v=1` and `calls.js?v=1`; `i18n.js` loads `i18n.json?v=17`, `law.js` loads `law.json?v=1`.
 

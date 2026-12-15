@@ -36,6 +36,7 @@ jobs:
           T=0; TEST_RUNNER_DEMO="$GITHUB_WORKSPACE/tools/demo-brief.json" TEST_RUNNER_SHOTS="$PWD/out" xcodebuild test-without-building -scheme Film -destination "platform=iOS Simulator,id=$D" -derivedDataPath build > test.log 2>&1 || T=1
           kill -INT $REC; wait $REC || true
           grep -h '^STEP' test.log | tee -a steps.txt; grep -E 'error:|Test Case.*(passed|failed)' test.log | sort -u | head -20 || true
+          # The recording drops frames, so these cuts can drift. Check them, and cut raw.mp4 by hand if they are off.
           python3 - <<'PY'
           import subprocess
           rows=[l.split() for l in open('steps.txt')]; t0=float(rows[0][2]); name=None
