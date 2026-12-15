@@ -4,12 +4,45 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch: # runs everything
+permissions: { contents: read, actions: read }
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  # Macs can queue for longer than GitHub waits, so only ask for one when Swift changed since the last green run
+  # (not since the last push: a cancelled run would hide its changes).
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: { swift: "${{ steps.d.outputs.swift }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: d
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          last=$(gh run list --workflow test.yml --branch main --status success -L 1 --json headSha -q '.[0].headSha')
+          swift=true
+          if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] && [ -n "$last" ] && files=$(git diff --name-only "$last" HEAD); then
+            echo "$files" | grep -qE '^(ios/Sources/Models/|tests/main\.swift)' || swift=false
+          fi
+          echo "since ${last:-never}: swift=$swift"; echo "swift=$swift" >> "$GITHUB_OUTPUT"
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for f in web/*.js; do node --check "$f"; done
+          node tests/web/i18n.mjs && node tests/web/law.mjs
+          if grep -nE '<script>| on[a-z]+="' web/index.html; then echo "::error::inline script, which web/_headers refuses"; exit 1; fi
+
   test:
+    needs: changes
+    if: needs.changes.outputs.swift == 'true'
     runs-on: macos-latest
     timeout-minutes: 15
     steps:
