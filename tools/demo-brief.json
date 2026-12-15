@@ -89,9 +89,9 @@
       { "id": "advocate", "init": "TA", "name": "Tenant Advocacy Centre", "sub": "Hearing prep", "fit": 4, "status": "none", "tags": [ { "t": "Tenancy" } ], "contacts": [ { "href": "https://example.com", "kind": "web", "label": "Website", "primary": true } ] }
     ],
     "SCENARIOS": [
-      { "name": "Best case", "desc": "Deposit doubled, rent abated for the cold months.", "amt": "$5.6k", "pct": 25, "color": "green" },
-      { "name": "Most likely", "desc": "Deposit back with a partial rent abatement.", "amt": "$4.1k", "pct": 50, "color": "blue" },
-      { "name": "Floor", "desc": "Deposit back only.", "amt": "$2.4k", "pct": 25, "color": "amber" }
+      { "name": "Best case", "desc": "Deposit doubled, rent abated for the cold months.", "amt": "$5.6k", "pct": 0, "color": "green" },
+      { "name": "Most likely", "desc": "Deposit back with a partial rent abatement.", "amt": "$4.1k", "pct": 0, "color": "blue" },
+      { "name": "Floor", "desc": "Deposit back only.", "amt": "$2.4k", "pct": 0, "color": "amber" }
     ],
     "CALL_SCRIPT": "Hi, I am calling about my deposit for the unit I left on June 30.",
     "OUTREACH_EMAIL": ""

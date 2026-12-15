@@ -49,21 +49,14 @@
     },
     {
       name: 'get_checklist',
-      description: 'Get the evidence checklist for the open case, with each item\'s completion state, leverage value and priority.',
+      description: 'Get the evidence checklist for the open case, with each item\'s completion state and priority.',
       inputSchema: { type: 'object', properties: {} },
       execute: async () => ({ caseId: active(), items: window.briefChecklist() }),
     },
-    {
-      name: 'get_leverage',
-      description: 'Get the current leverage projection: evidence gathered, counsel status and the projected total.',
-      inputSchema: { type: 'object', properties: {} },
-      execute: async () => window.briefLeverage(),
-    },
-
     // ---- reversible state changes ----------------------------------------
     {
       name: 'set_checklist_item',
-      description: 'Mark an evidence checklist item done or not done. Recomputes the leverage projection.',
+      description: 'Mark an evidence checklist item done or not done.',
       inputSchema: {
         type: 'object',
         properties: {

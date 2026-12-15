@@ -42,10 +42,10 @@ struct MoneyTabView: View {
                                     Spacer()
                                     VStack(alignment: .trailing, spacing: 2) {
                                         Text(s.amount).font(.temidaText(14).weight(.bold)).foregroundStyle(s.accentColor)
-                                        Text(verbatim: "\(Int(s.probability * 100))%").font(.temidaText(13)).foregroundStyle(.secondary)
+                                        if s.probability > 0 { Text(verbatim: "\(Int(s.probability * 100))%").font(.temidaText(13)).foregroundStyle(.secondary) }
                                     }
                                 }
-                                GeometryReader { geo in
+                                if s.probability > 0 { GeometryReader { geo in
                                     ZStack(alignment: .leading) {
                                         RoundedRectangle(cornerRadius: 2).fill(Color.secondary.opacity(0.15)).frame(height: 4)
                                         RoundedRectangle(cornerRadius: 2).fill(s.accentColor)
@@ -53,7 +53,7 @@ struct MoneyTabView: View {
                                             .animation(.easeOut(duration: 0.9).delay(Double(idx) * 0.12), value: barsVisible)
                                     }
                                 }.frame(height: 4)
-                                .accessibilityHidden(true)
+                                .accessibilityHidden(true) }
                             }
                             .accessibilityElement(children: .combine)
                             .padding(.vertical, 14)

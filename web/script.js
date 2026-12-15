@@ -76,17 +76,12 @@ function setActiveCase(id) {
   renderChecklist();
   renderTimeline();
   if (id === 'rcmp') {
-    renderLeverage();
     renderScaleBands();
   }
   const scriptEl = document.getElementById('scriptText');
   if (scriptEl) scriptEl.textContent = C().script;
 }
 
-// ===== LEVERAGE =====
-const LAWYER_LEVERAGE = { none:0, voicemail:5, emailed:15, callback:40, consulted:50, retained:180 };
-const BASELINE_PROJECTION = 400;
-const CEILING_PROJECTION  = 3000;
 
 let _lawyerStatuses = {}, _lawyerNotes = {}, _docs = []; // calls.js reads these and redraws on `temida-data`
 const STATUS_CYCLE = ['none','voicemail','emailed','callback','consulted','retained','declined'];
@@ -98,165 +93,6 @@ const dfmt = (d, o) => LOC() === 'pa' ? d.getDate() + ' ' + PA_M[d.getMonth()] +
 const fmtD = (iso, o) => dfmt(new Date(iso + 'T12:00:00'), o);
 const sl = st => tr(STATUS_LABEL[st]);
 const SC_COLOR = { green:'var(--good)', blue:'var(--info)', amber:'var(--warn)', red:'var(--danger)' };
-
-// Rolls up the case's projected leverage from three sources: completed checklist
-// items (each worth a fixed weight), plus lawyer-contact status chips read straight
-// from the DOM. Only one "retained" lawyer counts at full weight (dedup guard); any
-// additional non-retained statuses (contacted, replied, etc.) stack but are capped
-// at 80 total until an actual retainer exists, so status-chip spam can't inflate the
-// projection past what an unrepresented case realistically has. Total is clamped to
-// CEILING_PROJECTION regardless.
-function computeLeverage() {
-  const evidence = (CHECKLIST||[]).reduce((s,x) => s + (x.done ? x.lev : 0), 0);
-  let counselLev = 0, counselRetained = false;
-  document.querySelectorAll('.tag.status').forEach(chip => {
-    const st = chip.dataset.status;
-    if (st === 'retained') {
-      if (!counselRetained) { counselLev += LAWYER_LEVERAGE.retained; counselRetained = true; }
-    } else if (LAWYER_LEVERAGE[st]) {
-      counselLev += LAWYER_LEVERAGE[st];
-    }
-  });
-  if (!counselRetained) counselLev = Math.min(counselLev, 80);
-  const total = Math.min(CEILING_PROJECTION, BASELINE_PROJECTION + evidence + counselLev);
-  return { evidence, counselLev, counselRetained, total };
-}
-
-function renderLeverage() {
-  const el = document.getElementById('leverage-widget');
-  if (!el) return;
-  const { evidence, counselLev, counselRetained, total } = computeLeverage();
-  const delta = total - BASELINE_PROJECTION;
-  const pct = Math.min(100, ((total - BASELINE_PROJECTION) / (CEILING_PROJECTION - BASELINE_PROJECTION)) * 100);
-
-  const tlv = document.getElementById('triLiveVal');
-  if (tlv) {
-    tlv.textContent = '$' + total + 'k';
-    const tls = document.getElementById('triLiveSub');
-    if (tls) tls.textContent = delta > 0 ? '+$' + delta + 'k ' + tr('earned through leverage') : tr('baseline - no leverage yet');
-  }
-
-  pushSparkline(total);
-
-  const pendingItems = (CHECKLIST||[]).filter(x => !x.done).sort((a,b) => b.lev - a.lev).slice(0,3);
-  const counselLine = counselRetained ? '' :
-    '<div class="lev-row"><div class="lev-row-l"><div class="lev-dot"></div><div>' +
-    '<div class="lev-row-name">' + tr('Retain counsel') + '</div>' +
-    '<div class="lev-row-sub">' + tr('one signed retainer unlocks the biggest single step') + '</div>' +
-    '</div></div><div class="lev-row-amt tnum">+$' + LAWYER_LEVERAGE.retained + 'k</div></div>';
-
-  const pendingLines = pendingItems.map(it =>
-    '<div class="lev-row" data-cl="' + it.i + '">' +
-    '<div class="lev-row-l"><div class="lev-dot"></div><div>' +
-    '<div class="lev-row-name">' + it.label + '</div>' +
-    '<div class="lev-row-sub">' + tr(it.pri === 'now' ? 'Priority - immediate' : 'Soon - pre-retainer') + '</div>' +
-    '</div></div><div class="lev-row-amt tnum">+$' + it.lev + 'k</div></div>'
-  ).join('');
-
-  el.innerHTML =
-    '<div class="section-hd"><div class="lbl"><b>' + tr('Settlement leverage') + '</b> - ' + tr('live projection') + '</div><div class="hint">' + tr('complete actions to move projection') + '</div></div>' +
-    '<div class="lev-card">' +
-    '<div class="lev-tot">' +
-    '<div class="lev-tot-l">' +
-    '<div class="lev-tot-lbl">' + tr('Projected settlement today') + '</div>' +
-    '<div class="lev-tot-val tnum" id="levTotVal">$' + total + 'k</div>' +
-    '<div class="lev-tot-delta">' +
-    '<span class="lev-delta-pill">+$' + delta + 'k ' + tr('vs baseline') + '</span>' +
-    '<span class="lev-tot-sub">' + tr('baseline') + ' $' + BASELINE_PROJECTION + 'k - ' + tr('trial ceiling') + ' $' + (CEILING_PROJECTION/1000).toFixed(2) + 'M</span>' +
-    '</div></div>' +
-    '<div class="lev-tot-r"><div class="lev-breakdown">' +
-    '<div class="lev-bd-row"><span>' + tr('Baseline') + '</span><span class="tnum">$' + BASELINE_PROJECTION + 'k</span></div>' +
-    '<div class="lev-bd-row"><span>' + tr('Evidence built') + '</span><span class="tnum lev-pos">+$' + evidence + 'k</span></div>' +
-    '<div class="lev-bd-row"><span>' + tr('Counsel posture') + '</span><span class="tnum lev-pos">+$' + counselLev + 'k</span></div>' +
-    '</div></div></div>' +
-    '<div class="lev-bar">' +
-    '<div class="lev-bar-track"></div>' +
-    '<div class="lev-bar-fill" style="width:' + pct + '%"></div>' +
-    '<div class="lev-bar-marker" style="left:' + pct + '%"></div>' +
-    '<span class="lev-bar-val" style="left:clamp(28px,' + pct + '%,calc(100% - 28px))">$' + total + 'k</span>' +
-    '<div class="lev-bar-anchors"><span>' + tr('Baseline') + '</span><span>' + tr('Ceiling') + '</span></div>' +
-    '</div></div>' +
-    '<div class="lev-list"><div class="lev-list-hd">' + tr('Top levers not yet pulled') + '</div>' +
-    counselLine + pendingLines + '</div>';
-
-  const pill = document.getElementById('pillVal');
-  if (pill) pill.textContent = '$' + total + 'k';
-
-  renderTrajectory(total);
-}
-
-function pushSparkline(v) {
-  const KEY = 'brief.v3.spark';
-  let hist = JSON.parse(localStorage.getItem(KEY) || '[]');
-  if (hist.length === 0) hist.push(BASELINE_PROJECTION, v);
-  else if (hist[hist.length-1] !== v) hist.push(v);
-  if (hist.length > 16) hist = hist.slice(-16);
-  localStorage.setItem(KEY, JSON.stringify(hist));
-  drawSparkline(hist);
-}
-
-function drawSparkline(hist) {
-  const svg = document.getElementById('pillSpark');
-  if (!svg || hist.length < 2) return;
-  const W = 36, H = 12, min = Math.min(...hist), max = Math.max(...hist), rng = max - min || 1;
-  const pts = hist.map((v,i) => (i/(hist.length-1)*W).toFixed(1) + ',' + (H-2-(v-min)/rng*(H-4)).toFixed(1)).join(' ');
-  svg.querySelector('polyline').setAttribute('points', pts);
-}
-
-function renderTrajectory(currentTotal) {
-  const el = document.getElementById('trajectory');
-  if (!el) return;
-  const steps = [
-    { lbl:tr('Today'),       val:currentTotal,                                           delta:0,   kind:'now' },
-    { lbl:'+ ' + tr('Retain counsel'), val:Math.min(CEILING_PROJECTION, currentTotal+180),          delta:180, kind:'next' },
-    { lbl:'+ ' + tr('Top 5 evidence'), val:Math.min(CEILING_PROJECTION, currentTotal+180+295),      delta:295, kind:'next' },
-    { lbl:'+ ' + tr('Claim filed'), val:Math.min(CEILING_PROJECTION, currentTotal+180+295+100),  delta:100, kind:'next' },
-    { lbl:tr('Trial-ready'), val:CEILING_PROJECTION,                                      delta:0,   kind:'ceiling' },
-  ];
-  const details = [
-    { l:tr('Where you stand today'),    m:'Current projection of $' + currentTotal + 'k based on completed evidence and counsel posture.', v:'$' + currentTotal + 'k' },
-    { l:tr('Retain counsel'),           m:'A signed retainer changes how the other side responds.', v:'+$180k' },
-    { l:tr('Complete top 5 evidence'),  m:'The five evidence items with the most leverage, from the checklist.', v:'+$295k' },
-    { l:tr('Claim filed'),              m:'Filing turns negotiation into a live court process with deadlines on both sides.', v:'+$100k' },
-    { l:tr('Trial-ready evidence'),     m:'Full pleadings and expert reports. A trial is now a credible step.', v:'$' + CEILING_PROJECTION/1000 + 'M ' + tr('ceiling') },
-  ];
-
-  const stepsHtml = steps.map((s,i) => {
-    const left = (i / (steps.length-1)) * 100;
-    return '<div class="traj-step ' + (s.kind==='now'?'now':'') + '" data-i="' + i + '" style="left:' + left + '%">' +
-      '<div class="val">$' + s.val + 'k</div>' +
-      (s.delta > 0 ? '<div class="traj-delta">+$' + s.delta + 'k</div>' : '') +
-      '<div class="dot"></div><div class="lbl">' + s.lbl + '</div></div>';
-  }).join('');
-
-  el.innerHTML =
-    '<div class="section-hd"><div class="lbl"><b>' + tr('Trajectory') + '</b> - ' + tr('what each next move adds') + '</div><div class="hint">' + tr('tap a step to focus') + '</div></div>' +
-    '<div class="traj-card" tabindex="0">' +
-    '<div class="traj-track" id="trajTrack"><div class="traj-line"></div>' + stepsHtml + '</div>' +
-    '<div class="traj-detail">' +
-    '<div class="det-l" id="trajDetailLbl">' + tr('Focus') + '</div>' +
-    '<div class="det-m" id="trajDetailMsg">' + details[1].m + '</div>' +
-    '<div class="det-r" id="trajDetailVal">' + details[1].v + '</div>' +
-    '</div></div>';
-
-  el.querySelectorAll('.traj-step').forEach(step => {
-    step.addEventListener('click', () => {
-      const i = parseInt(step.dataset.i);
-      document.getElementById('trajDetailLbl').textContent = details[i].l;
-      document.getElementById('trajDetailMsg').textContent = details[i].m;
-      document.getElementById('trajDetailVal').textContent = details[i].v;
-      el.querySelectorAll('.traj-step').forEach(s => s.classList.remove('focus'));
-      step.classList.add('focus');
-      const pv = Math.min(100, ((steps[i].val - BASELINE_PROJECTION) / (CEILING_PROJECTION - BASELINE_PROJECTION)) * 100);
-      const fill = document.querySelector('.lev-bar-fill'), marker = document.querySelector('.lev-bar-marker');
-      if (fill) fill.style.width = pv + '%';
-      if (marker) marker.style.left = pv + '%';
-      clearTimeout(window.__trajT);
-      if (i !== 0) window.__trajT = setTimeout(renderLeverage, 2400);
-      else renderLeverage();
-    });
-  });
-}
 
 // ===== RENDER =====
 
@@ -345,14 +181,14 @@ function renderScenarios() {
     left.appendChild(name); left.appendChild(desc);
     const right = document.createElement('div'); right.className = 'scen-right';
     const amt = document.createElement('div'); amt.className = 'scen-amt tnum'; amt.style.color = SC_COLOR[s.color] || s.color; amt.textContent = s.amt;
-    const pct = document.createElement('div'); pct.className = 'scen-pct'; pct.textContent = s.pct + '% ' + tr('probability');
+    const pct = document.createElement('div'); pct.className = 'scen-pct'; if (s.pct) pct.textContent = s.pct + '% ' + tr('probability'); // 0 means nobody has given real odds
     right.appendChild(amt); right.appendChild(pct);
     row.appendChild(left); row.appendChild(right);
     const barTrack = document.createElement('div'); barTrack.className = 'bar-track';
     const barFill = document.createElement('div'); barFill.className = 'bar-fill';
     barFill.style.width = s.pct + '%'; barFill.style.background = s.color;
     barTrack.appendChild(barFill);
-    d.appendChild(row); d.appendChild(barTrack);
+    d.appendChild(row); if (s.pct) d.appendChild(barTrack);
     c.appendChild(d);
   });
 }
@@ -479,7 +315,6 @@ function renderLawyers() {
       chip.textContent = sl(next);
       _lawyerStatuses[L.id] = next;
       if (_userId && webActiveCase === 'rcmp') _sb.from('brief_lawyer_status').upsert({ user_id:_userId, lawyer_id:L.id, status:next });
-      if (webActiveCase === 'rcmp') renderLeverage();
     });
   });
 }
@@ -592,7 +427,7 @@ function renderChecklist() {
 renderChecklist();
 
 // Single write path for a checklist item -- the row click and the WebMCP tool
-// both land here, so persistence and the leverage recompute can't drift.
+// both land here, so persistence can't drift.
 function setChecklistItem(index, done) {
   const cl = getActiveChecklist();
   const it = cl.find(x => String(x.i) === String(index));
@@ -604,7 +439,6 @@ function setChecklistItem(index, done) {
   localStorage.setItem(store, JSON.stringify(s));
   if (_userId && webActiveCase === 'rcmp') _sb.from('brief_checklist').upsert({ user_id:_userId, item_index:parseInt(it.i), completed:it.done });
   updateClProg();
-  if (webActiveCase === 'rcmp') renderLeverage();
   return { index: it.i, label: it.label, done: it.done };
 }
 
@@ -787,7 +621,6 @@ function loadChecklistFromDB() {
       if (lev) lev.classList.toggle('done', it.done);
     });
     updateClProg();
-    if (webActiveCase === 'rcmp') renderLeverage();
     document.body.dataset.ready = '1';
   });
 }
@@ -806,7 +639,6 @@ function loadLawyerStatusFromDB() {
       chip.className = 'tag status ' + status;
       chip.textContent = sl(status);
     });
-    if (webActiveCase === 'rcmp') renderLeverage();
   });
 }
 
@@ -815,7 +647,6 @@ function initData() {
   loadLawyerStatusFromDB();
 }
 
-renderLeverage();
 
 // ===== Deep links =====
 // ?case=<key> selects the active case on load; any key in the CASES registry works.
@@ -832,8 +663,7 @@ renderLeverage();
 // delete surface exists here, deliberately.
 window.briefCases = CASES;
 window.briefActiveCase = () => webActiveCase;
-window.briefChecklist = () => getActiveChecklist().map(({ i, label, lev, pri, done }) => ({ index: i, label, leverage: lev, priority: pri, done: !!done }));
-window.briefLeverage = computeLeverage;
+window.briefChecklist = () => getActiveChecklist().map(({ i, label, pri, done }) => ({ index: i, label, priority: pri, done: !!done }));
 window.briefSetChecklistItem = (index, done) => {
   const result = setChecklistItem(index, done);
   if (!result.error) renderChecklist(); // no cursor to disturb when a tool did it
@@ -842,7 +672,7 @@ window.briefSetChecklistItem = (index, done) => {
 window.briefOpenCase = setActiveCase;
 window.briefRefresh = async () => { await fetchCaseData(); setActiveCase(webActiveCase); }; // author.js after a save
 
-document.body.appendChild(Object.assign(document.createElement('script'), { src: 'webmcp.js?v=2' }));
+document.body.appendChild(Object.assign(document.createElement('script'), { src: 'webmcp.js?v=3' }));
 document.body.appendChild(Object.assign(document.createElement('script'), { src: 'author.js?v=10' }));
 document.body.appendChild(Object.assign(document.createElement('script'), { src: 'law.js?v=1' }));
 document.body.appendChild(Object.assign(document.createElement('script'), { src: 'calls.js?v=1' }));
@@ -865,7 +695,7 @@ function retranslate() {
   document.querySelectorAll('.fit-dots[data-fit]').forEach(e => { e.title = tr('Case fit') + ' ' + e.dataset.fit + '/5'; });
   renderGrounds('grounds-case', ''); renderGrounds('grounds-money', '2');
   renderScenarios();
-  if (webActiveCase === 'rcmp') { renderScaleBands(); renderLeverage(); }
+  if (webActiveCase === 'rcmp') renderScaleBands();
 }
 document.addEventListener('themis-lang', retranslate);
 labelFields();
