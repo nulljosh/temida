@@ -19,7 +19,7 @@ Never push history from the private repo `temida-private`.
 
 ## Deploy
 - Web: `web/deploy.sh` uploads to the Cloudflare Pages project `themis`. A push deploys nothing. Bump `?v=` on changed assets and add new files to `PUBLISH`.
-- Apps: App Store id 6787857503. If `asc` hangs, set `ASC_BYPASS_KEYCHAIN=1`; on the iMac leave it unset.
+- Apps: run the `app store` workflow (`gh workflow run appstore.yml`) to sign and upload both; then create the version and submit with `asc`. App Store id 6787857503. If `asc` hangs, set `ASC_BYPASS_KEYCHAIN=1`; on the iMac leave it unset.
 
 ## Keep
 - Old names stay: bundle id `com.nulljosh.brief`, URL scheme `litigate://`.
