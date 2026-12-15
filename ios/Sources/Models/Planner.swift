@@ -57,7 +57,26 @@ extension Color {
 /// Calendar only needs write-only access; Reminders has no write-only mode, so it asks for full access.
 @MainActor
 enum Planner {
-    private static let store = EKEventStore()
+    /// EventKit answers on its own thread. Asking from here, off the main actor, is what Swift 6 allows.
+    private struct Access: @unchecked Sendable {
+        let store = EKEventStore()
+
+        func reminders() async throws -> Bool {
+            #if os(macOS)
+            guard #available(macOS 14, *) else { return try await store.requestAccess(to: .reminder) }
+            #endif
+            return try await store.requestFullAccessToReminders()
+        }
+
+        func calendar() async throws -> Bool {
+            #if os(macOS)
+            guard #available(macOS 14, *) else { return try await store.requestAccess(to: .event) }
+            #endif
+            return try await store.requestWriteOnlyAccessToEvents()
+        }
+    }
+    private static let access = Access()
+    private static var store: EKEventStore { access.store }
 
     enum Failure: LocalizedError {
         case denied(String), noList(String)
@@ -86,20 +105,6 @@ enum Planner {
         return status == .fullAccess
     }
 
-    private static func askForReminders() async throws -> Bool {
-        #if os(macOS)
-        guard #available(macOS 14, *) else { return try await store.requestAccess(to: .reminder) }
-        #endif
-        return try await store.requestFullAccessToReminders()
-    }
-
-    private static func askForCalendar() async throws -> Bool {
-        #if os(macOS)
-        guard #available(macOS 14, *) else { return try await store.requestAccess(to: .event) }
-        #endif
-        return try await store.requestWriteOnlyAccessToEvents()
-    }
-
     static func follow(_ old: String, to new: String, title: String, notes: String?, due: Date) {
         guard let id = followed[old], canEditReminders,
               let reminder = store.calendarItem(withIdentifier: id) as? EKReminder else { return }
@@ -113,7 +118,7 @@ enum Planner {
     }
 
     static func remind(_ title: String, notes: String?, due: Date, follow key: String? = nil) async throws {
-        guard try await askForReminders() else { throw Failure.denied(String(localized: "Reminders")) }
+        guard try await access.reminders() else { throw Failure.denied(String(localized: "Reminders")) }
         guard let list = store.defaultCalendarForNewReminders() else { throw Failure.noList(String(localized: "Reminders")) }
         let reminder = EKReminder(eventStore: store)
         reminder.title = title
@@ -126,7 +131,7 @@ enum Planner {
     }
 
     static func schedule(_ title: String, notes: String?, start: Date, minutes: Int = 30) async throws {
-        guard try await askForCalendar() else { throw Failure.denied(String(localized: "Calendar")) }
+        guard try await access.calendar() else { throw Failure.denied(String(localized: "Calendar")) }
         guard let calendar = store.defaultCalendarForNewEvents else { throw Failure.noList(String(localized: "Calendar")) }
         let event = EKEvent(eventStore: store)
         event.title = title

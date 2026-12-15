@@ -1,11 +1,12 @@
 // Decodes a real brief with the app's own model code, so a data shape the native apps cannot read
 // fails here instead of silently emptying a screen. The data never lives in the repo:
 //   python3 ~/.claude/skills/brief/pull.py /tmp/x/brief.json
-//   cp tools/decode-check.swift /tmp/x/main.swift && swiftc -swift-version 5 -o /tmp/x/check /tmp/x/main.swift ios/Sources/Models/{CaseData,CaseDataMapper,ChecklistIndex,NativeFragments,FamilyCaseData,MuniCaseData,BylawCaseData}.swift && /tmp/x/check /tmp/x/brief.json
+//   cp tools/decode-check.swift /tmp/x/main.swift && swiftc -swift-version 5 -o /tmp/x/check /tmp/x/main.swift ios/Sources/Models/{CaseData,CaseDataMapper,ChecklistIndex,NativeFragments,FamilyCaseData,MuniCaseData,BylawCaseData,BriefPDF,Limitation,Planner}.swift && /tmp/x/check /tmp/x/brief.json
 import Foundation
 
-let file = URL(fileURLWithPath: CommandLine.arguments[1])
-let root = try JSONSerialization.jsonObject(with: Data(contentsOf: file)) as! [String: Any]
+let file = CommandLine.arguments[1] // "-" reads standard input, so a private case never touches the disk
+let input = try file == "-" ? FileHandle.standardInput.readDataToEndOfFile() : Data(contentsOf: URL(fileURLWithPath: file))
+let root = try JSONSerialization.jsonObject(with: input) as! [String: Any]
 let rows = root["brief_data"] as! [[String: Any]]
 func value(_ key: String) throws -> Data {
     guard let v = rows.first(where: { $0["key"] as? String == key })?["value"] else { throw CocoaError(.fileReadCorruptFile) }

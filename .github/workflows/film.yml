@@ -6,9 +6,6 @@ on:
     branches: [film]
 permissions:
   contents: read
-concurrency:
-  group: film-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
   iphone:
     runs-on: macos-15
@@ -59,3 +56,22 @@ jobs:
           xcodegen
           xcodebuild build -quiet -scheme Temida -configuration Release -destination "generic/platform=macOS" -derivedDataPath build COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= CODE_SIGN_ENTITLEMENTS= > build.log 2>&1 || { grep -E 'error:' build.log | sort -u | head -30; tail -5 build.log; exit 1; }
           lipo -archs build/Build/Products/Release/Temida.app/Contents/MacOS/Temida
+      - name: Pictures
+        run: |
+          xcodebuild build -quiet -scheme Temida -configuration Debug -destination "platform=macOS" -derivedDataPath build COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= CODE_SIGN_ENTITLEMENTS= > debug.log 2>&1 || { grep -E 'error:' debug.log | sort -u | head; exit 1; }
+          cat > win.swift <<'S'
+          import CoreGraphics
+          let pid = Int(CommandLine.arguments[1])!
+          let all = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as! [[String: Any]]
+          let mine = all.filter { $0["kCGWindowOwnerPID"] as? Int == pid && $0["kCGWindowLayer"] as? Int == 0 }
+          print(mine.first?["kCGWindowNumber"] ?? "")
+          S
+          swiftc win.swift -o win; mkdir -p shots; A="$PWD/build/Build/Products/Debug/Temida.app/Contents/MacOS/Temida"
+          for t in Light Dark; do for tab in case next money documents actions profile signin; do
+            if [ $tab = signin ]; then set --; else set -- -demoJSON "$(cat ../tools/demo-brief.json)"; fi
+            "$A" "$@" -tab $tab -AppleInterfaceStyle $t -ApplePersistenceIgnoreState YES -qa UITEST_x > /dev/null 2>&1 & P=$!
+            sleep 7; W=$(./win $P); [ -n "$W" ] && screencapture -x -o -l "$W" "shots/mac-$tab-$t.png" || echo "no window: $tab $t"; kill $P; wait $P 2>/dev/null || true
+          done; done; ls -la shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: mac, path: macos/shots }
