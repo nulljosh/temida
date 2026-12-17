@@ -28,3 +28,7 @@ From the App Store screens of ProSe, Clio for Clients, Rocket Lawyer, CaseFleet 
 | Search public case law and save a case to the file | none of them | M | Open |
 
 Not copying: a chatbot with a person's name, lawyer messaging, odds of winning.
+
+## Ingested 2026-12-17
+- [ ] (Note "Temida") Landing page footer icon is blurry.
+- [ ] (Note "Temida") Web app. (No detail given. Question: build one, or fix the current one?)
