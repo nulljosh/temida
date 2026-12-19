@@ -59,16 +59,35 @@ final class API {
         email = s.user.email
     }
 
-    /// Renews the session with the saved refresh token. False means sign in again.
+    private var renewing: Task<Bool, Never>?
+    var hasSavedSession: Bool { Self.keychain() != nil }
+
+    /// Renews the session with the saved refresh token, which works once, so calls that arrive together
+    /// share one renewal. False with `hasSavedSession` still true means try later, not sign in again.
     func refresh() async -> Bool {
+        if let renewing { return await renewing.value }
+        let task = Task { await renew() }
+        renewing = task
+        defer { renewing = nil }
+        return await task.value
+    }
+
+    private func renew() async -> Bool {
         guard let token = Self.keychain() else { return false }
-        guard let d = try? await call("POST", "/auth/token?grant_type=refresh_token",
-                                      json: try body(["refresh_token": token]), authed: false),
-              (try? start(d)) != nil else {
-            Self.keychain(set: nil); userId = nil; access = nil; email = nil
+        do {
+            try start(await call("POST", "/auth/token?grant_type=refresh_token",
+                                 json: try body(["refresh_token": token]), authed: false))
+            return true
+        } catch {
+            // Only a refusal forgets the login. Being offline, or the server having a bad minute, must not.
+            if Self.isRefusal(error) { Self.keychain(set: nil); userId = nil; access = nil; email = nil }
             return false
         }
-        return true
+    }
+
+    static func isRefusal(_ error: Error) -> Bool {
+        let e = error as NSError
+        return e.domain == "Temida" && [400, 401, 403].contains(e.code)
     }
 
     func signIn(email: String, password: String) async throws {
@@ -95,7 +114,8 @@ final class API {
     }
 
     func signOut() async {
-        if access != nil { _ = try? await call("POST", "/auth/logout", json: try? body([:])) }
+        // Naming this session keeps the account signed in on other devices.
+        if access != nil { _ = try? await call("POST", "/auth/logout", json: try? body(Self.keychain().map { ["refresh_token": $0] } ?? [:])) }
         userId = nil; access = nil; email = nil
         Self.keychain(set: nil)
     }

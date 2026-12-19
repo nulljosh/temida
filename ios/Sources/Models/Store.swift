@@ -113,6 +113,7 @@ final class Store: ObservableObject {
         } else {
             needsSignIn = true
             biometricLocked = false
+            if api.hasSavedSession { signInNotice = String(localized: "Can't reach Temida right now. Your login is saved, so open the app again when you're back online.") }
         }
         let rest = 0.9 - Date().timeIntervalSince(started) // let the splash animation finish
         if showSplash, rest > 0 { try? await Task.sleep(for: .seconds(rest)) }
