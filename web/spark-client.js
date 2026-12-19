@@ -17,12 +17,22 @@ function createClient(url, _anonKey, opts = {}) {
   const expired = () => !session || (JSON.parse(atob(session.access_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp - 30) * 1000 < Date.now();
 
   let refreshing = null;
+  // Each refresh token works once and every tab shares one saved session. So one tab renews at a time,
+  // a tab that comes second takes the session the first one saved, and only a refusal from the API
+  // signs anyone out. Being offline doesn't.
+  const fromOtherTab = () => { try { const s = JSON.parse(store.getItem(KEY)); return s?.refresh_token && s.refresh_token !== session?.refresh_token ? s : null; } catch { return null; } };
+  const oneTab = (fn) => (globalThis.navigator?.locks ? navigator.locks.request(KEY, fn) : fn());
+  async function renew() {
+    session = fromOtherTab() ?? session;
+    if (!expired()) return emit("TOKEN_REFRESHED");
+    const r = await raw("POST", "/auth/token?grant_type=refresh_token", { refresh_token: session.refresh_token }, false);
+    if (!r.error) return save(r.data, "TOKEN_REFRESHED");
+    if (![400, 401, 403].includes(r.error.status)) return;
+    const newer = fromOtherTab();
+    if (newer) session = newer; else save(null, "SIGNED_OUT");
+  }
   async function fresh() {
-    if (session && expired()) {
-      refreshing ??= raw("POST", "/auth/token?grant_type=refresh_token", { refresh_token: session.refresh_token }, false)
-        .then((r) => { r.error ? save(null, "SIGNED_OUT") : save(r.data, "TOKEN_REFRESHED"); }).finally(() => { refreshing = null; });
-      await refreshing;
-    }
+    if (session && expired()) await (refreshing ??= oneTab(renew).finally(() => { refreshing = null; }));
     return session?.access_token;
   }
   async function raw(method, path, body, authed = true, headers = {}) {
@@ -68,8 +78,8 @@ function createClient(url, _anonKey, opts = {}) {
       if (!r.error && session) save({ ...session, user: r.data }, "USER_UPDATED");
       return r.error ? r : { data: { user: r.data }, error: null };
     },
-    // The API's logout ends every session the account has. { scope: "local" } forgets this browser only.
-    async signOut(o = {}) { if (session && o.scope !== "local") await raw("POST", "/auth/logout", {}); save(null, "SIGNED_OUT"); return { error: null }; },
+    // Naming the refresh token ends this session only; without it the API ends every session the account has.
+    async signOut(o = {}) { if (session && o.scope !== "local") await raw("POST", "/auth/logout", { refresh_token: session.refresh_token }); save(null, "SIGNED_OUT"); return { error: null }; },
     async deleteAccount() { const r = await raw("DELETE", "/auth/user"); if (!r.error) save(null, "SIGNED_OUT"); return r; },
   };
 
