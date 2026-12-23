@@ -119,6 +119,27 @@ final class Store: ObservableObject {
         if showSplash, rest > 0 { try? await Task.sleep(for: .seconds(rest)) }
     }
 
+    /// A launch with no connection lands on sign-in with the login still saved, so try it again on
+    /// coming back to the app. Nothing on screen changes unless it works.
+    @MainActor func retrySavedSession() async {
+        guard !launching, needsSignIn, api.hasSavedSession else { return }
+        guard await api.refresh() else {
+            if !api.hasSavedSession { signInNotice = nil } // refused: the login is no longer saved
+            return
+        }
+        guard needsSignIn else { return } // signed in by hand while this was waiting
+        launching = true
+        needsSignIn = false
+        signInNotice = nil
+        #if os(iOS)
+        biometricLocked = true // same Face ID check as a normal launch
+        #endif
+        async let load: Void = loadAll()
+        await authenticateWithBiometrics()
+        await load
+        launching = false
+    }
+
     /// Every successful sign-in path ends here.
     @MainActor private func signedIn() async {
         launching = true

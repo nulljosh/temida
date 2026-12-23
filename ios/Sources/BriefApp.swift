@@ -24,6 +24,7 @@ struct BriefApp: App {
             .task { await store.checkSession() }
             .onChange(of: scenePhase) { _, new in
                 if new == .background { store.biometricLocked = true }
+                if new == .active { Task { await store.retrySavedSession() } }
             }
             .animation(.easeInOut(duration: 0.35), value: store.launching)
             .overlay { if !store.launching && !store.needsSignIn && !store.needsOnboarding { WhatsNewSheet() } }
