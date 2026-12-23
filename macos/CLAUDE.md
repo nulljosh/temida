@@ -37,6 +37,16 @@ QA shots without sign-in (Debug only): `Temida.app/Contents/MacOS/Temida -demoJS
 The app is sandboxed, so `-demoFile <path>` cannot read a path outside it. Pass `UITEST_x` as a value: a bare argument is read as a file to open and SwiftUI then opens no window.
 Bundle: `com.nulljosh.brief` | Team: `QMM486NPYC` | macOS 13.3+
 
+## Save test
+`UITests/Save.swift` and `save.yml` add, edit and remove facts through the app's window on the QA account, then sign in again and check what reads back. It takes over the screen for a few minutes, so run it when the Mac is free. On Xcode 15 add the first three overrides from Build.
+```
+cd macos && xcodegen -s save.yml -p .
+TEST_RUNNER_QA_EMAIL="$(sed -n 's/^QA_EMAIL=//p' ../.env.qa)" TEST_RUNNER_QA_PASSWORD="$(sed -n 's/^QA_PASSWORD=//p' ../.env.qa)" \
+  xcodebuild test -project Temida.xcodeproj -scheme Save -destination "platform=macOS" -derivedDataPath /tmp/temida-save \
+  CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= CODE_SIGN_ENTITLEMENTS=
+git checkout Temida.xcodeproj   # drop the test project; this also drops any edits of your own to it
+```
+
 ## Data sync
 Case facts, lawyers, and grounds are not edited in source — update the `brief_data`
 row (`key='cases'`) directly. `CaseData.swift`/`FamilyCaseData.swift`/`MuniCaseData.swift`/
