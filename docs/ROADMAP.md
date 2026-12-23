@@ -3,7 +3,6 @@
 Bugs and small tasks are in [GitHub issues](https://github.com/nulljosh/temida/issues). What shipped is in the [changelog](CHANGELOG.md).
 
 ## Next
-- Every account gets the full layout, not just the plain page (#1)
 - Mac save test through the app's own window (#7)
 - A full VoiceOver walk on a real device
 - Case-law search on the web and Mac

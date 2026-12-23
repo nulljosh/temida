@@ -75,6 +75,7 @@ function setActiveCase(id) {
   renderLawyers();
   renderChecklist();
   renderTimeline();
+  renderShell();
   if (id === 'rcmp') {
     renderScaleBands();
   }
@@ -202,19 +203,21 @@ function renderStack() {
   const heads = C().stack;
   const total = heads.reduce((s,h) => s + (stackMode==='strong'?h.high:h.low), 0);
   const max = Math.max(...heads.map(h => stackMode==='strong'?h.high:h.low));
-  document.getElementById('stackTot').textContent = '$' + (total/1000).toFixed(2) + 'M';
+  // Other accounts' claims are often small, so their total reads in thousands, not "$0.01M".
+  document.getElementById('stackTot').textContent = document.body.dataset.shell && total < 1000 ? '$' + +total.toFixed(3) + 'k' : '$' + (total/1000).toFixed(2) + 'M';
   heads.forEach(h => {
     const v = stackMode==='strong' ? h.high : h.low;
     const pct = (v/max)*100;
     const r = document.createElement('div'); r.className = 'stack-row';
-    const badge = document.createElement('div'); badge.className = 'badge g-' + h.grade; badge.textContent = h.grade;
+    const badge = document.createElement('div'); badge.className = 'badge g-' + h.grade; badge.textContent = h.grade || '';
+    if (!h.grade) badge.style.visibility = 'hidden'; // a figure nobody has graded
     const mid = document.createElement('div'); mid.className = 'mid';
     const info = document.createElement('div');
     const lbl = document.createElement('div'); lbl.className = 'label'; lbl.textContent = h.label;
     const sub = document.createElement('div'); sub.className = 'sub'; sub.textContent = h.sub;
     info.appendChild(lbl); info.appendChild(sub);
     const meter = document.createElement('div'); meter.className = 'meter';
-    const mFill = document.createElement('div'); mFill.style.width = pct.toFixed(1) + '%'; mFill.style.background = 'var(--grade-' + h.grade.toLowerCase() + ')';
+    const mFill = document.createElement('div'); mFill.style.width = pct.toFixed(1) + '%'; mFill.style.background = h.grade ? 'var(--grade-' + h.grade.toLowerCase() + ')' : 'var(--mid)';
     meter.appendChild(mFill); mid.appendChild(info); mid.appendChild(meter);
     const amtEl = document.createElement('div'); amtEl.className = 'amt tnum'; amtEl.textContent = '$' + (v<1000 ? v+'k' : (v/1000).toFixed(2)+'M');
     r.appendChild(badge); r.appendChild(mid); r.appendChild(amtEl);
@@ -389,9 +392,28 @@ function renderTimeline() {
     c.appendChild(d);
   });
 }
+// The plain page only: show Money when there are figures, and count down to the nearest dated deadline.
+function renderShell() {
+  const money = document.getElementById('shellMoney');
+  if (money) {
+    money.hidden = !C().stack.length && !C().scenarios.length;
+    document.getElementById('shellStack').hidden = !C().stack.length;
+  }
+  const clock = document.getElementById('shellClock');
+  if (!clock) return;
+  const today = new Date(); today.setHours(12, 0, 0, 0);
+  const left = t => Math.round((new Date(t.due + 'T12:00') - today) / 86400000);
+  const next = C().timeline.filter(t => t.due && t.state !== 'done' && left(t) >= 0).sort((a, b) => a.due.localeCompare(b.due))[0];
+  clock.hidden = !next;
+  if (!next) return;
+  const days = left(next);
+  document.getElementById('shellDays').textContent = days ? days + ' ' + tr(days === 1 ? 'day' : 'days') : tr('Today');
+  document.getElementById('shellDue').textContent = next.title + ' · ' + new Date(next.due + 'T12:00').toLocaleDateString(document.documentElement.lang || undefined, { dateStyle: 'medium' });
+}
 renderFacts();
 renderWitnesses();
 renderTimeline();
+renderShell();
 
 function renderChecklist() {
   const c = document.getElementById('checklist');
@@ -697,6 +719,7 @@ function retranslate() {
   document.querySelectorAll('.fit-dots[data-fit]').forEach(e => { e.title = tr('Case fit') + ' ' + e.dataset.fit + '/5'; });
   renderGrounds('grounds-case', ''); renderGrounds('grounds-money', '2');
   renderScenarios();
+  renderShell();
   if (webActiveCase === 'rcmp') renderScaleBands();
 }
 document.addEventListener('themis-lang', retranslate);

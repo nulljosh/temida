@@ -20,11 +20,17 @@ let _appLoaded = false;
 // own owner, and the API only returns your own rows.
 // Accounts without their own fragments row get this structure-only page: the brief's title and the
 // lists author.js can fill. No content lives here; script.js renders the cases row into it.
+// The clock and money sections stay hidden until the brief has a dated deadline or figures.
 const SHELL_SECTIONS = [['facts', 'Facts', 'facts'], ['grounds-case', 'Grounds', ''], ['witnesses', 'Witnesses', ''], ['timeline', 'Deadlines', 'timeline'], ['lawyers', 'Lawyers', '']];
+const SHELL_CLOCK = '<section class="clock" id="shellClock" hidden><div class="clock-hd"><span class="lbl">Next deadline</span><span class="days" id="shellDays"></span></div><p id="shellDue"></p></section>';
+const SHELL_MONEY = '<section class="shell-sec" id="shellMoney" hidden><div class="section-hd"><span class="lbl">Money</span></div><div id="scenarios"></div>'
+  + '<div id="shellStack"><div class="stack-toggle"><button type="button" data-m="strong">Strong</button><button type="button" data-m="low">Low</button></div>'
+  + '<div class="stack-tot"><div><div class="l-lbl">Total</div><div class="l-val tnum" id="stackTot"></div></div></div><div class="stack-rows" id="stackRows"></div></div></section>';
 const SHELL = {
   hero: '<h1 class="hero-title serif" id="briefTitle"></h1>',
-  main: SHELL_SECTIONS.map(([id, label, cls]) =>
-    `<section class="shell-sec"><div class="section-hd"><span class="lbl">${label}</span></div><div id="${id}" class="${cls}"></div></section>`).join(''),
+  main: SHELL_CLOCK + SHELL_SECTIONS.map(([id, label, cls]) =>
+    `<section class="shell-sec"><div class="section-hd"><span class="lbl">${label}</span></div><div id="${id}" class="${cls}"></div></section>`
+    + (id === 'grounds-case' ? SHELL_MONEY : '')).join(''),
 };
 function injectFragments(frag) {
   if (!frag) { document.body.dataset.shell = '1'; frag = SHELL; }
@@ -41,7 +47,7 @@ function loadApp() {
   window._sb = _client;
   window._userId = _uid;
   const s = document.createElement('script');
-  s.src = 'script.js?v=60';
+  s.src = 'script.js?v=61';
   document.body.appendChild(s);
 }
 

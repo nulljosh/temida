@@ -1,0 +1,20 @@
+# Adds the save test to the app project. Run by hand; see CLAUDE.md.
+include: [project.yml]
+targets:
+  Temida:
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.brief.savetest # test build only, so it never touches the installed app or its login
+  Save:
+    type: bundle.ui-testing
+    platform: macOS
+    sources: [UITests]
+    dependencies: [{ target: Temida }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.brief.save
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Save:
+    build: { targets: { Temida: all, Save: [test] } }
+    test: { targets: [Save], config: Debug }
