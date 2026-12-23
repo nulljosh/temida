@@ -28,6 +28,7 @@ Vanilla JS PWA for Temida. Live at temida.jaybulb.com (Cloudflare Pages project 
   `brief_data:cases` row, `CASES()` falls back to empty arrays (no crash), and `#emptyState` shows.
   An account with no `fragments` row gets the shell page from `auth.js` (`SHELL`): the brief's TITLE and empty
   Facts, Grounds, Witnesses, Deadlines and Lawyers lists, with the case tabs and owner status hidden (`body[data-shell]`).
+  It also has a countdown to the next dated deadline and a Money section (scenarios and totals), each hidden until the brief has something to show (`renderShell()`).
   The owner's layout keeps its fixed fact sheet and witness cards; `renderFacts()` and `renderWitnesses()` list only
   what those do not already show.
   Every render function returns early when its section is missing, so a layout without one still loads.
@@ -61,9 +62,9 @@ temp dir, injects `window.APP_CONFIG`, and calls `wrangler pages deploy`.
 
 ## Cache busting
 Bump the `?v=` on every CSS or JS file you change. Current values:
-- `index.html`: `tokens.css?v=5`, `style.css?v=93`, `hero.css?v=8`, `engrave.js?v=2`, `hero.js?v=4`, `i18n.js?v=20`, `auth.js?v=66`
-- `auth.js` appends `script.js?v=60`. Bump it there, not in `index.html`.
-- `script.js` appends `webmcp.js?v=3`, `author.js?v=10`, `law.js?v=1`, `calls.js?v=1`, `files.js?v=1` and `casefile.js?v=1`; `i18n.js` loads `i18n.json?v=18`, `law.js` loads `law.json?v=1`.
+- `index.html`: `tokens.css?v=5`, `style.css?v=93`, `hero.css?v=8`, `engrave.js?v=2`, `hero.js?v=4`, `i18n.js?v=21`, `auth.js?v=67`
+- `auth.js` appends `script.js?v=61`. Bump it there, not in `index.html`.
+- `script.js` appends `webmcp.js?v=3`, `author.js?v=10`, `law.js?v=1`, `calls.js?v=1`, `files.js?v=1` and `casefile.js?v=1`; `i18n.js` loads `i18n.json?v=19`, `law.js` loads `law.json?v=1`.
 
 `sw.js` has `CACHE = 'themis-v1'`. It is network-first, with the cache only as an offline fallback,
 so the name rarely needs a bump.
