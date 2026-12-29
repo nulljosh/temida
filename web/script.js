@@ -2,8 +2,8 @@
 // Auth, session and the private markup injection all happen in auth.js, which
 // appends this file only once the DOM shell is populated. So every top-level
 // render below can assume its nodes exist.
-// a damaged saved value reads as empty instead of stopping the page
-function stored(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }
+// a damaged saved value reads as empty instead of stopping the page; a copy is kept so the next save cannot destroy it
+function stored(k, d) { let raw = null; try { raw = localStorage.getItem(k); return JSON.parse(raw) ?? d; } catch { try { if (raw) localStorage.setItem(k + '.unreadable', raw); } catch {} return d; } }
 const _sb = window._sb || null;
 const _userId = window._userId || null;
 
