@@ -2,6 +2,8 @@
 // Auth, session and the private markup injection all happen in auth.js, which
 // appends this file only once the DOM shell is populated. So every top-level
 // render below can assume its nodes exist.
+// a damaged saved value reads as empty instead of stopping the page
+function stored(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }
 const _sb = window._sb || null;
 const _userId = window._userId || null;
 
@@ -421,7 +423,7 @@ function renderChecklist() {
   while (c.firstChild) c.removeChild(c.firstChild);
   const cl = getActiveChecklist();
   const store = getClStore();
-  const saved = JSON.parse(localStorage.getItem(store) || '{}');
+  const saved = stored(store, {});
   cl.forEach(it => { if (saved[it.i] !== undefined) it.done = saved[it.i]; });
   cl.sort((a, b) => (a.done === b.done) ? b.lev - a.lev : a.done ? 1 : -1);
   cl.forEach(it => {
@@ -456,7 +458,7 @@ function setChecklistItem(index, done) {
   if (!it) return { error: `No checklist item ${index}` };
   it.done = !!done;
   const store = getClStore();
-  const s = JSON.parse(localStorage.getItem(store) || '{}');
+  const s = stored(store, {});
   s[it.i] = it.done;
   localStorage.setItem(store, JSON.stringify(s));
   if (_userId && webActiveCase === 'rcmp') _sb.from('brief_checklist').upsert({ user_id:_userId, item_index:parseInt(it.i), completed:it.done });
@@ -489,7 +491,7 @@ function renderJournalEntries(entries) {
 
 const J_STORE = 'brief.v3.journal';
 (function(){
-  const saved = JSON.parse(localStorage.getItem(J_STORE) || '[]');
+  const saved = stored(J_STORE, []);
   const map = {};
   (JOURNAL_SEED || []).forEach(e => map[e.date] = e);
   saved.forEach(e => map[e.date] = e);
@@ -507,7 +509,7 @@ const J_STORE = 'brief.v3.journal';
   document.getElementById('jCancel').addEventListener('click', () => { form.classList.remove('open'); txtI.value = ''; });
   document.getElementById('jSave').addEventListener('click', () => {
     const txt = txtI.value.trim(); if (!txt) return;
-    const s = JSON.parse(localStorage.getItem(J_STORE) || '[]');
+    const s = stored(J_STORE, []);
     s.push({ date:dateI.value, text:txt });
     localStorage.setItem(J_STORE, JSON.stringify(s));
     const m = {};
