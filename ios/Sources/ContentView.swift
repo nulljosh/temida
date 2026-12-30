@@ -26,6 +26,11 @@ struct ContentView: View {
                 .tag(4)
         }
         .tint(.brandSlate)
+        #if os(iOS)
+        .onAppear { store.sendToWatch() }
+        .onChange(of: store.completedItems) { store.sendToWatch() }
+        .onChange(of: store.activeCase) { store.sendToWatch() }
+        #endif
         .id(store.revision)
         .sensoryFeedback(.selection, trigger: selectedTab)
         // a tap for one task ticked or unticked, not for the whole list arriving on load
