@@ -1,3 +1,4 @@
+import QuickLook
 import SwiftUI
 
 struct CaseTabView: View {
@@ -15,6 +16,8 @@ struct CaseTabView: View {
     }
     // v11: search the open case. Runs on the device only; nothing is sent anywhere.
     @State private var query = ""
+    @State private var pdf: URL?
+    @State private var pdfError: Int?
     private func hit(_ parts: String...) -> Bool { query.isEmpty || parts.contains { $0.localizedCaseInsensitiveContains(query) } }
     private var facts: [CaseFact] { allFacts.filter { hit($0.key, $0.value) } }
     private var witnesses: [Witness] { allWitnesses.filter { hit($0.name, $0.role, $0.statement) } }
@@ -93,14 +96,18 @@ struct CaseTabView: View {
             .toolbar {
             ToolbarItem(placement: .primaryAction) { AddToCaseMenu() }
             ToolbarItem(placement: .primaryAction) {
-                ShareLink(item: BriefPDF(title: pdfTitle, id: store.activeCase, facts: allFacts, witnesses: allWitnesses, grounds: allGrounds),
-                          preview: SharePreview("Brief")) { Label("Share as PDF", systemImage: "square.and.arrow.up") }
+                Button("Share as PDF", systemImage: "square.and.arrow.up") {
+                    do { pdf = try BriefPDF(title: pdfTitle, id: store.activeCase, facts: allFacts, witnesses: allWitnesses, grounds: allGrounds).write() }
+                    catch { pdfError = (error as NSError).code }
+                }
             }
             }
             .toolbarTitleMenu {
                 if CaseID.shown.count > 1 { Picker("Case", selection: Binding(get: { store.activeCase }, set: { store.activeCase = $0 })) { ForEach(CaseID.shown) { Text($0.title).tag($0) } } }
             }
             .navigationBarTitleDisplayMode(.large)
+            .quickLookPreview($pdf) // the finished pages, with the system's own share, print and save
+            .alert("Something went wrong (\(pdfError ?? 0))", isPresented: Binding(get: { pdfError != nil }, set: { if !$0 { pdfError = nil } })) {}
         }
     }
 

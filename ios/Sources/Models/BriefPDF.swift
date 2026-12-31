@@ -15,7 +15,7 @@ struct BriefPDF: Transferable {
     }
 
     func write() throws -> URL {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Brief.pdf")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Case file.pdf")
         var box = CGRect(x: 0, y: 0, width: 612, height: 792) // US Letter
         guard let ctx = CGContext(url as CFURL, mediaBox: &box, nil) else { throw CocoaError(.fileWriteUnknown) }
         let text = attributed

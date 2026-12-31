@@ -12,7 +12,7 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "1.2.0"
+    MARKETING_VERSION: "1.2.1"
     CURRENT_PROJECT_VERSION: "202610191430"
     # Universal: iPad was never excluded for a design reason, only never enabled.
     TARGETED_DEVICE_FAMILY: "1,2"

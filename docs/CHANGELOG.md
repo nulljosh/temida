@@ -1,5 +1,9 @@
 # Changelog: Temida
 
+## 1.2.1 - 2026-12-30
+- iPhone: Share as PDF opens the finished pages first, then you share, print or save them. If the PDF can't be made, the app says so.
+- The PDF from the iPhone and Mac apps now has the whole case: the parties, the summary, facts, deadlines, witnesses, grounds with their citations, and damages claimed. Risks, strategy and your journal stay out of it.
+
 ## 1.2.0 - 2026-12-15
 One version number from here on. The web had reached 11 while the App Store app was on 1.1, so everything now follows the App Store. Older headings below keep the numbers they had.
 
