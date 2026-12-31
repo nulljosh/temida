@@ -1,0 +1,40 @@
+{
+  "sourceLanguage" : "en",
+  "version" : "1.0",
+  "strings" : {
+    "Open Temida on your iPhone and your next steps show up here." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre Temida en tu iPhone y tus próximos pasos aparecerán aquí."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez Temida sur votre iPhone et vos prochaines étapes s’afficheront ici."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਆਪਣੇ iPhone ’ਤੇ Temida ਖੋਲ੍ਹੋ, ਤੁਹਾਡੇ ਅਗਲੇ ਕਦਮ ਇੱਥੇ ਦਿਸਣਗੇ।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 iPhone 上打开 Temida，接下来的步骤就会显示在这里。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 iPhone 上打開 Temida，接下來的步驟就會顯示在這裡。"
+          }
+        }
+      }
+    }
+  }
+}

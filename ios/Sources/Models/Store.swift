@@ -328,6 +328,7 @@ final class Store: ObservableObject {
         needsSignIn = true
         #if os(iOS)
         biometricLocked = true
+        WatchLink.shared.send(summary: "", rows: [])
         #endif
         authStep = .email
     }

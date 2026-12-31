@@ -20,6 +20,7 @@
 		26DE20D09FD3E62AAD9E689C /* DocumentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FEC5B199860AD73E675E74B /* DocumentsView.swift */; };
 		28CD35300831F81533B92229 /* BriefApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7AA33345A415D7CCE21559F /* BriefApp.swift */; };
 		2A1E40313979E8FDBCD66B5C /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B851AC1001DC857F85749FF1 /* Localizable.xcstrings */; };
+		2FE5B032E56FF53D6457DB13 /* WatchLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D65BE0DA91FC439A260752E /* WatchLink.swift */; };
 		394B93BCAF1A0AC2E019A056 /* CaseTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 087AB2C4A4A40D961A36180E /* CaseTabView.swift */; };
 		3B47F3F744644F75EC526864 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AB2CF1E29133E73B5856CD8 /* Store.swift */; };
 		3E6D4DFB6D360C9022F7CEA2 /* CallScriptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A92E2B6E3E576227CD36BF48 /* CallScriptView.swift */; };
@@ -33,12 +34,15 @@
 		58E85D487A2442763DF9D9EA /* WitnessCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0F908211E086A5C456A3EC0 /* WitnessCardView.swift */; };
 		5C1735E8A087481F065BC5FF /* WhatsNewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1C5D29DB0D578C0F5F690C9 /* WhatsNewSheet.swift */; };
 		661CFD390A69B6CE6AAC5947 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4ACF3BF14F4F8CBFBBBCE855 /* Assets.xcassets */; };
+		6E7DECF02940CED99349BB82 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = D98BE06C063EDFCAC936825D /* Localizable.xcstrings */; };
 		729CD331F87A1BCFD6B821F8 /* CaseDataMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 111F67B6353AB624E54CB66F /* CaseDataMapper.swift */; };
+		792FF9E41CB22527944575BE /* Store+Watch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D47099C5991A34671FFB4E /* Store+Watch.swift */; };
 		7B5713FF52C391FA7555DE1B /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A3B1A7CE0AEE69EFFE588D /* SignInView.swift */; };
 		815C1E88A9C21F3F8E013857 /* SectionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54DBFA31F41E4EB1BD65BA36 /* SectionCard.swift */; };
 		868C86EC60B2DFEB3FA135D5 /* View+Glass.swift in Sources */ = {isa = PBXBuildFile; fileRef = C04253BE3374939FD27564FD /* View+Glass.swift */; };
 		8B24A3A8CF8E087ED31DEB81 /* CaseData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7726D77C0CF473D3C435AC77 /* CaseData.swift */; };
 		91E090055D164223E5550C70 /* GroundRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F7A48859802C2C364E7B3D7 /* GroundRowView.swift */; };
+		92519F73D9A45045DFAD8AE1 /* TemidaWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 354487D8FC85DE3A1CC4FF14 /* TemidaWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		9490582CD0370E3CB31615DB /* CaseLawView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40F03FC849B17D80EDB8F884 /* CaseLawView.swift */; };
 		955197C7A7906F4C28B17A7C /* ActionsTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D30C699541C910FAC06093D7 /* ActionsTabView.swift */; };
 		980972283EB61974C16902FD /* BylawCaseData.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE35D9A17F3CFADB0ADEB1CE /* BylawCaseData.swift */; };
@@ -50,18 +54,45 @@
 		A17E79DF63C73CDF10C8DA52 /* CallsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0938EC456B61FA2171E3D18 /* CallsView.swift */; };
 		A835398F812594AAC0119B26 /* CallToMake.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D46CB1942876C940DA2F569 /* CallToMake.swift */; };
 		AD2647C823D292833B39A345 /* CaseLawDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13025ECB63BCA60B5C42D41E /* CaseLawDetailView.swift */; };
+		BF20422C5E8E3EA1FFF5D0BC /* TemidaWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBF2935A54AB54563069DA29 /* TemidaWatchApp.swift */; };
 		C150A503F9A485D91EAAB632 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 51875AAA7BDAC4E46BDB31C6 /* InfoPlist.xcstrings */; };
+		C7122F2A3F1897B7E7A57371 /* Glance.swift in Sources */ = {isa = PBXBuildFile; fileRef = D60A80B8C15DCF773A6F6AEA /* Glance.swift */; };
 		C934F7DFD7F028F7F5C3C1EE /* API.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08602ACA9550B1A2D182688D /* API.swift */; };
 		CB5A2F7227C2F18639F4F1C9 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CFB028BD318054B3ACFC605 /* ProfileView.swift */; };
 		D35D53834AA3D7F7E4BCBC7C /* Store+AppleNonce.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9B9AAFE835D5C993F3A9A82 /* Store+AppleNonce.swift */; };
 		D8B97893554D248E9E0CB516 /* Store+Authoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40CE8AE04DE6DC4CA35133DB /* Store+Authoring.swift */; };
 		DAA12FCBDE7167719E47D61C /* ValueBeltView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 703CDC8DDCC5DDC58A6B9CC0 /* ValueBeltView.swift */; };
 		E09476E71089A185BD2E7FE1 /* Spacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 149C1F776067C58E9CB4C5A1 /* Spacing.swift */; };
+		E8DBB5D8D9D05A6CFA15A344 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2F73D47175935E775E6F6B07 /* Assets.xcassets */; };
 		E9E298058F3C1F8D2A44CFC9 /* CanLIIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4783D42556DCC7937FF51AA2 /* CanLIIClient.swift */; };
 		ECDC0DDC500865B30D813604 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9B87A2342470BF701D407A2 /* ContentView.swift */; };
 		F72B8F03336FF530F26D3749 /* ChecklistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB1904EFAE5E3C6CDA4B2CF4 /* ChecklistView.swift */; };
 		F9E04602F1BFDE40AFC03FF3 /* CoverHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F60B9F2F54FD3EBC326C635 /* CoverHeaderView.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A0BFDF17EE844C428A0E27C2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A68F3E1FAC5982694C0E14F5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9838AFCE1C8F73AF4C4FBDC3;
+			remoteInfo = TemidaWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B7976A9631A3E97C4BF3CFFB /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				92519F73D9A45045DFAD8AE1 /* TemidaWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		03207231E653110D3A18E0C3 /* Engraving.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engraving.swift; sourceTree = "<group>"; };
@@ -80,6 +111,8 @@
 		28A3B1A7CE0AEE69EFFE588D /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
 		291C5FC67EE346CA1EACCD76 /* NoticeCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoticeCardView.swift; sourceTree = "<group>"; };
 		2CFB028BD318054B3ACFC605 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		2F73D47175935E775E6F6B07 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		354487D8FC85DE3A1CC4FF14 /* TemidaWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TemidaWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		40CE8AE04DE6DC4CA35133DB /* Store+Authoring.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Store+Authoring.swift"; sourceTree = "<group>"; };
 		40F03FC849B17D80EDB8F884 /* CaseLawView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaseLawView.swift; sourceTree = "<group>"; };
 		4783D42556DCC7937FF51AA2 /* CanLIIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanLIIClient.swift; sourceTree = "<group>"; };
@@ -92,12 +125,14 @@
 		54DBFA31F41E4EB1BD65BA36 /* SectionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionCard.swift; sourceTree = "<group>"; };
 		557578960B5A26DBEF0EEE29 /* LimitationBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LimitationBannerView.swift; sourceTree = "<group>"; };
 		586C464B5CFAFECE75BEA82C /* ChecklistIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChecklistIndex.swift; sourceTree = "<group>"; };
+		5D65BE0DA91FC439A260752E /* WatchLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchLink.swift; sourceTree = "<group>"; };
 		703CDC8DDCC5DDC58A6B9CC0 /* ValueBeltView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValueBeltView.swift; sourceTree = "<group>"; };
 		73FE1EB0FA23B531057F5761 /* MuniCaseData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MuniCaseData.swift; sourceTree = "<group>"; };
 		75F1E143794C04DF9A680F50 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		7726D77C0CF473D3C435AC77 /* CaseData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaseData.swift; sourceTree = "<group>"; };
 		7ECDD6A2C0F886F61EA0A661 /* LawyerCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LawyerCardView.swift; sourceTree = "<group>"; };
 		8CE3CE5F0ECC84B75E51DF1D /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		94D47099C5991A34671FFB4E /* Store+Watch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Store+Watch.swift"; sourceTree = "<group>"; };
 		9699576164ED97E7EB3C5DD6 /* BriefPDF.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BriefPDF.swift; sourceTree = "<group>"; };
 		A19775CEA35F5425527E7415 /* MoneyTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoneyTabView.swift; sourceTree = "<group>"; };
 		A2225A5DA530BC81879DA9C3 /* NextStepsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextStepsView.swift; sourceTree = "<group>"; };
@@ -112,9 +147,12 @@
 		C9B9AAFE835D5C993F3A9A82 /* Store+AppleNonce.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Store+AppleNonce.swift"; sourceTree = "<group>"; };
 		D0F908211E086A5C456A3EC0 /* WitnessCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WitnessCardView.swift; sourceTree = "<group>"; };
 		D30C699541C910FAC06093D7 /* ActionsTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionsTabView.swift; sourceTree = "<group>"; };
+		D60A80B8C15DCF773A6F6AEA /* Glance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glance.swift; sourceTree = "<group>"; };
 		D6D2FF5DAB2D788DFDC44619 /* DocumentsTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentsTabView.swift; sourceTree = "<group>"; };
 		D933D2EADFD9A2FE3667F061 /* JournalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalView.swift; sourceTree = "<group>"; };
+		D98BE06C063EDFCAC936825D /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		DB1904EFAE5E3C6CDA4B2CF4 /* ChecklistView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChecklistView.swift; sourceTree = "<group>"; };
+		DBF2935A54AB54563069DA29 /* TemidaWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemidaWatchApp.swift; sourceTree = "<group>"; };
 		E0938EC456B61FA2171E3D18 /* CallsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallsView.swift; sourceTree = "<group>"; };
 		EE35D9A17F3CFADB0ADEB1CE /* BylawCaseData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BylawCaseData.swift; sourceTree = "<group>"; };
 		F1C5D29DB0D578C0F5F690C9 /* WhatsNewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsNewSheet.swift; sourceTree = "<group>"; };
@@ -131,6 +169,7 @@
 				75F1E143794C04DF9A680F50 /* Info.plist */,
 				51875AAA7BDAC4E46BDB31C6 /* InfoPlist.xcstrings */,
 				B851AC1001DC857F85749FF1 /* Localizable.xcstrings */,
+				5D65BE0DA91FC439A260752E /* WatchLink.swift */,
 				F1C5D29DB0D578C0F5F690C9 /* WhatsNewSheet.swift */,
 				C258303881B6BB26D4AB0C07 /* CaseLaw */,
 				1FD08794C24EB3634729364E /* Models */,
@@ -143,6 +182,7 @@
 			isa = PBXGroup;
 			children = (
 				ADCE44FB939FE607970E2B25 /* Temida.app */,
+				354487D8FC85DE3A1CC4FF14 /* TemidaWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -166,6 +206,7 @@
 				1AB2CF1E29133E73B5856CD8 /* Store.swift */,
 				C9B9AAFE835D5C993F3A9A82 /* Store+AppleNonce.swift */,
 				40CE8AE04DE6DC4CA35133DB /* Store+Authoring.swift */,
+				94D47099C5991A34671FFB4E /* Store+Watch.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -176,6 +217,7 @@
 				4ACF3BF14F4F8CBFBBBCE855 /* Assets.xcassets */,
 				030E81FCF0D0B8CD6F1C0749 /* Sources */,
 				F69030FEEBE11384F04281B4 /* temida */,
+				FDC9FAD0BB9651C3D4401C21 /* watchos */,
 				1E4A5F9D7268D4B5F61F4FF5 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -234,6 +276,17 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
+		FDC9FAD0BB9651C3D4401C21 /* watchos */ = {
+			isa = PBXGroup;
+			children = (
+				2F73D47175935E775E6F6B07 /* Assets.xcassets */,
+				D60A80B8C15DCF773A6F6AEA /* Glance.swift */,
+				D98BE06C063EDFCAC936825D /* Localizable.xcstrings */,
+				DBF2935A54AB54563069DA29 /* TemidaWatchApp.swift */,
+			);
+			path = watchos;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -243,16 +296,36 @@
 			buildPhases = (
 				9103E71D6B861DB66287DA39 /* Sources */,
 				0D8CC2C4C9A3D1368428C1DC /* Resources */,
+				B7976A9631A3E97C4BF3CFFB /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				1758FE12A89972E0FD31BE74 /* PBXTargetDependency */,
 			);
 			name = Temida;
 			packageProductDependencies = (
 			);
 			productName = Temida;
 			productReference = ADCE44FB939FE607970E2B25 /* Temida.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9838AFCE1C8F73AF4C4FBDC3 /* TemidaWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FEF421B860334107D72E34B9 /* Build configuration list for PBXNativeTarget "TemidaWatch" */;
+			buildPhases = (
+				BCC8F225EB5EFFB3A969738D /* Sources */,
+				4975A367B38933E606829852 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TemidaWatch;
+			packageProductDependencies = (
+			);
+			productName = TemidaWatch;
+			productReference = 354487D8FC85DE3A1CC4FF14 /* TemidaWatch.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -266,6 +339,10 @@
 				TargetAttributes = {
 					079BF6ECC623F69C0C3DFECD = {
 						DevelopmentTeam = QMM486NPYC;
+					};
+					9838AFCE1C8F73AF4C4FBDC3 = {
+						DevelopmentTeam = QMM486NPYC;
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
@@ -291,6 +368,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				9838AFCE1C8F73AF4C4FBDC3 /* TemidaWatch */,
 				079BF6ECC623F69C0C3DFECD /* Temida */,
 			);
 		};
@@ -305,6 +383,15 @@
 				C150A503F9A485D91EAAB632 /* InfoPlist.xcstrings in Resources */,
 				2A1E40313979E8FDBCD66B5C /* Localizable.xcstrings in Resources */,
 				9F48CE04A91E9FE9D8D67882 /* Temida.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4975A367B38933E606829852 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E8DBB5D8D9D05A6CFA15A344 /* Assets.xcassets in Resources */,
+				6E7DECF02940CED99349BB82 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -359,18 +446,79 @@
 				E09476E71089A185BD2E7FE1 /* Spacing.swift in Sources */,
 				D35D53834AA3D7F7E4BCBC7C /* Store+AppleNonce.swift in Sources */,
 				D8B97893554D248E9E0CB516 /* Store+Authoring.swift in Sources */,
+				792FF9E41CB22527944575BE /* Store+Watch.swift in Sources */,
 				3B47F3F744644F75EC526864 /* Store.swift in Sources */,
 				DAA12FCBDE7167719E47D61C /* ValueBeltView.swift in Sources */,
 				868C86EC60B2DFEB3FA135D5 /* View+Glass.swift in Sources */,
+				2FE5B032E56FF53D6457DB13 /* WatchLink.swift in Sources */,
 				5C1735E8A087481F065BC5FF /* WhatsNewSheet.swift in Sources */,
 				152B0A8B6630A0551F59BEC8 /* WhatsNextView.swift in Sources */,
 				58E85D487A2442763DF9D9EA /* WitnessCardView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BCC8F225EB5EFFB3A969738D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C7122F2A3F1897B7E7A57371 /* Glance.swift in Sources */,
+				BF20422C5E8E3EA1FFF5D0BC /* TemidaWatchApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		1758FE12A89972E0FD31BE74 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9838AFCE1C8F73AF4C4FBDC3 /* TemidaWatch */;
+			targetProxy = A0BFDF17EE844C428A0E27C2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		12A32EF4FE5C81863918CF7B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QMM486NPYC;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Temida;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.nulljosh.brief;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				OTHER_LDFLAGS = "";
+				PRODUCT_BUNDLE_IDENTIFIER = com.nulljosh.brief.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		1BCC83E798E92D0440F4A1A0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QMM486NPYC;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Temida;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.nulljosh.brief;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				OTHER_LDFLAGS = "";
+				PRODUCT_BUNDLE_IDENTIFIER = com.nulljosh.brief.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
 		330EF72D457DC954B7332CF2 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -423,7 +571,6 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 6.0;
@@ -490,7 +637,6 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
@@ -549,6 +695,15 @@
 			buildConfigurations = (
 				6D48CAB64B032A44CA0DFFDE /* Debug */,
 				D57D4CCEF72EB3482E730842 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FEF421B860334107D72E34B9 /* Build configuration list for PBXNativeTarget "TemidaWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				12A32EF4FE5C81863918CF7B /* Debug */,
+				1BCC83E798E92D0440F4A1A0 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
