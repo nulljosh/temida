@@ -89,7 +89,7 @@ struct CaseTabView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) { AddToCaseMenu() }
             ToolbarItem(placement: .primaryAction) {
-                ShareLink(item: BriefPDF(title: caseFragments.isEmpty && !briefTitle.isEmpty ? briefTitle : store.activeCase.title, facts: allFacts, timeline: store.activeCase.timeline, witnesses: allWitnesses, grounds: allGrounds),
+                ShareLink(item: BriefPDF(title: caseFragments.isEmpty && !briefTitle.isEmpty ? briefTitle : store.activeCase.title, id: store.activeCase, facts: allFacts, witnesses: allWitnesses, grounds: allGrounds),
                           preview: SharePreview("Brief")) { Label("Share as PDF", systemImage: "square.and.arrow.up") }
             }
         }

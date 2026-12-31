@@ -186,15 +186,19 @@ extension CaseID {
 @MainActor var callScript: String = ""
 @MainActor var outreachEmail: String = ""
 
-// The PDF for counsel (BriefPDF.swift) built from one case's lists.
+// The PDF for counsel (BriefPDF.swift) built from one case's lists. Risks, strategy, settlement odds and the journal
+// stay out: this file is made to be handed to someone else.
 extension BriefPDF {
-    init(title: String, facts: [CaseFact], timeline: [TimelineStep], witnesses: [Witness], grounds: [Ground]) {
+    @MainActor init(title: String, id: CaseID, facts: [CaseFact], witnesses: [Witness], grounds: [Ground]) {
         func join(_ parts: String...) -> String { parts.filter { !$0.isEmpty }.joined(separator: " · ") }
+        let f = frag(id), names = f.cover.map { "\($0.l) v. \($0.r)" } ?? ""
         self.init(title: title, sections: [
+            Section(heading: String(localized: "Summary"), lines: [names, f.blurb].filter { !$0.isEmpty } + f.meta.map { "\($0.k): \($0.v)" }),
             Section(heading: String(localized: "Facts"), lines: facts.map { "\($0.key): \($0.value)" }),
-            Section(heading: String(localized: "Deadlines"), lines: timeline.map { join("\($0.shown): \($0.title)", $0.description, $0.rule ?? "") }),
+            Section(heading: String(localized: "Deadlines"), lines: id.timeline.map { join("\($0.shown): \($0.title)", $0.description, $0.rule ?? "") }),
             Section(heading: String(localized: "Witnesses"), lines: witnesses.map { join($0.name, $0.role, $0.date, $0.statement) }),
-            Section(heading: String(localized: "Legal grounds"), lines: grounds.map { join("\($0.number). \($0.title)", $0.section, $0.description) }),
+            Section(heading: String(localized: "Legal grounds"), lines: grounds.map { join("\($0.number). \($0.title)", $0.section, $0.description, $0.citation) }),
+            Section(heading: String(localized: "Damages claimed"), lines: f.claimed.map { "\($0.k): \($0.v)" }),
         ])
     }
 }
