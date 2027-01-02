@@ -1,0 +1,4 @@
+# Runs before every push (dotfiles/git/hooks/pre-push). The slow half stays in CI.
+for f in web/*.js; do node --check "$f"; done
+node tests/web/i18n.mjs
+node tests/web/law.mjs
